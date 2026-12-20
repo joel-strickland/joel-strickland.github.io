@@ -801,8 +801,9 @@
             
             if (typeMatch) {
                 item.classList.remove('hidden');
-                // Apply collapsed state based on index
-                if (!showingAll && itemIndex > 2) {
+                // Collapsed view: one item per kind under "All", two under a single kind
+                const visibleLimit = currentTypeFilter === 'all' ? 1 : 2;
+                if (!showingAll && itemIndex > visibleLimit) {
                     item.classList.add('collapsed');
                 } else {
                     item.classList.remove('collapsed');
