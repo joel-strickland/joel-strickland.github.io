@@ -23,10 +23,11 @@ jobs:
       - name: Install dependencies
         run: pip install scholarly free-proxy
 
+      # No continue-on-error: if Google Scholar blocks the runner, the run
+      # fails visibly instead of reporting success with stale numbers.
       - name: Fetch scholar data
         run: python scripts/update_scholar.py
-        timeout-minutes: 3
-        continue-on-error: true
+        timeout-minutes: 5
 
       - name: Commit and push if changed
         run: |

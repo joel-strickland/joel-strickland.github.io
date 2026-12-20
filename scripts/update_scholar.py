@@ -144,8 +144,8 @@ def main():
                     f"**Publications:** {publications}+ articles on Google Scholar",
                 ),
                 (
-                    r"\*\*Experience:\*\* [0-9.]+ years",
-                    f"**Experience:** {years} years",
+                    r"(\*\*Experience:\*\* )\d+\+ years",
+                    rf"\g<1>{int(years)}+ years",
                 ),
             ],
         )
