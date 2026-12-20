@@ -101,29 +101,25 @@ def main():
         # Update hardcoded values across the site
         print("Updating hardcoded references...")
 
-        # index.html - fallback data-target values and FAQ
+        # index.html - fallback counter values and expertise text
         update_file(
             "index.html",
             [
                 (
-                    r'id="publications-counter" data-target="\d+" data-suffix="\+[^>]*>\d+\+',
-                    f'id="publications-counter" data-target="{publications}" data-suffix="+" style="cursor: pointer;">{publications}+',
+                    r'(id="publications-counter" data-target=")\d+("[^>]*>)\d+\+',
+                    rf"\g<1>{publications}\g<2>{publications}+",
                 ),
                 (
-                    r'id="citations-counter" data-target="\d+" data-suffix="\+[^>]*>\d+\+',
-                    f'id="citations-counter" data-target="{citations}" data-suffix="+" style="cursor: pointer;">{citations}+',
+                    r'(id="citations-counter" data-target=")\d+("[^>]*>)\d+\+',
+                    rf"\g<1>{citations}\g<2>{citations}+",
                 ),
                 (
                     r"\d+\+ publications with \d+\+ citations",
                     f"{publications}+ publications with {citations}+ citations",
                 ),
                 (
-                    r'id="about-years">[0-9.]+</span>',
-                    f'id="about-years">{years}</span>',
-                ),
-                (
-                    r'id="years-counter" data-target="[0-9.]+">[0-9.]+',
-                    f'id="years-counter" data-target="{years}">{years}',
+                    r'(id="years-counter" data-target=")\d+("[^>]*>)\d+\+',
+                    rf"\g<1>{int(years)}\g<2>{int(years)}+",
                 ),
             ],
         )
