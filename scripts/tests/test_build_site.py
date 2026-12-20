@@ -26,7 +26,8 @@ PAGE = """<!DOCTYPE html>
 """
 
 PAGE_REGIONS = {
-    "index.html": ["feed-link", "profile-links", "featured-writing", "selected-work", "contact-links"],
+    "index.html": ["feed-link", "profile-links", "featured-writing", "selected-work", "contact-links", "lifecycle", "stages", "controls", "governance"],
+    "learn/index.html": ["modules", "reading"],
     "cv.html": [],
     "404.html": [],
     "writing/index.html": ["feed-link", "writing-index"],
@@ -80,6 +81,7 @@ class FixtureSite:
         (self.root / "_content" / "writing").mkdir(parents=True)
         shutil.copy(REPO / "_content" / "site.yml", self.root / "_content" / "site.yml")
         (self.root / "_content" / "portfolio.yml").write_text(PORTFOLIO, encoding="utf-8")
+        (self.root / "_content" / "learn.yml").write_text("modules: []\nreading: []\n", encoding="utf-8")
         (self.root / "styles.css").write_text("body{}", encoding="utf-8")
         shutil.copytree(REPO / "_templates", self.root / "_templates")
         for rel, regions in PAGE_REGIONS.items():
@@ -179,6 +181,14 @@ class BuildTests(unittest.TestCase):
     def test_missing_region_is_an_error(self):
         (self.site.root / "cv.html").write_text("<html><body></body></html>", encoding="utf-8")
         with self.assertRaisesRegex(build_site.BuildError, "cv.html: missing <!-- build:header -->"):
+            self.build()
+
+    def test_learning_cannot_link_to_a_draft(self):
+        self.site.write("not-ready", writing_entry("not-ready", status="draft"))
+        (self.site.root / "_content" / "learn.yml").write_text(
+            "modules: [{slug: example, topic: AI, title: Example, description: Demo, "
+            "preview: design, writing: [not-ready]}]\nreading: []\n", encoding="utf-8")
+        with self.assertRaisesRegex(build_site.BuildError, "missing published writing entry"):
             self.build()
 
     def test_asset_versions_follow_file_content(self):
@@ -317,6 +327,29 @@ class ArticleTests(unittest.TestCase):
 
 
 class RepositoryTests(unittest.TestCase):
+    def test_learning_catalogue_and_backlinks(self):
+        outputs = build_site.build(REPO)
+        lab = outputs["learn/agent-engineering/index.html"]
+        for url in ("/learn/", "/learn/agent-engineering/"):
+            self.assertIn(f"https://joelstrickland.dev{url}</loc>", outputs["sitemap.xml"])
+            self.assertIn(f'rel="canonical" href="https://joelstrickland.dev{url}"', outputs[url[1:] + "index.html"])
+        for page in ("learn/index.html", "writing/index.html", "portfolio/index.html", "index.html"):
+            self.assertIn('href="/learn/agent-engineering/"', outputs[page])
+        self.assertIn('/portfolio/#langchain-production-agents', lab)
+        self.assertIn('Agent governance at scale', lab)
+        self.assertRegex(lab, r'/learn/lab.js\?v=[a-f0-9]{10}')
+
+    def test_lifecycle_content_is_available_before_enhancement(self):
+        outputs = build_site.build(REPO)
+        for page in ("index.html", "learn/agent-engineering/index.html"):
+            text = outputs[page]
+            self.assertEqual(text.count('class="loop-phase"'), 4)
+            self.assertEqual(text.count('class="loop-detail"'), 4)
+            self.assertEqual(text.count('class="cycle-centre"'), 1)
+            self.assertIn('class="foundation"', text)
+            self.assertIn('Continuous<br>improvement', text)
+        self.assertNotIn('class="capability"', outputs["index.html"])
+
     def test_committed_output_is_up_to_date(self):
         outputs = build_site.build(REPO)
         stale = [rel for rel, content in outputs.items()

@@ -71,7 +71,7 @@
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23F7F9FB'/%3E%3Ctext x='50' y='68' font-family='Inter,system-ui,sans-serif' font-size='50' font-weight='bold' fill='%230B1F3A' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E">
     
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="/styles.css?v=f8c646ea94">
+    <link rel="stylesheet" href="/styles.css?v=cda91fb649">
 </head>
 <body>
     <!-- Skip to main content for accessibility -->
@@ -88,6 +88,7 @@
                 <ul class="nav-links" id="site-nav-links">
                     <li><a href="/writing/">Writing</a></li>
                     <li><a href="/portfolio/">Work</a></li>
+                    <li><a href="/learn/">Learn</a></li>
                     <li><a href="/cv.html">CV</a></li>
                     <li><a href="/#contact" class="btn-contact">Contact</a></li>
                 </ul>
@@ -140,47 +141,110 @@
     </section>
 
     <section class="container section editorial-section" id="production-loop" aria-labelledby="loop-title">
-        <h2 id="loop-title">From a production issue to a tested fix</h2>
+        <h2 id="loop-title">The agent development lifecycle</h2>
         <p class="editorial-intro">Reliable agents improve through systematic engineering. I help teams agree what success looks like, investigate production failures, turn those failures into evaluation cases, and test improvements before deployment.</p>
-        <figure class="loop-figure" data-loop>
-            <ol class="loop-phases">
-                <li class="loop-phase" data-stage="1">
-                    <h3 class="loop-phase-title">Investigate the failure</h3>
-                    <ul class="loop-stages">
-                        <li>Production issue</li>
-                        <li>Traces</li>
-                        <li>Human feedback</li>
-                    </ul>
-                    <p class="loop-detail">Identify the relevant behaviour, inspect execution traces, and understand why the result failed.</p>
-                </li>
-                <li class="loop-phase" data-stage="2">
-                    <h3 class="loop-phase-title">Make it a test case</h3>
-                    <ul class="loop-stages">
-                        <li>Evaluation case</li>
-                        <li>Failure analysis</li>
-                    </ul>
-                    <p class="loop-detail">Convert the observed issue into a reproducible test with defined success criteria.</p>
-                </li>
-                <li class="loop-phase" data-stage="3">
-                    <h3 class="loop-phase-title">Test the fix</h3>
-                    <ul class="loop-stages">
-                        <li>Candidate improvement</li>
-                        <li>Regression tests</li>
-                    </ul>
-                    <p class="loop-detail">Check whether the change corrects the failure without damaging existing behaviour.</p>
-                </li>
-                <li class="loop-phase" data-stage="4">
-                    <h3 class="loop-phase-title">Ship and monitor</h3>
-                    <ul class="loop-stages">
-                        <li>Release controls</li>
-                        <li>Deployment</li>
-                        <li>Monitoring</li>
-                    </ul>
-                    <p class="loop-detail">Review the change, apply appropriate governance, and monitor production for the next issue.</p>
-                </li>
-            </ol>
-            <figcaption class="loop-return"><span>Monitoring surfaces the next issue, and the loop starts again</span></figcaption>
-        </figure>
+        <div class="loop-figure home-loop" data-loop>
+            <div class="loop-layout">
+                <!-- build:lifecycle -->
+                <div class="cycle">
+                    <svg class="orbit" aria-hidden="true" viewBox="0 0 400 340" fill="none" stroke="currentColor">
+                        <circle cx="200" cy="170" r="155" pathLength="120" stroke-dasharray=".18 .82" stroke-width="6" opacity=".48"/>
+                        <circle cx="200" cy="170" r="125" stroke-width="18" opacity=".08"/>
+                        <circle cx="200" cy="170" r="101" stroke-dasharray="3 5" opacity=".5"/>
+                        <g stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <g id="arc">
+                                <path d="M200 45A125 125 0 0 1 325 170"/>
+                                <path d="M290 69l2 16-16-2" fill="currentColor" stroke="none"/>
+                            </g>
+                            <use href="#arc" transform="rotate(90 200 170)"/>
+                            <use href="#arc" transform="rotate(180 200 170)"/>
+                            <use href="#arc" transform="rotate(270 200 170)"/>
+                        </g>
+                        <circle class="pulse" cx="200" cy="45" r="6" fill="currentColor" stroke="var(--surface)" stroke-width="2"/>
+                    </svg>
+                    <div class="cycle-centre">
+                        <svg aria-hidden="true" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M24 12C17 3 14 3 11 3a9 9 0 0 0 0 18C21 21 27 3 37 3a9 9 0 1 1 0 18c-3 0-6 0-10-5"/></svg>
+                        Continuous<br>improvement
+                    </div>
+                    <ol class="loop-phases">
+                        <li class="loop-phase">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2.8 7v10L12 22l9.2-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9.2 5"/></svg>Build
+                        </li>
+                        <li class="loop-phase">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 2h6M10 2v7L4 19q-1 2 1.5 2h13Q21 21 20 19L14 9V2M7 14h10"/></svg>Test
+                        </li>
+                        <li class="loop-phase">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 14 5 11l-3 1 4-5h4Q14 2 22 2q0 8-5 12v4l-5 4 1-4-3-2ZM6 16q-3 0-4 6 6-1 6-4"/><circle cx="16" cy="8" r="2"/></svg>Deploy
+                        </li>
+                        <li class="loop-phase">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1 12h5l4-9 4 18 4-9h5"/></svg>Monitor
+                        </li>
+                    </ol>
+                </div>
+                <!-- /build:lifecycle -->
+                <div class="home-stage">
+                    <!-- build:stages -->
+                    <div class="loop-panel" id="loop-panel" aria-live="polite" aria-atomic="true">
+                        <div class="loop-detail">
+                            <p class="kicker">Stage 01 / 04</p>
+                            <h3>Build</h3>
+                            <p>Choose an architecture and define how the agent decides when to use a tool.</p>
+                            <ul>
+                                <li>Orchestration with LangChain or LangGraph</li>
+                                <li>Tools, skills, context, and instructions</li>
+                                <li>Deep Agents for multi-step tasks and LangSmith Studio for debugging</li>
+                            </ul>
+                        </div>
+                        <div class="loop-detail">
+                            <p class="kicker">Stage 02 / 04</p>
+                            <h3>Test</h3>
+                            <p>Turn failures into repeatable checks. Compare the change with the last known version.</p>
+                            <ul>
+                                <li>Datasets and offline evaluations in LangSmith</li>
+                                <li>Experiments, regression tests, and red teaming</li>
+                                <li>Quality gates in continuous integration (CI)</li>
+                            </ul>
+                        </div>
+                        <div class="loop-detail">
+                            <p class="kicker">Stage 03 / 04</p>
+                            <h3>Deploy</h3>
+                            <p>Release a reviewed version and keep the previous one available for rollback.</p>
+                            <ul>
+                                <li>Versioning and approval checks</li>
+                                <li>Automated releases from a configured GitHub branch</li>
+                                <li>LangSmith Agent Server on LangSmith Cloud</li>
+                            </ul>
+                        </div>
+                        <div class="loop-detail">
+                            <p class="kicker">Stage 04 / 04</p>
+                            <h3>Monitor</h3>
+                            <p>Inspect production traces to see where behaviour diverges from the goal. Take that evidence back to Build.</p>
+                            <ul>
+                                <li>Tracing and observability in LangSmith</li>
+                                <li>Online evaluations and human feedback</li>
+                                <li>Quality, cost, latency, and reliability checks</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- /build:stages -->
+                    <!-- build:controls -->
+                    <div class="loop-controls" hidden>
+                        <button type="button" data-previous aria-label="Previous stage">←</button>
+                        <button type="button" class="loop-play"><span aria-hidden="true"></span> Play loop</button>
+                        <button type="button" data-next aria-label="Next stage">→</button>
+                    </div>
+                    <!-- /build:controls -->
+                </div>
+            </div>
+            <!-- build:governance -->
+            <div class="foundation">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2Q8 5 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5Q16 5 12 2ZM8 12l3 3 5-6"/></svg>
+                <strong>Governance</strong>
+                <span>Shared tools, policies, and clear ownership support every stage across teams.</span>
+            </div>
+            <!-- /build:governance -->
+        </div>
+        <a class="learn-action" href="/learn/agent-engineering/">Explore the Agent Engineering Lab <span aria-hidden="true">→</span></a>
     </section>
 
     <section class="container section editorial-section" id="writing" aria-labelledby="writing-title">
@@ -385,6 +449,7 @@
                 <ul class="footer-links">
                     <li><a href="/writing/">Writing</a></li>
                     <li><a href="/portfolio/">Work</a></li>
+                    <li><a href="/learn/">Learn</a></li>
                     <li><a href="/cv.html">CV</a></li>
                     <li><a href="mailto:joel@joelstrickland.dev">Email</a></li>
                     <li><a href="https://www.linkedin.com/in/joel-strickland">LinkedIn</a></li>
@@ -395,8 +460,8 @@
     </footer>
     <!-- /build:footer -->
 
-    <script src="/nav.js?v=396ff3d369" defer></script>
+    <script src="/nav.js?v=472ff161d0" defer></script>
     <script src="/stats.js?v=c037294980" defer></script>
-    <script src="/loop.js?v=438ecc7234" defer></script>
+    <script src="/loop.js?v=cd5518d581" defer></script>
 </body>
 </html>

@@ -27,6 +27,9 @@ A small Python build script (`scripts/build_site.py`) turns the content in `_con
 | `writing/index.html` | Writing index with topic filter and search |
 | `writing/<slug>/index.html` | Original articles (generated; none published yet) |
 | `portfolio/index.html` | Full portfolio with type filter and search |
+| `learn/index.html`, `_content/learn.yml` | Learning catalogue and connections to published work |
+| `learn/agent-engineering/index.html`, `learn/lab.js` | Accelerate and Scale, including the simulated refund investigation |
+| `_templates/lifecycle.html`, `stages.html`, `controls.html`, `governance.html` | Shared lifecycle fragments |
 | `cv.html` | Full CV, printable (Print / Save as PDF) |
 | `404.html` | Not-found page |
 | `_content/site.yml` | Name, email, profile links, and navigation |
@@ -65,6 +68,14 @@ python3 -m http.server 8000                      # open http://localhost:8000/
 `--check` reports stale files without writing; the "Check site" workflow runs it on every pull request. The build also updates the `?v=` cache-busting hashes, so they never need bumping by hand.
 
 Generated HTML sits between `<!-- build:NAME -->` and `<!-- /build:NAME -->` comments. Edit the source in `_content/` rather than the HTML inside those markers; everything outside them is hand-written and edited directly.
+
+## Maintaining Learn
+
+Edit the shared lifecycle in `_templates/` and the exercise text outside build markers in `learn/agent-engineering/index.html`. The lab’s client-side examples use synthetic data. They make no model calls. Check product names, plan limits, and release stages against the linked public documentation before publication.
+
+For another complete module, create `learn/<slug>/index.html` with its own title, description, canonical URL, social image, header and footer markers, and a `<slug>-related` build region. Register the slug, topic, title, description, and preview template in `_content/learn.yml`. The optional `writing` and `portfolio` lists use published slugs and work IDs. They generate reciprocal links. The optional `fragments` list names shared build regions in the page. Add any new scripts to `ASSETS` in the builder. Rebuild and commit the generated output.
+
+Keep planned modules out of the catalogue until ready. Prioritise adaptive design of experiments and Bayesian optimisation next. The research cards currently link to existing work.
 
 ## Publishing an original article
 

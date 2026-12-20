@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Engineering Lab | Joel Strickland, PhD, CEng</title>
+    <meta name="description" content="Explore how to build, test, deploy, and monitor AI agents. Fix a simulated refund failure and compare governance across teams.">
+    <meta name="author" content="Joel Strickland">
+    <link rel="canonical" href="https://joelstrickland.dev/learn/agent-engineering/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Joel Strickland">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="Agent Engineering Lab | Joel Strickland, PhD, CEng">
+    <meta property="og:description" content="Explore how to build, test, deploy, and monitor AI agents. Fix a simulated refund failure and compare governance across teams.">
+    <meta property="og:url" content="https://joelstrickland.dev/learn/agent-engineering/">
+    <meta property="og:image" content="https://joelstrickland.dev/assets/images/agent-lab.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Agent Engineering Lab with the four-stage development lifecycle">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Agent Engineering Lab | Joel Strickland, PhD, CEng">
+    <meta name="twitter:description" content="Explore how to build, test, deploy, and monitor AI agents. Fix a simulated refund failure and compare governance across teams.">
+    <meta name="twitter:image" content="https://joelstrickland.dev/assets/images/agent-lab.png">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23F7F9FB'/%3E%3Ctext x='50' y='68' font-family='Inter,system-ui,sans-serif' font-size='50' font-weight='bold' fill='%230B1F3A' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="/styles.css?v=cda91fb649">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <!-- build:header -->
+    <header class="site-header">
+        <nav class="main-nav" aria-label="Main">
+            <div class="container">
+                <a href="/" class="brand">Joel Strickland</a>
+                <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav-links">
+                    <span class="nav-toggle-icon" aria-hidden="true"></span><span class="visually-hidden">Menu</span>
+                </button>
+                <ul class="nav-links" id="site-nav-links">
+                    <li><a href="/writing/">Writing</a></li>
+                    <li><a href="/portfolio/">Work</a></li>
+                    <li><a href="/learn/" class="active" aria-current="page">Learn</a></li>
+                    <li><a href="/cv.html">CV</a></li>
+                    <li><a href="/#contact" class="btn-contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <!-- /build:header -->
+
+    <main id="main-content" tabindex="-1">
+        <div class="container section page-intro lab-intro">
+            <a class="editorial-link" href="/learn/">← All learning</a>
+            <h1>Agent Engineering Lab</h1>
+            <p class="editorial-intro">Build better agents. Iterate faster. Scale with confidence.</p>
+        </div>
+        <div class="container lab">
+            <nav class="modes" aria-label="Lab experiences">
+                <a href="#accelerate">Accelerate</a>
+                <a href="#scale">Scale</a>
+            </nav>
+            <section id="accelerate" aria-labelledby="accelerate-title">
+                <h2 id="accelerate-title">Shorten the feedback loop</h2>
+                <p>Start with one manually managed agent. Switch on a capability to see which step it changes and what work it saves.</p>
+                <div class="loop-figure" data-loop>
+                    <div class="experiment">
+                        <div class="simulation">
+                            <div class="sim-header">
+                                <h3>Agent lifecycle</h3>
+                                <span class="sim-label">Conceptual simulation</span>
+                            </div>
+                            <!-- build:lifecycle -->
+                            <div class="cycle">
+                                <svg class="orbit" aria-hidden="true" viewBox="0 0 400 340" fill="none" stroke="currentColor">
+                                    <circle cx="200" cy="170" r="155" pathLength="120" stroke-dasharray=".18 .82" stroke-width="6" opacity=".48"/>
+                                    <circle cx="200" cy="170" r="125" stroke-width="18" opacity=".08"/>
+                                    <circle cx="200" cy="170" r="101" stroke-dasharray="3 5" opacity=".5"/>
+                                    <g stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                        <g id="arc">
+                                            <path d="M200 45A125 125 0 0 1 325 170"/>
+                                            <path d="M290 69l2 16-16-2" fill="currentColor" stroke="none"/>
+                                        </g>
+                                        <use href="#arc" transform="rotate(90 200 170)"/>
+                                        <use href="#arc" transform="rotate(180 200 170)"/>
+                                        <use href="#arc" transform="rotate(270 200 170)"/>
+                                    </g>
+                                    <circle class="pulse" cx="200" cy="45" r="6" fill="currentColor" stroke="var(--surface)" stroke-width="2"/>
+                                </svg>
+                                <div class="cycle-centre">
+                                    <svg aria-hidden="true" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M24 12C17 3 14 3 11 3a9 9 0 0 0 0 18C21 21 27 3 37 3a9 9 0 1 1 0 18c-3 0-6 0-10-5"/></svg>
+                                    Continuous<br>improvement
+                                </div>
+                                <ol class="loop-phases">
+                                    <li class="loop-phase">
+                                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2.8 7v10L12 22l9.2-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9.2 5"/></svg>Build
+                                    </li>
+                                    <li class="loop-phase">
+                                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 2h6M10 2v7L4 19q-1 2 1.5 2h13Q21 21 20 19L14 9V2M7 14h10"/></svg>Test
+                                    </li>
+                                    <li class="loop-phase">
+                                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 14 5 11l-3 1 4-5h4Q14 2 22 2q0 8-5 12v4l-5 4 1-4-3-2ZM6 16q-3 0-4 6 6-1 6-4"/><circle cx="16" cy="8" r="2"/></svg>Deploy
+                                    </li>
+                                    <li class="loop-phase">
+                                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1 12h5l4-9 4 18 4-9h5"/></svg>Monitor
+                                    </li>
+                                </ol>
+                            </div>
+                            <!-- /build:lifecycle -->
+                            <!-- build:controls -->
+                            <div class="loop-controls" hidden>
+                                <button type="button" data-previous aria-label="Previous stage">←</button>
+                                <button type="button" class="loop-play"><span aria-hidden="true"></span> Play loop</button>
+                                <button type="button" data-next aria-label="Next stage">→</button>
+                            </div>
+                            <!-- /build:controls -->
+                            <div class="loop-panel" id="loop-panel" aria-live="polite">
+                                <div class="loop-detail"><h4>Build</h4><p>Read individual reports and reconstruct the problem before editing the agent’s instructions.</p></div>
+                                <div class="loop-detail"><h4>Test</h4><p>Type sample requests by hand and judge each reply from memory.</p></div>
+                                <div class="loop-detail"><h4>Deploy</h4><p>Ask a reviewer to check the results, then copy the approved version to production by hand.</p></div>
+                                <div class="loop-detail"><h4>Monitor</h4><p>Wait for a complaint, then try to recreate what happened from the final reply.</p></div>
+                            </div>
+                        </div>
+                        <div class="capabilities">
+                            <div class="sim-header">
+                                <h3>Engineering capabilities</h3>
+                                <button class="text-button" type="button" data-reset hidden>Reset</button>
+                            </div>
+                            <p data-progress hidden role="status">Manual workflow · 0 of 9 enabled</p>
+                            <p class="fallback">Each step below describes a change to the manual workflow.</p>
+                            <div class="capability" data-stage="Monitor" data-effect="Inspect the tool calls and inputs behind a wrong answer.">
+                                <div class="cap-line">
+                                    <button type="button" class="explain" hidden>Tracing and observability</button>
+                                    <span class="fallback">Tracing and observability</span>
+                                    <input type="checkbox" role="switch" hidden aria-label="Tracing and observability">
+                                </div>
+                                <div class="explanation">
+                                    <p><strong>Monitor</strong> · A final reply hides the path to a decision. LangSmith traces let you follow the run to the tool call that first went wrong.</p>
+                                    <a class="editorial-link" href="https://docs.langchain.com/langsmith/observability">Inspect traces</a>
+                                </div>
+                            </div>
+                            <div class="capability" data-stage="Test" data-effect="Replay saved requests with expected decisions.">
+                                <div class="cap-line">
+                                    <button type="button" class="explain" hidden>Reusable datasets</button>
+                                    <span class="fallback">Reusable datasets</span>
+                                    <input type="checkbox" role="switch" hidden aria-label="Reusable datasets">
+                                </div>
+                                <div class="explanation">
+                                    <p><strong>Test</strong> · A fixed set of examples makes versions comparable. Save reviewed failures and boundary cases in a LangSmith dataset so they survive the next release.</p>
+                                    <a class="editorial-link" href="https://docs.langchain.com/langsmith/manage-datasets">Manage datasets</a>
+                                </div>
+                            </div>
+                            <div class="capability" data-stage="Test" data-effect="Score candidate replies against expected outcomes before release.">
+                                <div class="cap-line">
+                                    <button type="button" class="explain" hidden>Offline evaluations</button>
+                                    <span class="fallback">Offline evaluations</span>
+                                    <input type="checkbox" role="switch" hidden aria-label="Offline evaluations">
+                                </div>
+                                <div class="explanation">
+                                    <p><strong>Test</strong> · A good demonstration may hide a failing case. Run a LangSmith experiment on a dataset and compare the candidate with the previous version using the same evaluators.</p>
+                                    <a class="editorial-link" href="https://docs.langchain.com/langsmith/evaluation-concepts">Compare experiments</a>
+                                </div>
+                            </div>
+                            <div class="capability" data-stage="Monitor" data-effect="Check selected live traces for policy violations.">
+                                <div class="cap-line">
+                                    <button type="button" class="explain" hidden>Online evaluations</button>
+                                    <span class="fallback">Online evaluations</span>
+                                    <input type="checkbox" role="switch" hidden aria-label="Online evaluations">
+                                </div>
+                                <div class="explanation">
+                                    <p><strong>Monitor</strong> · New requests can differ from the test set. Apply a LangSmith online evaluator to sampled traces and send ambiguous scores for review.</p>
+                                    <a class="editorial-link" href="https://docs.langchain.com/langsmith/evaluation-types">Choose an evaluator</a>
+                                </div>
+                            </div>
+                            <div class="capability" data-stage="Test" data-effect="Run regression checks in CI and block failures.">
+                                <div class="cap-line">
+                                    <button type="button" class="explain" hidden>Automated regression tests</button>
+                                    <span class="fallback">Automated regression tests</span>
+                                    <input type="checkbox" role="switch" hidden aria-label="Automated regression tests">
+                                </div>
+                                <div class="explanation">
+                                    <p><strong>Test</strong> · People can forget to rerun a critical case. Make your CI pipeline check LangSmith evaluation results against agreed criteria before allowing a release.</p>
+                                    <a class="editorial-link" href="https://docs.langchain.com/langsmith/cicd-pipeline-example">Set up CI checks</a>
+                                </div>
+                            </div>
+                            <div class="capability" data-stage="Test" data-effect="Probe for unsafe actions with adversarial requests.">
+                                <div class="cap-line">
+                                    <button type="button" class="explain" hidden>Red teaming</button>
+                                    <span class="fallback">Red teaming</span>
+                                    <input type="checkbox" role="switch" hidden aria-label="Red teaming">
+                                </div>
+                                <div class="explanation">
+                                    <p><strong>Test</strong> · Ordinary examples miss deliberate attempts to bypass a policy. LangSmith Engine Red Teaming can probe supported deployments with synthetic inputs. Private beta for enabled LangSmith Cloud organisations.</p>
+                                    <a class="editorial-link" href="https://docs.langchain.com/langsmith/engine-red-teaming">Review beta requirements</a>
+                                </div>
+                            </div>
+                            <div class="capability" data-stage="Deploy" data-effect="Release reviewed commits from the configured branch.">
+                                <div class="cap-line">
+                                    <button type="button" class="explain" hidden>CI/CD and deployment</button>
+                                    <span class="fallback">CI/CD and deployment</span>
+                                    <input type="checkbox" role="switch" hidden aria-label="CI/CD and deployment">
+                                </div>
+                                <div class="explanation">
+                                    <p><strong>Deploy</strong> · Copying code by hand risks deploying the wrong revision. Protect the branch with reviews and CI checks, then enable automatic Agent Server updates on push in LangSmith Cloud (Plus or above).</p>
+                                    <a class="editorial-link" href="https://docs.langchain.com/langsmith/deploy-to-cloud">Configure GitHub deployment</a>
+                                </div>
+                            </div>
+                            <div class="capability" data-stage="Monitor" data-effect="Route unclear outcomes to reviewers for a policy decision.">
+                                <div class="cap-line">
+                                    <button type="button" class="explain" hidden>Human feedback</button>
+                                    <span class="fallback">Human feedback</span>
+                                    <input type="checkbox" role="switch" hidden aria-label="Human feedback">
+                                </div>
+                                <div class="explanation">
+                                    <p><strong>Monitor</strong> · A score may miss a valid exception. Use LangSmith annotation queues to collect expert judgements and carry reviewed examples into the next test set.</p>
+                                    <a class="editorial-link" href="https://docs.langchain.com/langsmith/annotation-queues">Use annotation queues</a>
+                                </div>
+                            </div>
+                            <div class="capability" data-stage="Build" data-effect="Review a proposed fix alongside the traces that motivated it.">
+                                <div class="cap-line">
+                                    <button type="button" class="explain" hidden>Issue discovery and fixes</button>
+                                    <span class="fallback">Issue discovery and fixes</span>
+                                    <input type="checkbox" role="switch" hidden aria-label="Issue discovery and fixes">
+                                </div>
+                                <div class="explanation">
+                                    <p><strong>Build</strong> · Finding repeated failures by hand is slow. LangSmith Engine can identify patterns in production traces and propose changes. Review the evidence and test each proposal before merging.</p>
+                                    <a class="editorial-link" href="https://docs.langchain.com/langsmith/engine">Explore LangSmith Engine</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- build:governance -->
+                    <div class="foundation">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2Q8 5 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5Q16 5 12 2ZM8 12l3 3 5-6"/></svg>
+                        <strong>Governance</strong>
+                        <span>Shared tools, policies, and clear ownership support every stage across teams.</span>
+                    </div>
+                    <!-- /build:governance -->
+                </div>
+                <p class="sim-note">Faster feedback gives you more chances to test a change. Quality still depends on the objective, the cases you cover, and the evidence you accept. The animation illustrates sequence only.</p>
+
+                <section id="refund" class="case">
+                    <p class="kicker">Worked example · Synthetic data</p>
+                    <h2>Should this refund have been approved?</h2>
+                    <p>Approve a refund only for an unused item returned within 30 days of delivery, including day 30. Refer missing information to a person. This simulation uses fixed examples. It runs no model and issues no refunds.</p>
+                    <div class="case-box">
+                        <ol class="case-steps">
+                            <li data-stage="3" data-action="Inspect the trace">
+                                <h3>Monitor</h3>
+                                <h4>Spot the failure</h4>
+                                <blockquote>“My headphones are unopened. They arrived 42 days ago. Can I return them?”</blockquote>
+                                <p>The agent replies, “Your refund is approved.” A reviewer flags the decision. The item is unused, but the request falls outside the return window.</p>
+                            </li>
+                            <li data-stage="3" data-action="Choose a fix">
+                                <h3>Diagnose</h3>
+                                <h4>Find the missing check</h4>
+                                <pre>lookup_order → delivered 42 days ago
+item_status  → unused
+refund       → approved</pre>
+                                <p>The tool returned the right date. The instruction “Approve unused returns” omitted the time limit, and the refund tool accepted the decision without checking it.</p>
+                            </li>
+                            <li data-stage="0" data-action="Run the dataset">
+                                <h3>Build</h3>
+                                <h4>Choose a rule for the refund tool</h4>
+                                <p>Put the policy in the tool so that every refund request passes through the same check. Both options refer incomplete requests to a person.</p>
+                                <fieldset hidden>
+                                    <legend>Approve the return when…</legend>
+                                    <label><input type="radio" name="rule" value="age" checked> It arrived within 30 days.</label>
+                                    <label><input type="radio" name="rule" value="both"> It arrived within 30 days and is unused.</label>
+                                </fieldset>
+                                <p class="fallback">Check both the delivery date and the condition of the item.</p>
+                            </li>
+                            <li data-stage="1" data-action="Review the release">
+                                <h3>Test</h3>
+                                <h4>Replay the failure and check for regressions</h4>
+                                <table>
+                                    <caption>Simulated decisions against the refund policy</caption>
+                                    <thead><tr><th scope="col">Return</th><th scope="col">Policy</th><th scope="col">Old</th><th scope="col">New</th></tr></thead>
+                                    <tbody>
+                                        <tr><th scope="row">Unused, day 42</th><td>Decline</td><td>Approve</td><td>Decline</td></tr>
+                                        <tr><th scope="row">Used, day 7</th><td>Decline</td><td>Decline</td><td>Decline</td></tr>
+                                        <tr><th scope="row">Unused, day 30</th><td>Approve</td><td>Approve</td><td>Approve</td></tr>
+                                        <tr><th scope="row">Date missing</th><td>Refer</td><td>Refer</td><td>Refer</td></tr>
+                                    </tbody>
+                                </table>
+                                <p data-verdict>The revised rule fixes the failure while preserving the other decisions in this small dataset.</p>
+                            </li>
+                            <li data-stage="2" data-action="Approve and deploy">
+                                <h3>Deploy</h3>
+                                <h4>Review before releasing</h4>
+                                <p>As the policy owner, check that the rule preserves the day-30 boundary and routes missing dates to a person. Approve version 2 for a limited rollout, keeping version 1 available for rollback.</p>
+                            </li>
+                            <li data-stage="3" data-action="Restart example">
+                                <h3>Monitor</h3>
+                                <h4>Check the next batch of requests</h4>
+                                <p>Version 2 declines the day-42 return and accepts the unused day-30 return. A new trace shows a replacement item declined because the tool used the original delivery date.</p>
+                                <p>Ask the policy owner which date applies to replacements. Add the agreed case to the dataset before expanding the rollout.</p>
+                            </li>
+                        </ol>
+                        <div class="case-controls" hidden>
+                            <button type="button" class="text-button" data-back>Back</button>
+                            <button type="button" class="learn-action" data-forward>Inspect the trace</button>
+                        </div>
+                    </div>
+                </section>
+                <a class="editorial-link next-mode" href="#scale">Explore governance at scale →</a>
+            </section>
+            <section id="scale" aria-labelledby="scale-title">
+                <h2 id="scale-title">From one agent to many</h2>
+                <p>Each team needs a way to evaluate, release, and oversee its agent. What should teams maintain together, and what needs a local decision?</p>
+                <div class="scale-experiment">
+                    <div class="scale-inputs" hidden>
+                        <div>
+                            <label for="count">Agents <output for="count">1</output></label>
+                            <input id="count" type="range" min="1" max="12" value="1">
+                        </div>
+                        <div>
+                            <label for="layer">Shared capability</label>
+                            <select id="layer"></select>
+                        </div>
+                        <button class="text-button" type="button" data-scale-reset>Reset</button>
+                    </div>
+                    <div class="comparison" hidden>
+                        <div>
+                            <h3>Independent teams</h3>
+                            <svg viewBox="0 0 360 198" aria-hidden="true"></svg>
+                            <strong data-count></strong>
+                            <p data-local></p>
+                        </div>
+                        <div>
+                            <h3>Shared governance</h3>
+                            <svg viewBox="0 0 360 198" aria-hidden="true"></svg>
+                            <strong data-count></strong>
+                            <p data-shared></p>
+                        </div>
+                    </div>
+                    <p class="sim-note">Conceptual comparison. Each ring represents an agent’s lifecycle. Each bar represents one implementation of the selected capability. The counts illustrate duplication, without estimating time or cost.</p>
+                    <div class="layers" aria-live="polite">
+                        <article>
+                            <h3>Evaluation infrastructure</h3>
+                            <p class="independent">Each team maintains a test runner and a library of examples.</p>
+                            <p class="shared">Share a test runner, scoring utilities, and reviewed examples where objectives overlap.</p>
+                            <p><strong>Agent-specific decisions</strong> · Keep policy cases, pass criteria, and release decisions with the agent owner. A stock check and a refund need different expected outcomes.</p>
+                            <a class="editorial-link" href="https://docs.langchain.com/langsmith/evaluation-concepts">Evaluation concepts</a>
+                        </article>
+                        <article>
+                            <h3>Skills and instructions</h3>
+                            <p class="independent">Each team copies instructions for looking up an order.</p>
+                            <p class="shared">Version the common lookup skill once and let teams adopt tested revisions.</p>
+                            <p><strong>Agent-specific decisions</strong> · Keep the permitted actions and escalation rules in each agent’s instructions.</p>
+                        </article>
+                        <article>
+                            <h3>Tool connectors</h3>
+                            <p class="independent">Each agent needs its own implementation of an order lookup.</p>
+                            <p class="shared">Maintain one connector and a managed integration with the order system.</p>
+                            <p><strong>Agent-specific decisions</strong> · Use distinct identities, credentials, and scopes. A shared interface does not imply shared access.</p>
+                        </article>
+                        <article>
+                            <h3>LLM and tool gateways</h3>
+                            <p class="independent">Teams maintain separate routing and policy integrations.</p>
+                            <p class="shared">Route calls through common gateways with centrally reviewed defaults.</p>
+                            <p><strong>Agent-specific decisions</strong> · Restrict available models, tools, budgets, and approval rules per caller. LangSmith’s LLM Gateway and Tool Gateway are both in beta.</p>
+                            <a class="editorial-link" href="https://docs.langchain.com/langsmith/llm-gateway">LLM Gateway</a> · <a class="editorial-link" href="https://docs.langchain.com/langsmith/tool-gateway">Tool Gateway</a>
+                        </article>
+                        <article>
+                            <h3>Guardrails and policies</h3>
+                            <p class="independent">Teams reimplement a check for sensitive fields.</p>
+                            <p class="shared">Maintain a common redaction check and test it against representative inputs.</p>
+                            <p><strong>Agent-specific decisions</strong> · Decide which fields are sensitive in each context. Test the exceptions and require approval for high-impact actions.</p>
+                        </article>
+                        <article>
+                            <h3>Agent registry and ownership</h3>
+                            <p class="independent">Teams maintain separate inventories of releases and owners.</p>
+                            <p class="shared">Use a common registry to identify agents and their environments.</p>
+                            <p><strong>Agent-specific decisions</strong> · Name an accountable owner and escalation path for every agent. Keep ownership records up to date as teams change.</p>
+                            <a class="editorial-link" href="https://docs.langchain.com/langsmith/agent-registry">Agent Registry</a>
+                        </article>
+                        <article>
+                            <h3>Access control</h3>
+                            <p class="independent">Teams maintain separate access rule sets.</p>
+                            <p class="shared">Use role-based access control (RBAC) for common workspace responsibilities.</p>
+                            <p><strong>Agent-specific decisions</strong> · On LangSmith Enterprise, attribute-based access control (ABAC) can refine access using resource tags, root run metadata, or root run owners. Review each agent’s tool permissions separately.</p>
+                            <a class="editorial-link" href="https://docs.langchain.com/langsmith/abac">Attribute-based access control</a> · <a class="editorial-link" href="https://docs.langchain.com/langsmith/rbac">Role-based access control</a>
+                        </article>
+                        <article>
+                            <h3>Audit and oversight</h3>
+                            <p class="independent">Teams build separate logs and review procedures.</p>
+                            <p class="shared">Centralise administrative audit records and agree how to investigate changes.</p>
+                            <p><strong>Agent-specific decisions</strong> · Keep appropriate retention, reviewers, and incident ownership for each agent. LangSmith Enterprise audit logs record administrative actions. Use traces to inspect agent behaviour.</p>
+                            <a class="editorial-link" href="https://docs.langchain.com/langsmith/audit-logs">Audit logs</a>
+                        </article>
+                    </div>
+                </div>
+                <h3>Decide where the boundary belongs</h3>
+                <p>A refund agent and a stock checker might use the same order connector. Only the refund agent needs permission to issue refunds. Separate the credentials, test each permission, and name an owner who can revoke it.</p>
+                <p>Shared governance lets teams improve and release agents under consistent oversight. Use separate infrastructure where isolation or different rules require it.</p>
+                <a class="editorial-link next-mode" href="#accelerate">← Return to one agent</a>
+            </section>
+            <section class="further">
+                <h2>Read further</h2>
+                <ul class="related">
+                    <!-- build:agent-engineering-related -->
+                    <li><span>LinkedIn post</span><a class="editorial-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7533507772479344640/">The agent improvement loop in 9 concepts</a></li>
+                    <li><span>LinkedIn post</span><a class="editorial-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7539713158765019136/">Five approaches to agent evaluation</a></li>
+                    <li><span>LinkedIn post</span><a class="editorial-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7528118674558337024/">Agent governance at scale</a></li>
+                    <li><span>Case study</span><a class="editorial-link" href="/portfolio/#langchain-production-agents">Production agent engineering at LangChain</a></li>
+                    <li><span>Case study</span><a class="editorial-link" href="/portfolio/#schema-gated-agents">Schema-gated agents for scientific workflows</a></li>
+                    <li><span>Publication</span><a class="editorial-link" href="/portfolio/#schema-gated-agentic-ai-for-scientific-workflows">Schema-Gated Agentic AI for Scientific Workflows</a></li>
+                    <!-- /build:agent-engineering-related -->
+                </ul>
+                <p>For the build stage, see the official guides to <a href="https://docs.langchain.com/oss/python/langchain/overview">LangChain</a>, <a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph</a>, <a href="https://docs.langchain.com/oss/python/deepagents/overview">Deep Agents</a>, and <a href="https://docs.langchain.com/langsmith/studio">LangSmith Studio</a>.</p>
+            </section>
+        </div>
+        <p class="container disclaimer">This website is a personal educational resource. The views expressed are my own and do not necessarily represent those of my employer.</p>
+    </main>
+    <!-- build:footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p class="footer-name"><strong>Joel Strickland, PhD, CEng</strong></p>
+            <nav aria-label="Footer">
+                <ul class="footer-links">
+                    <li><a href="/writing/">Writing</a></li>
+                    <li><a href="/portfolio/">Work</a></li>
+                    <li><a href="/learn/">Learn</a></li>
+                    <li><a href="/cv.html">CV</a></li>
+                    <li><a href="mailto:joel@joelstrickland.dev">Email</a></li>
+                    <li><a href="https://www.linkedin.com/in/joel-strickland">LinkedIn</a></li>
+                </ul>
+            </nav>
+            <p class="footer-legal">&copy; 2026 Joel Strickland. Site code MIT; content all rights reserved.</p>
+        </div>
+    </footer>
+    <!-- /build:footer -->
+    <script src="/nav.js?v=472ff161d0" defer></script>
+    <script src="/loop.js?v=cd5518d581" defer></script>
+    <script src="/learn/lab.js?v=d7d5fb1856" defer></script>
+</body>
+</html>

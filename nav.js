@@ -36,7 +36,7 @@
             }
         });
 
-        window.matchMedia('(min-width: 640px)').addEventListener('change', event => {
+        window.matchMedia('(min-width: 720px)').addEventListener('change', event => {
             if (event.matches) setOpen(false);
         });
     }
