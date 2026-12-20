@@ -136,18 +136,135 @@ a:hover {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     gap: 1rem;
 }
-.loop-steps {
-    padding-left: 0;
-    list-style-position: inside;
-}
-.loop-steps li, .writing-card {
+.writing-card {
     border-top: 2px solid var(--border);
     padding: 1rem 0.25rem 0;
 }
-.loop-steps li::marker { color: var(--secondary); font-weight: 700; }
-.loop-steps h3, .writing-card h3 { font-size: 1.15rem; }
-.loop-steps h3 { display: inline; }
-.loop-steps li p { margin-top: 0.4rem; }
+.writing-card h3 { font-size: 1.15rem; }
+
+/* Production loop diagram: four phases, ten stages, and a return path */
+.loop-figure { margin: 1.75rem 0 0; }
+.loop-phases {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem 2rem;
+    counter-reset: phase;
+}
+.loop-phase {
+    position: relative;
+    border-top: 3px solid var(--accent);
+    padding-top: 0.9rem;
+    counter-increment: phase;
+}
+.loop-phase:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    right: calc(-1rem - 5px);
+    border-left: 10px solid var(--accent);
+    border-top: 6.5px solid transparent;
+    border-bottom: 6.5px solid transparent;
+}
+.loop-phase h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 0.75rem;
+}
+.loop-phase h3::before {
+    content: counter(phase) '. ';
+    color: var(--accent-strong);
+}
+.loop-stages {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.85rem;
+}
+.loop-stages li {
+    position: relative;
+    padding: 0 0 0.5rem 1.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--primary);
+}
+.loop-stages li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.3em;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--accent);
+}
+.loop-stages li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: calc(0.35rem - 1px);
+    top: calc(0.3em + 0.7rem);
+    bottom: 0;
+    width: 2px;
+    background: var(--accent);
+    opacity: 0.45;
+}
+.loop-phase > p { font-size: 0.95rem; margin: 0; }
+.loop-return {
+    position: relative;
+    margin: 1.5rem 12.5% 0;
+    height: 1.75rem;
+    border: 2px solid var(--accent);
+    border-top: 0;
+    border-radius: 0 0 14px 14px;
+}
+.loop-return::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: -10px;
+    border-bottom: 11px solid var(--accent);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+}
+.loop-return span {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translate(-50%, 50%);
+    padding: 0 0.75rem;
+    background: var(--bg);
+    font-size: 0.9rem;
+    color: var(--text-2);
+    white-space: nowrap;
+}
+@media (max-width: 991px) {
+    .loop-phases { grid-template-columns: repeat(2, 1fr); }
+    .loop-phase:not(:last-child)::after { display: none; }
+    .loop-return {
+        margin: 1.25rem 0 0;
+        height: auto;
+        border: 0;
+    }
+    .loop-return::before { display: none; }
+    .loop-return span {
+        position: static;
+        transform: none;
+        padding: 0;
+        background: none;
+        white-space: normal;
+    }
+    .loop-return span::before {
+        content: '↻ ';
+        color: var(--accent-strong);
+        font-weight: 700;
+    }
+}
+@media (max-width: 575px) {
+    .loop-phases { grid-template-columns: 1fr; }
+}
 .writing-card .section-label { margin-bottom: 0.35rem; }
 .writing-links { margin: 0.75rem 0 0; padding-left: 1.25rem; }
 .editorial-link {
