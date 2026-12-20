@@ -120,6 +120,60 @@ a:hover {
     border-radius: 8px;
 }
 
+.profile-photo {
+    display: block;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border);
+}
+
+.hero .profile-role { color: var(--secondary); }
+.editorial-section.section { padding-block: clamp(24px, 5vw, 56px); }
+.editorial-intro { font-size: 1.15rem; }
+.editorial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+}
+.loop-steps {
+    padding-left: 0;
+    list-style-position: inside;
+}
+.loop-steps li, .writing-card {
+    border-top: 2px solid var(--border);
+    padding: 1rem 0.25rem 0;
+}
+.loop-steps li::marker { color: var(--secondary); font-weight: 700; }
+.loop-steps h3, .writing-card h3 { font-size: 1.15rem; }
+.loop-steps h3 { display: inline; }
+.loop-steps li p { margin-top: 0.4rem; }
+.writing-card .section-label { margin-bottom: 0.35rem; }
+.writing-links { margin: 0.75rem 0 0; padding-left: 1.25rem; }
+.editorial-link {
+    color: #176368;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+.editorial-link:hover { color: var(--primary); }
+.workshop-feature {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: clamp(1.25rem, 3vw, 2rem);
+}
+.career-timeline {
+    border-inline-start: 2px solid var(--border);
+    padding-inline-start: clamp(1rem, 3vw, 1.75rem);
+}
+.career-timeline article + article { margin-top: 1.5rem; }
+.career-dates { color: var(--text-2); font-size: 0.95em; }
+
+@media print {
+    .career-timeline { border: 0; padding-inline-start: 0; }
+    .career-timeline h4 { break-after: avoid; }
+}
+
 /* ============================================
    LAYOUT
    ============================================ */
@@ -468,6 +522,7 @@ a:hover {
         position: fixed;
         top: 0;
         right: -100%;
+        visibility: hidden;
         width: min(300px, 85vw);
         height: 100vh;
         background: var(--surface);
@@ -484,6 +539,7 @@ a:hover {
     
     .main-nav .nav-links.active {
         right: 0;
+        visibility: visible;
     }
     
     .main-nav .nav-links a {

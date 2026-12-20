@@ -5,7 +5,7 @@ window.SITE_CONFIG = {
     // Personal Info
     name: "Joel Strickland",
     title: "Joel Strickland, PhD, CEng",
-    jobTitle: "Artificial Intelligence Engineer",
+    jobTitle: "Deployed Engineer",
     
     // Contact
     email: "joel@joelstrickland.dev",

@@ -1,5 +1,5 @@
 // Shared components for joel-strickland.github.io
-// Navigation, Working Together section, and Footer
+// Navigation and footer
 // Contact info is defined in config.js
 
 (function() {
@@ -11,41 +11,30 @@
     // NAVIGATION
     // ============================================
     const navHTML = `
-    <nav class="main-nav">
+    <nav class="main-nav" aria-label="Main navigation">
         <div class="container">
             <a href="index.html" class="brand">Joel Strickland</a>
-            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav-links">
                 <span></span>
             </button>
-            <div class="nav-links">
-                <a href="${prefix}#about">About</a>
-                <a href="${prefix}#expertise">Expertise</a>
-                <a href="${prefix}#portfolio">Portfolio</a>
-                <a href="${prefix}#what-you-get">How I Work</a>
-                <div class="nav-dropdown">
-                    <button class="nav-dropdown-toggle">
-                        More
-                        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M2 4l4 4 4-4"/>
-                        </svg>
-                    </button>
-                    <div class="nav-dropdown-menu">
-                        <a href="${prefix}#tech-stack">Tech Stack</a>
-                        <a href="${prefix}#faq">FAQ</a>
-                        <a href="${prefix}#beyond-work">Beyond Work</a>
-                        <a href="${prefix}#contact">Contact</a>
-                    </div>
-                </div>
-                <a href="cv.html"${isCV ? ' class="active"' : ''}>CV</a>
-                <a href="mailto:${config.email}" class="btn-contact">Contact</a>
+            <div class="nav-links" id="site-nav-links">
+                <a href="${prefix}#production-loop">How I work</a>
+                <a href="${prefix}#writing">Writing</a>
+                <a href="${prefix}#portfolio">Work</a>
+                <a href="cv.html"${isCV ? ' class="active" aria-current="page"' : ''}>CV</a>
+                <a href="${prefix}#contact" class="btn-contact">Contact</a>
             </div>
         </div>
     </nav>
     <div class="nav-overlay"></div>
     `;
     
-    // Insert navigation at the start of body
-    document.body.insertAdjacentHTML('afterbegin', navHTML);
+    const skipLink = document.querySelector('.skip-link');
+    if (skipLink) {
+        skipLink.insertAdjacentHTML('afterend', navHTML);
+    } else {
+        document.body.insertAdjacentHTML('afterbegin', navHTML);
+    }
     
     // ============================================
     // FOOTER
@@ -104,6 +93,19 @@
     if (navOverlay) {
         navOverlay.addEventListener('click', toggleNav);
     }
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && navLinks.classList.contains('active')) {
+            toggleNav();
+            navToggle.focus();
+        }
+    });
+
+    window.matchMedia('(max-width: 900px)').addEventListener('change', event => {
+        if (!event.matches && navLinks.classList.contains('active')) {
+            toggleNav();
+        }
+    });
     
     // Close mobile nav when clicking a link
     navLinks.querySelectorAll('a').forEach(link => {

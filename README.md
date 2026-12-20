@@ -56,10 +56,11 @@ Feel free to learn from and reuse the code. Content remains copyrighted.
 
 ## Site Structure
 
-- `index.html` - Homepage with portfolio, expertise, and track record
+- `index.html` - Homepage with the production improvement loop, selected writing, and portfolio
 - `cv.html` - Detailed CV with career timeline and skills breakdown
 - `styles.css` - Shared styles and design tokens
 - `nav.js` - Shared navigation and footer components
+- `writing.js` - Selected articles, with a `featured` flag for the homepage cards
 - `config.js` - Site-wide configuration (URLs, social links)
 - `scholar-data.json` - Auto-updated Google Scholar stats
 - `scripts/update_scholar.py` - Script to fetch Scholar data
@@ -70,7 +71,7 @@ Feel free to learn from and reuse the code. Content remains copyrighted.
 
 ### Homepage
 - Hero section with photo and social links
-- "How I Work" methodology overview
+- Production improvement loop, selected technical writing, and Interrupt London workshop
 - Portfolio with filterable content
 - Selected publications
 - Areas of expertise
