@@ -6,7 +6,7 @@
   <title>Joel Strickland - CV</title>
   
   <!-- SEO Meta Tags -->
-  <meta name="description" content="CV of Joel Strickland, PhD, CEng - Deployed Engineer at LangChain. 380+ citations, enterprise clients across pharma, chemicals, materials and manufacturing.">
+  <meta name="description" content="CV of Joel Strickland, PhD, CEng, Deployed Engineer at LangChain: production AI agents, industrial machine learning, and research with 380+ citations.">
   <meta name="author" content="Joel Strickland">
   
   <!-- Canonical URL -->
@@ -15,7 +15,7 @@
   <!-- Open Graph -->
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Joel Strickland - CV">
-  <meta property="og:description" content="CV of Joel Strickland, PhD, CEng - Deployed Engineer at LangChain.">
+  <meta property="og:description" content="CV of Joel Strickland, PhD, CEng, Deployed Engineer at LangChain.">
   <meta property="og:url" content="https://joelstrickland.dev/cv.html">
   <meta property="og:image" content="https://joelstrickland.dev/headshot.jpeg">
   
@@ -34,402 +34,245 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23F7F9FB'/%3E%3Ctext x='50' y='68' font-family='Inter,system-ui,sans-serif' font-size='50' font-weight='bold' fill='%230B1F3A' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23F7F9FB'/%3E%3Ctext x='50' y='68' font-family='Inter,system-ui,sans-serif' font-size='50' font-weight='bold' fill='%230B1F3A' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E">
   
-  <!-- Bootstrap loaded BEFORE custom styles so dark theme overrides -->
+  <!-- Bootstrap first so styles.css overrides it -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous" />
-  <link rel="stylesheet" href="styles.css?v=7" />
-  
-  <style>
-    /* CV page-specific styles */
-    
-    /* Pandoc default styles */
-    code{white-space: pre-wrap;}
-    span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
-    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    ul.task-list[class]{list-style: none;}
-    ul.task-list li input[type="checkbox"] {
-      font-size: inherit;
-      width: 0.8em;
-      margin: 0 0.8em 0.2em -1.6em;
-      vertical-align: middle;
-    }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
-    
-    /* CV-specific heading styles (others in styles.css) */
-    h1 {
-      border-image: linear-gradient(90deg, var(--accent), var(--secondary)) 1;
-    }
-    
-    /* Expandable skill sections */
-    .skill-category {
-      margin-bottom: 0.75rem;
-      border: 1px solid var(--secondary);
-      border-radius: 8px;
-      overflow: hidden;
-      transition: all 0.2s ease;
-    }
-    
-    .skill-category:hover {
-      border-color: var(--accent);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    }
-    
-    .skill-header {
-      padding: 0.75rem 1rem;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--bg);
-      user-select: none;
-      transition: background-color 0.2s ease;
-    }
-    
-    .skill-header:hover {
-      background: var(--secondary);
-    }
-    
-    .skill-header strong {
-      font-weight: 600;
-      color: var(--text);
-    }
-    
-    .skill-toggle {
-      font-size: 1.2rem;
-      color: var(--accent);
-      transition: transform 0.3s ease;
-    }
-    
-    .skill-toggle.expanded {
-      transform: rotate(180deg);
-    }
-    
-    .skill-content {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease, padding 0.3s ease;
-      padding: 0 1rem;
-      background: var(--bg-card);
-    }
-    
-    .skill-content.expanded {
-      max-height: 500px;
-      padding: 0.75rem 1rem;
-    }
-    
-    .skill-content p {
-      margin: 0;
-      line-height: 1.6;
-    }
-    
-    /* Print styles for CV */
-    @media print {
-      .nav-bar, nav, .cta-footer { display: none !important; }
-      .skill-toggle { display: none !important; }
-      .skill-content { 
-        max-height: none !important; 
-        padding: 0.5rem 1rem !important; 
-      }
-      .skill-category { border: 1px solid #ccc !important; }
-      body { 
-        max-width: 100%; 
-        padding: 0; 
-        font-size: 11pt; 
-        background: white !important;
-        color: #1a1a1a !important;
-      }
-      body::before { display: none !important; }
-      * {
-        color: #1a1a1a !important;
-        background: transparent !important;
-        border-color: #ccc !important;
-        box-shadow: none !important;
-        text-shadow: none !important;
-      }
-      h1 { 
-        font-size: 18pt; 
-        color: #1a1a1a !important;
-        border-bottom: 2px solid #1a1a1a !important;
-        border-image: none !important;
-      }
-      h1::before, h2::before, h3::before { display: none !important; }
-      h2 { 
-        font-size: 14pt; 
-        margin-top: 24px; 
-        page-break-after: avoid; 
-        color: #333 !important;
-        border-bottom: 1px solid #ccc !important;
-      }
-      h3 { 
-        font-size: 12pt; 
-        page-break-after: avoid; 
-        color: #333 !important;
-      }
-      .career-timeline h4 { font-size: 11pt; }
-      .career-timeline article { break-inside: avoid; }
-      p, li { 
-        page-break-inside: avoid; 
-        color: #333 !important;
-      }
-      strong { color: #1a1a1a !important; }
-      hr { margin: 16px 0; border-top: 1px solid #ccc !important; }
-      a { text-decoration: none; color: #1a1a1a !important; }
-      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #666 !important; overflow-wrap: anywhere; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
-<body>
+<body class="cv-page">
+<a href="#cv-content" class="skip-link">Skip to main content</a>
 <!-- Navigation injected by nav.js -->
 
-<a href="#cv-content" class="skip-link">Skip to main content</a>
 <main class="cv-content" id="cv-content" tabindex="-1">
-<!-- Quick Navigation -->
-<nav class="quick-nav">
+<nav class="quick-nav" aria-label="CV sections">
   <strong>Jump to:</strong>
-  <a href="#core-expertise">Skills</a>
   <a href="#professional-experience">Experience</a>
+  <a href="#selected-client-engagements">Clients</a>
+  <a href="#core-expertise">Skills</a>
   <a href="#publications-thought-leadership">Publications</a>
   <a href="#education-certifications">Education</a>
   <a href="#beyond-work">Beyond Work</a>
 </nav>
 
-<h1 id="joel-strickland-phd-ceng">Joel Strickland, PhD, CEng</h1>
-<p><strong>Deployed Engineer at LangChain · Enterprise agent engineering</strong></p>
-<hr />
-<h2 id="professional-summary">Professional Summary</h2>
+<header class="cv-header">
+  <h1 id="joel-strickland-phd-ceng">Joel Strickland, PhD, CEng</h1>
+  <p class="cv-role">Deployed Engineer at LangChain · Founding EMEA team</p>
+  <p class="cv-contact">
+    <a href="mailto:joel@joelstrickland.dev">joel@joelstrickland.dev</a> ·
+    <a href="https://joelstrickland.dev/">joelstrickland.dev</a> ·
+    <a href="https://www.linkedin.com/in/joel-strickland">linkedin.com/in/joel-strickland</a> ·
+    <a href="https://scholar.google.com/citations?user=G7DjT5kAAAAJ">Google Scholar</a> ·
+    London, United Kingdom
+  </p>
+  <button type="button" class="btn-custom cv-print" onclick="window.print()">Print / Save as PDF</button>
+</header>
+
+<h2 id="professional-summary">Professional summary</h2>
 <p>Deployed Engineer on LangChain’s founding EMEA team. I help enterprise engineering teams take agents from proof of value to production and turn production issues into tested fixes.</p>
-<p><span id="cv-years">10.1</span> years in machine learning, from a Rolls-Royce-sponsored PhD in materials science and ML to hands-on product engineering and technical pre-sales at Intellegens. My research background informs how I investigate failures, test assumptions, and develop new methods.</p>
-<hr />
-<h2 id="core-expertise">Core Expertise</h2>
+<p><span id="cv-years">10</span>+ years in machine learning, from a Rolls-Royce-sponsored PhD in materials science and machine learning to hands-on product engineering and technical pre-sales at Intellegens. My research background informs how I investigate failures, test assumptions, and develop new methods.</p>
 
-<div class="skill-category">
-  <button type="button" class="skill-header" aria-expanded="false" onclick="toggleSkill(this)">
-    <strong>Problem-solving & ML</strong>
-    <span class="skill-toggle" aria-hidden="true">▼</span>
-  </button>
-  <div class="skill-content">
-    <p>Algorithm Development • Conformal Prediction • Uncertainty Quantification • Bayesian Optimization • Active Learning • Deep Learning • Federated Learning • Adaptive Experimental Design</p>
+<h2 id="professional-experience">Professional experience</h2>
+
+<section class="cv-employer" aria-labelledby="langchain">
+  <h3 id="langchain">LangChain</h3>
+  <p class="career-dates">London, United Kingdom · June 2026 – Present</p>
+  <div class="career-timeline">
+    <article>
+      <h4 id="deployed-engineer-langchain">Deployed Engineer</h4>
+      <p class="career-dates">June 2026 – Present</p>
+      <p>Part of the founding EMEA team, supporting the agent development lifecycle with LangChain, LangGraph, and LangSmith.</p>
+      <ul>
+        <li>Lead technical discovery, competitive evaluations, and proof-of-value engagements with success criteria agreed up front.</li>
+        <li>Turn production failures into evaluation cases using LLM judges, human review, and CI/CD quality gates.</li>
+        <li>Developed a machine learning approach that predicts evaluator scores from trace data, helping identify potential weaknesses in evaluators and gaps in evaluation coverage.</li>
+        <li>Advise on architecture, observability, governance at scale, compliance, and regulatory requirements, including self-hosted and bring-your-own-cloud deployments across AWS, GCP, and Azure.</li>
+        <li>Train customer engineering teams. At <a href="https://www.linkedin.com/feed/update/urn:li:activity:7516439677101395969/">Interrupt London</a> on 13 October 2026, led a hands-on workshop on investigating failures and testing fixes with LangSmith Engine.</li>
+      </ul>
+      <p><strong>Recognition:</strong> Promoted within six months. Bias to Action Award (September 2026) and DE Top Performer Award (November 2026), both presented at EMEA QBRs in London.</p>
+    </article>
   </div>
-</div>
+</section>
 
-<div class="skill-category">
-  <button type="button" class="skill-header" aria-expanded="false" onclick="toggleSkill(this)">
-    <strong>LLM Tooling</strong>
-    <span class="skill-toggle" aria-hidden="true">▼</span>
-  </button>
-  <div class="skill-content">
-    <p>LangChain/LangGraph • RAG Systems • Multi-Agent Architectures • MCP Protocol</p>
+<section class="cv-employer" aria-labelledby="intellegens">
+  <h3 id="intellegens">Intellegens</h3>
+  <p class="career-dates">Cambridge, United Kingdom · July 2021 – June 2026</p>
+  <p>Joined as an early employee and progressed from Data Scientist to leading agentic AI and technical pre-sales. The launch of ChatGPT in 2022 started my work on large language models, which grew from learning the fundamentals and building prototypes to production capabilities that delivered business value.</p>
+  <p>Across my time leading technical pre-sales, I supported approximately £3M in closed business alongside account managers and commercial leads, more than twice the contribution of the next-highest technical contributor.</p>
+  <div class="career-timeline">
+    <article>
+      <h4 id="head-of-agentic-ai">Head of Agentic AI &amp; Technical Pre-Sales</h4>
+      <p class="career-dates">July 2025 – June 2026</p>
+      <ul>
+        <li>Turned early LLM prototypes into a dedicated team delivering production systems for scientific R&amp;D.</li>
+        <li>Built multi-agent workflows with Google ADK, LangGraph, and custom frameworks, and helped develop Alchemite Insight, LLM-backed product features, and MCP tools for scientific machine learning.</li>
+        <li>Published first-author work on schema-gated scientific agents and <a href="https://intellegens.com/webinar-can-agentic-ai-transform-chemicals-and-materials-rd/">presented on agentic AI for chemicals and materials R&amp;D</a>.</li>
+        <li>Co-developed the core concept and was sole author of Intellegens’ successful <a href="https://intellegens.com/intellegens-wins-frontier-ai-grant-to-drive-next-gen-materials-innovation/">£151k Innovate UK Frontier AI grant</a> application.</li>
+      </ul>
+    </article>
+    <article>
+      <h4 id="head-of-technical-pre-sales">Head of Technical Pre-Sales</h4>
+      <p class="career-dates">May 2024 – July 2025</p>
+      <ul>
+        <li>Led discovery, demonstrations, workshops, and proof-of-value engagements with commercial leads, including work with voestalpine and FUCHS.</li>
+        <li>Continued developing LLM research assistants.</li>
+        <li>Contributed to Intellegens’ growth from approximately £50k to £2M ARR over five years.</li>
+      </ul>
+    </article>
+    <article>
+      <h4 id="principal-ml-scientist">Principal ML Scientist</h4>
+      <p class="career-dates">May 2023 – May 2024</p>
+      <ul>
+        <li>Delivered industrial machine learning consultancy as a senior individual contributor.</li>
+        <li>Developed <a href="https://www.taylorfrancis.com/chapters/edit/10.1201/9781003385974-15/adaptive-experimental-design-joel-strickland-phillip-woolston-thomas-whitehead">adaptive experimental design</a> and uncertainty quantification methods.</li>
+        <li>Used reinforcement learning to reduce hyperparameter optimisation time by up to 50%.</li>
+        <li>Built a LangChain document search framework.</li>
+      </ul>
+    </article>
+    <article>
+      <h4 id="ml-scientist">ML Scientist</h4>
+      <p class="career-dates">September 2022 – May 2023</p>
+      <ul>
+        <li>Built compact models for edge devices and explainability tools for Alchemite.</li>
+        <li>Developed a core body temperature prediction method that led to first-author research in <em>Communications Engineering</em>.</li>
+        <li>Worked on industrial machine learning projects with <a href="https://intellegens.com/developing-food-formulations-at-yili/">Yili</a>, the AMRC, and OCAS.</li>
+      </ul>
+    </article>
+    <article>
+      <h4 id="data-scientist">Data Scientist</h4>
+      <p class="career-dates">July 2021 – September 2022</p>
+      <ul>
+        <li>Delivered more than ten custom industrial machine learning solutions with the Alchemite API.</li>
+        <li>Developed automated clustering and sensitivity analysis methods.</li>
+      </ul>
+    </article>
   </div>
-</div>
+</section>
 
-<div class="skill-category">
-  <button type="button" class="skill-header" aria-expanded="false" onclick="toggleSkill(this)">
-    <strong>Technical Stack</strong>
-    <span class="skill-toggle" aria-hidden="true">▼</span>
-  </button>
-  <div class="skill-content">
-    <p>Python (NumPy, Pandas, SciKit-Learn, PyTorch, TensorFlow) • Docker • MCP (Model Context Protocol) • REST APIs • FastAPI • Backend Development • Full-Stack Product Building • SQL • GCP/Vertex AI • Git • CI/CD</p>
+<section class="cv-employer" aria-labelledby="university-of-leicester">
+  <h3 id="university-of-leicester">University of Leicester</h3>
+  <p class="career-dates">Leicester, United Kingdom · September 2016 – June 2021</p>
+  <div class="career-timeline">
+    <article>
+      <h4 id="machine-learning-researcher">Machine Learning Researcher</h4>
+      <p class="career-dates">September 2016 – June 2021</p>
+      <p>Doctoral research sponsored by Rolls-Royce plc, applying machine learning, statistical modelling, and computer vision to aerospace materials challenges.</p>
+      <ul>
+        <li><strong>Published 16 peer-reviewed papers</strong> (4 as lead author) in journals including <em>Acta Materialia</em>, <em>Scientific Reports</em>, and <em>Crystals</em>. One review exceeded 100 citations; other work includes “On the origin of mosaicity in directionally solidified Ni-base superalloys” (<em>Acta Materialia</em>, 2021).</li>
+        <li><strong>Co-developed the <a href="https://github.com/joel-strickland/DenMap">DenMap algorithm</a></strong> for automated microstructure recognition, adopted by international groups.</li>
+        <li><strong>Certified AFHEA</strong> through four years of teaching data analysis and simulation.</li>
+        <li><strong>Led the residential adviser team</strong> managing student welfare (2015–2017).</li>
+      </ul>
+    </article>
   </div>
-</div>
+</section>
 
-<div class="skill-category">
-  <button type="button" class="skill-header" aria-expanded="false" onclick="toggleSkill(this)">
-    <strong>Domain Expertise</strong>
-    <span class="skill-toggle" aria-hidden="true">▼</span>
-  </button>
-  <div class="skill-content">
-    <p>Materials Science • Pharmaceuticals • Chemicals • Manufacturing • Formulation Development • Process Safety • Experimental Design (DoE)</p>
-  </div>
-</div>
-
-<div class="skill-category">
-  <button type="button" class="skill-header" aria-expanded="false" onclick="toggleSkill(this)">
-    <strong>Business Impact</strong>
-    <span class="skill-toggle" aria-hidden="true">▼</span>
-  </button>
-  <div class="skill-content">
-    <p>Technical Pre-Sales • Enterprise Delivery • Stakeholder Management • C-Suite Communication • Thought Leadership • Training &amp; Workshops</p>
-  </div>
-</div>
-
-<hr />
-<h2 id="professional-experience">Professional Experience</h2>
-<h3 id="deployed-engineer-langchain"><strong>Deployed Engineer</strong></h3>
-<p><strong>LangChain</strong> · London, United Kingdom · <em>June 2026 – Present</em></p>
-<p>Part of the founding EMEA team, supporting the agent development lifecycle with LangChain, LangGraph, and LangSmith.</p>
-<ul>
-  <li>Lead technical discovery, competitive evaluations, and proof-of-value engagements with success criteria agreed up front.</li>
-  <li>Turn production failures into evaluation cases using LLM judges, human review, and CI/CD gates. Developed a classical ML method that predicts evaluator scores from traces to identify weak evaluators and missed failures.</li>
-  <li>Advise on architecture, observability, governance at scale, and regulatory requirements, including self-hosted and bring-your-own-cloud deployments across AWS, GCP, and Azure.</li>
-  <li>Train customer engineering teams. At <a href="https://www.linkedin.com/feed/update/urn:li:activity:7516439677101395969/">Interrupt London</a> on 13 October 2026, led a hands-on workshop on investigating failures and testing fixes with LangSmith Engine.</li>
+<h2 id="selected-client-engagements">Selected client engagements</h2>
+<p>Eighteen organisations I have worked with, each with a public source. Additional enterprise clients across pharma, chemicals, and manufacturing are under NDA.</p>
+<ul class="cv-columns">
+  <li><strong>BAT</strong>: pharmacokinetics modelling (<a href="https://link.springer.com/article/10.1186/s13040-024-00375-z">paper</a>)</li>
+  <li><strong>Zizo</strong>: pharmacokinetics modelling (<a href="https://link.springer.com/article/10.1186/s13040-024-00375-z">paper</a>)</li>
+  <li><strong>B-Secur</strong>: pharmacokinetics modelling (<a href="https://link.springer.com/article/10.1186/s13040-024-00375-z">paper</a>)</li>
+  <li><strong>Equivital</strong>: core body temperature prediction (<a href="https://www.nature.com/articles/s44172-025-00548-6">paper</a>)</li>
+  <li><strong>DOW</strong>: adaptive experimental design (<a href="https://www.taylorfrancis.com/chapters/edit/10.1201/9781003385974-15/adaptive-experimental-design-joel-strickland-phillip-woolston-thomas-whitehead">book chapter</a>)</li>
+  <li><strong>Photocentric</strong>: 3D printing materials ML pilot (<a href="https://intellegens.com/about/partnerships/">partnership</a>)</li>
+  <li><strong>Ansys</strong>: integration partnership (<a href="https://intellegens.com/about/partnerships/">partnership</a>)</li>
+  <li><strong>PlantSea</strong>: sustainable materials pre-sales (<a href="https://intellegens.com/plantsea-optimizes-sustainable-alternatives-to-plastics/">case study</a>)</li>
+  <li><strong>Avery Dennison</strong>: ML pilot (<a href="https://www.linkedin.com/in/joel-strickland">LinkedIn recommendation</a>)</li>
+  <li><strong>FUCHS</strong>: lubricant formulation development (<a href="https://intellegens.com/fuchs-speeds-lubricant-formulation-development/">case study</a>)</li>
+  <li><strong>voestalpine</strong>: advanced materials and additive manufacturing optimisation (<a href="https://intellegens.com/webinar-12-nov-empowering-advanced-material-and-process-development-with-machine-learning/">webinar</a>)</li>
+  <li><strong>Yili</strong>: food formulation optimisation (<a href="https://intellegens.com/developing-food-formulations-at-yili/">case study</a>)</li>
+  <li><strong>OCAS/ArcelorMittal</strong>: steel process–structure–property modelling (<a href="https://intellegens.com/understanding-and-improving-steel-performance-with-ocas/">case study</a>)</li>
+  <li><strong>The AMRC</strong>: composite manufacturing optimisation (<a href="https://intellegens.com/composite-manufacturing-with-the-amrc/">case study</a>)</li>
+  <li><strong>Lawrence Livermore National Laboratory</strong>: additive manufacturing process optimisation (<a href="https://intellegens.com/webinar-15-mar-optimising-additive-manufacturing-processes-with-machine-learning/">webinar</a>)</li>
+  <li><strong>Lucideon</strong>: materials development (<a href="https://web.archive.org/web/20260314025611/https://intellegens.com/webinar-transforming-materials-and-process-development-through-machine-learning/">archived webinar</a>)</li>
+  <li><strong>CPI</strong>: battery industrialisation (<a href="https://web.archive.org/web/20260808190219/https://www.uk-cpi.com/events/batteries-manufacturing-made-smarter">archived event</a>)</li>
+  <li><strong>Rolls-Royce</strong>: nickel-base superalloy design (<a href="https://figshare.le.ac.uk/articles/thesis/Patterns_in_Directionally_Solidified_Alloys/19336604">PhD thesis</a>)</li>
 </ul>
-<p><strong>Recognition:</strong> Promoted within six months. Bias to Action Award (September 2026) and DE Top Performer Award (November 2026), both presented at EMEA QBRs in London.</p>
-<hr />
-<h3 id="intellegens">Intellegens</h3>
-<p class="career-dates">Cambridge, United Kingdom · July 2021 – June 2026</p>
-<p>Progressed from Data Scientist to leading agentic AI and technical pre-sales. Across my time leading technical pre-sales, I supported approximately £3M in closed business alongside account managers and commercial leads, more than twice the contribution of the next-highest technical contributor.</p>
-<div class="career-timeline">
-  <article>
-    <h4 id="head-of-agentic-ai">Head of Agentic AI &amp; Technical Pre-Sales</h4>
-    <p class="career-dates">July 2025 – June 2026</p>
-    <p>Turned early LLM prototypes into a dedicated team delivering production systems for scientific R&amp;D. Built multi-agent workflows with Google ADK, LangGraph, and custom frameworks, and helped develop Alchemite Insight and MCP tools for scientific ML.</p>
-    <p>Published first-author work on schema-gated scientific agents and <a href="https://intellegens.com/webinar-can-agentic-ai-transform-chemicals-and-materials-rd/">presented on agentic AI for chemicals and materials R&amp;D</a>. Wrote the application for Intellegens’ <a href="https://intellegens.com/intellegens-wins-frontier-ai-grant-to-drive-next-gen-materials-innovation/">£151K Innovate UK Frontier AI grant</a>.</p>
-  </article>
-  <article>
-    <h4 id="head-of-technical-pre-sales">Head of Technical Pre-Sales</h4>
-    <p class="career-dates">May 2024 – July 2025</p>
-    <p>Led discovery, demos, workshops, and proof-of-value engagements with commercial leads, including work with voestalpine and FUCHS. Continued developing LLM research assistants. Contributed to Intellegens’ growth from approximately £50k to £2M ARR over five years.</p>
-  </article>
-  <article>
-    <h4 id="principal-ml-scientist">Principal ML Scientist</h4>
-    <p class="career-dates">May 2023 – May 2024</p>
-    <p>Delivered industrial ML consultancy as a senior individual contributor. Developed <a href="https://www.taylorfrancis.com/chapters/edit/10.1201/9781003385974-15/adaptive-experimental-design-joel-strickland-phillip-woolston-thomas-whitehead">adaptive experimental design</a> and uncertainty quantification methods, used reinforcement learning to reduce hyperparameter optimisation time by up to 50%, and built a LangChain document search framework.</p>
-  </article>
-  <article>
-    <h4 id="ml-scientist">ML Scientist</h4>
-    <p class="career-dates">September 2022 – May 2023</p>
-    <p>Built compact models for edge devices and explainability tools for Alchemite. Developed a core body temperature prediction method that led to first-author research in <em>Communications Engineering</em>. Worked on industrial ML projects with <a href="https://intellegens.com/developing-food-formulations-at-yili/">Yili</a>, AMRC, and OCAS.</p>
-  </article>
-  <article>
-    <h4 id="data-scientist">Data Scientist</h4>
-    <p class="career-dates">July 2021 – September 2022</p>
-    <p>Delivered more than ten custom industrial ML solutions with the Alchemite API and developed automated clustering and sensitivity analysis methods.</p>
-  </article>
-</div>
-<hr />
-<h3 id="machine-learning-researcher"><strong>Machine Learning
-Researcher</strong></h3>
-<p><strong>University of Leicester</strong> | Leicester, UK |
-<em>September 2016 - June 2021</em></p>
-<p>Doctoral research sponsored by Rolls-Royce plc, applying machine
-learning and statistical modeling to aerospace materials challenges.</p>
-<p><strong>Key Achievements:</strong> <br>- <strong>Published 16 peer-reviewed papers</strong> (4 as lead author) in Acta Materialia, Scientific Reports, Crystals <br>- <strong>Co-developed <a href="https://github.com/joel-strickland/DenMap">DenMap algorithm</a></strong> for automated microstructure recognition, adopted by international groups <br>- <strong>Certified AFHEA</strong> through 4 years teaching data analysis and simulation <br>- <strong>Led residential advisor team</strong> managing student welfare (2015-2017)</p>
-<p>One review publication exceeded 100 citations. Other work includes “On the origin of mosaicity in directionally solidified Ni-base superalloys” (<em>Acta Materialia</em>, 2021).</p>
-<hr />
-<h2 id="selected-client-engagements">Selected Client Engagements</h2>
 
-<div class="skill-category">
-  <button type="button" class="skill-header" aria-expanded="false" onclick="toggleSkill(this)">
-    <strong>Public Client Work (2021-2026) — 18 organizations</strong>
-    <span class="skill-toggle" aria-hidden="true">▼</span>
-  </button>
-  <div class="skill-content">
-    <p>-
-<strong>BAT</strong> - Pharmacokinetics modeling (<a href="https://link.springer.com/article/10.1186/s13040-024-00375-z">paper</a>) <br>-
-<strong>Zizo</strong> - Pharmacokinetics modeling (<a href="https://link.springer.com/article/10.1186/s13040-024-00375-z">paper</a>) <br>-
-<strong>B-Secur</strong> - Pharmacokinetics modeling (<a href="https://link.springer.com/article/10.1186/s13040-024-00375-z">paper</a>) <br>-
-<strong>Equivital</strong> - Core body temperature prediction (<a href="https://www.nature.com/articles/s44172-025-00548-6">paper</a>) <br>-
-<strong>DOW</strong> - Adaptive experimental design (<a href="https://www.taylorfrancis.com/chapters/edit/10.1201/9781003385974-15/adaptive-experimental-design-joel-strickland-phillip-woolston-thomas-whitehead">book chapter</a>) <br>-
-<strong>Photocentric</strong> - 3D printing materials ML pilot (<a href="https://intellegens.com/about/partnerships/">partnership</a>) <br>-
-<strong>Ansys</strong> - Integration partnership (<a href="https://intellegens.com/about/partnerships/">partnership</a>) <br>-
-<strong>PlantSea</strong> - Sustainable materials pre-sales (<a href="https://intellegens.com/plantsea-optimizes-sustainable-alternatives-to-plastics/">case study</a>) <br>-
-<strong>Avery Dennison</strong> - ML pilot (<a href="https://www.linkedin.com/in/joel-strickland">LinkedIn recommendation</a>) <br>-
-<strong>FUCHS</strong> - Lubricant formulation development (<a href="https://intellegens.com/fuchs-speeds-lubricant-formulation-development/">case study</a>) <br>-
-<strong>voestalpine</strong> - Advanced materials and AM optimization (<a href="https://intellegens.com/webinar-12-nov-empowering-advanced-material-and-process-development-with-machine-learning/">webinar</a>) <br>-
-<strong>Yili</strong> - Food formulation optimization (<a href="https://intellegens.com/developing-food-formulations-at-yili/">case study</a>) <br>-
-<strong>OCAS/ArcelorMittal</strong> - Steel PSP modeling (<a href="https://intellegens.com/understanding-and-improving-steel-performance-with-ocas/">case study</a>) <br>-
-<strong>AMRC</strong> - Composite manufacturing optimization (<a href="https://intellegens.com/composite-manufacturing-with-the-amrc/">case study</a>) <br>-
-<strong>Lawrence Livermore National Lab</strong> - AM process optimization (<a href="https://intellegens.com/webinar-15-mar-optimising-additive-manufacturing-processes-with-machine-learning/">webinar</a>) <br>-
-<strong>Lucideon</strong> - Materials development (<a href="https://web.archive.org/web/20260314025611/https://intellegens.com/webinar-transforming-materials-and-process-development-through-machine-learning/">webinar</a>) <br>-
-<strong>CPI</strong> - Battery industrialisation (<a href="https://web.archive.org/web/20260808190219/https://www.uk-cpi.com/events/batteries-manufacturing-made-smarter">webinar</a>) <br>-
-<strong>Rolls-Royce</strong> - Nickel-base superalloy design (<a href="https://figshare.le.ac.uk/articles/thesis/Patterns_in_Directionally_Solidified_Alloys/19336604">PhD thesis</a>)</p>
-    <p><em>Additional enterprise clients across pharma, chemicals, and manufacturing under NDA.</em></p>
-  </div>
-</div>
-<hr />
-<h2 id="publications-thought-leadership">Publications &amp; Thought
-Leadership</h2>
-<p><em>Recent highlights — not exhaustive.</em></p>
+<h2 id="core-expertise">Skills</h2>
+<dl class="cv-skills">
+  <dt>Machine learning</dt>
+  <dd>Algorithm development · conformal prediction · uncertainty quantification · Bayesian optimisation · active learning · deep learning · federated learning · adaptive experimental design</dd>
+  <dt>LLM and agent tooling</dt>
+  <dd>LangChain · LangGraph · LangSmith · Google ADK · RAG systems · multi-agent architectures · Model Context Protocol (MCP)</dd>
+  <dt>Technical stack</dt>
+  <dd>Python (NumPy, pandas, scikit-learn, PyTorch, TensorFlow) · Docker · REST APIs · FastAPI · backend development · full-stack product building · SQL · GCP and Vertex AI · Git · CI/CD</dd>
+  <dt>Domain expertise</dt>
+  <dd>Materials science · pharmaceuticals · chemicals · manufacturing · formulation development · process safety · design of experiments</dd>
+  <dt>Commercial and leadership</dt>
+  <dd>Technical pre-sales · enterprise delivery · stakeholder management · C-suite communication · thought leadership · training and workshops</dd>
+</dl>
 
-<div class="skill-category">
-  <button type="button" class="skill-header" aria-expanded="false" onclick="toggleSkill(this)">
-    <strong>Recent Publications (2024-2026)</strong>
-    <span class="skill-toggle" aria-hidden="true">▼</span>
-  </button>
-  <div class="skill-content">
-    <p>- "Talk Freely, Execute Strictly: Schema-Gated Agentic AI for Flexible and Reproducible Scientific Workflows" - <em>arXiv Preprint, 2026</em> <br>- "Building
-Trustworthy AI Agents for Science: Lessons from NOA, a schema-gated
-conversational research testbed" - <em>Intellegens Technical Paper, 2026</em> <br>- "<a href="https://www.rehabiljournal.com/articles/know-thy-limits-calibrated-uncertainty-for-safer-rehabilitation.html">Know Thy Limits: Calibrated Uncertainty for Safer Rehabilitation</a>" - <em>Journal of Rehabilitation Therapy, 2026</em> <br>- "Degrees of
-Uncertainty: Conformal Deep Learning for Core Body Temperature
-Prediction" - <em>Communications Engineering, 2025</em> <br>- "Rapid
-Residual Stress Simulation in Additive Manufacturing through Machine
-Learning" - <em>Additive Manufacturing, 2025</em> <br>-
-"Adaptive Experimental Design" - <em>The Digital Transformation of
-Product Formulation, 2024</em> <br>- "Quantifying Benefits of Imputation
-over QSAR Methods" - <em>J. Chemical Information &amp; Modeling,
-2024</em></p>
-  </div>
-</div>
-<div class="skill-category">
-  <button type="button" class="skill-header" aria-expanded="false" onclick="toggleSkill(this)">
-    <strong>Conference Presentations (2024-2025)</strong>
-    <span class="skill-toggle" aria-hidden="true">▼</span>
-  </button>
-  <div class="skill-content">
-    <p>- AIChE Global
-Process Safety Conference 2025 - ML in Process Safety <br>- AIM 2025
-Conference - Federated Learning in Materials Science <br>- User Group
-Meeting 2025 - NOA Agentic AI System Demo <br>- AIChE Spring
-Meeting 2024 - ML for Chemicals &amp; Materials R&amp;D</p>
-  </div>
-</div>
-<div class="skill-category">
-  <button type="button" class="skill-header" aria-expanded="false" onclick="toggleSkill(this)">
-    <strong>Webinars &amp; Workshops</strong>
-    <span class="skill-toggle" aria-hidden="true">▼</span>
-  </button>
-  <div class="skill-content">
-    <p>- "Can Agentic AI
-Transform Chemicals &amp; Materials R&amp;D?" (2025) <br>- "Tracking LLMs in Materials Science"
-(2024) <br>- "Revolutionizing
-Energy Storage with AI" (2023) <br>- Multiple formulation development and DoE webinars (2021-2024)</p>
-  </div>
-</div>
-<div class="skill-category">
-  <button type="button" class="skill-header" aria-expanded="false" onclick="toggleSkill(this)">
-    <strong>Ongoing Research (2025-2026)</strong>
-    <span class="skill-toggle" aria-hidden="true">▼</span>
-  </button>
-  <div class="skill-content">
-    <p>- Targets Up Front for More Focused Adaptive Design <br>- Machine Learning for Oligonucleotides <br>- The Benefits of Accelerators for Science <br>- Federated Learning for Adaptive Design</p>
-  </div>
-</div>
-<p><a href="https://scholar.google.com/citations?user=G7DjT5kAAAAJ">Google Scholar</a>: 30+ publications with 380+ citations.</p>
-<hr />
-<h2 id="education-certifications">Education &amp; Certifications</h2>
-<p><strong>PhD in Materials Science with Machine Learning</strong><br>
-<em>University of Leicester</em> | September 2016 - June 2021 <br>-
-Sponsored by Rolls-Royce plc <br>- Thesis: <a href="https://figshare.le.ac.uk/articles/thesis/Patterns_in_Directionally_Solidified_Alloys/19336604">"Patterns in Directionally
-Solidified Alloys"</a> (algorithmic microstructure analysis) <br>- Developed
-image feature recognition tool (DenMap) for automated microstructure
-analysis <br>- 16 publications during PhD, 4 as first author <br>- Advanced
-training: Solidification Modeling (ESI Group, Switzerland)</p>
-<p><strong>MEng (Mechanical) with First Class Honours</strong><br>
-<em>University of Leicester</em> | September 2011 - June 2016</p>
-<p><strong>Professional Certifications:</strong> <br>- Chartered Engineer
-(CEng) <br>- Professional Member, Institute of Materials, Minerals and
-Mining (MIMMM) <br>- Associate Fellow of Higher Education Academy (AFHEA) <br>-
-LangChain <a href="https://certs.langchain.com/374c43df-233b-4647-a50d-91b83e8d262f">Certified Agent Engineer</a> <br>-
-Essential Management Skills Certificate <br>- IBM Data Science
-Certificate</p>
-<hr />
-<h2 id="professional-activities">Professional Activities</h2>
+<h2 id="publications-thought-leadership">Publications and talks</h2>
+<p><a href="https://scholar.google.com/citations?user=G7DjT5kAAAAJ">Google Scholar</a>: 30+ publications with 380+ citations. Recent highlights below; not exhaustive.</p>
+
+<h3 id="recent-publications">Recent publications (2024–2026)</h3>
 <ul>
-<li><strong>Visiting Expert</strong> - University of Leicester
-(2024-Present) - Academic collaboration, concept reviews, and research
-supervision</li>
-<li><strong>Grant Evaluator</strong> - BEDAI Research Proposals (Jan-Feb
-2025)</li>
-<li><strong>Consortium Leadership</strong> - AgenticAI Consortium
-Proposal Development (Feb 2025)</li>
-<li><strong>Peer Reviewer</strong> - International Dairy Journal, Acta
-Materialia, Scientific Reports, Materials Characterization</li>
+  <li>“<a href="https://arxiv.org/abs/2603.06394">Talk Freely, Execute Strictly: Schema-Gated Agentic AI for Flexible and Reproducible Scientific Workflows</a>”, <em>arXiv preprint</em>, 2026</li>
+  <li>“<a href="https://intellegens.com/wp-content/uploads/2026/02/Trustworthy-AI-agents-NOA.pdf">Building Trustworthy AI Agents for Science: Lessons from NOA, a schema-gated conversational research testbed</a>”, <em>Intellegens technical paper</em>, 2026</li>
+  <li>“<a href="https://www.rehabiljournal.com/articles/know-thy-limits-calibrated-uncertainty-for-safer-rehabilitation.html">Know Thy Limits: Calibrated Uncertainty for Safer Rehabilitation</a>”, <em>Journal of Rehabilitation Therapy</em>, 2026</li>
+  <li>“<a href="https://www.nature.com/articles/s44172-025-00548-6">Degrees of Uncertainty: Conformal Deep Learning for Core Body Temperature Prediction</a>”, <em>Communications Engineering</em>, 2025</li>
+  <li>“<a href="https://www.sciencedirect.com/science/article/pii/S2214860424007577">Rapid Residual Stress Simulation in Additive Manufacturing through Machine Learning</a>”, <em>Additive Manufacturing</em>, 2025</li>
+  <li>“<a href="https://www.taylorfrancis.com/chapters/edit/10.1201/9781003385974-15/adaptive-experimental-design-joel-strickland-phillip-woolston-thomas-whitehead">Adaptive Experimental Design</a>”, <em>The Digital Transformation of Product Formulation</em>, 2024</li>
+  <li>“<a href="https://pubs.acs.org/doi/10.1021/acs.jcim.3c01662">Quantifying Benefits of Imputation over QSAR Methods</a>”, <em>Journal of Chemical Information and Modeling</em>, 2024</li>
 </ul>
-<hr />
-<h2 id="beyond-work">Beyond Work</h2>
-<p><strong>Continental Divide Trail (2017)</strong> — Hiked 3,100 miles from Mexico to Canada along the Rocky Mountains over 6 months, raising funds for <a href="https://www.mqmentalhealth.org/">MQ Mental Health</a> and the University of Leicester's Widening Participation scheme. One of approximately 200 annual completions. [<a href="https://www.facebook.com/UniofLeicester/videos/1762538647120237/">University feature</a> | <a href="https://www.facebook.com/walkingthecdt/">Trail journal</a>]</p>
 
+<h3 id="conference-presentations">Conference presentations (2024–2025)</h3>
+<ul>
+  <li>AIChE Global Process Safety Conference 2025: machine learning in process safety</li>
+  <li>AIM 2025 Conference: federated learning in materials science</li>
+  <li>User Group Meeting 2025: NOA agentic AI system demonstration</li>
+  <li>AIChE Spring Meeting 2024: machine learning for chemicals and materials R&amp;D</li>
+</ul>
+
+<h3 id="webinars-workshops">Webinars and workshops</h3>
+<ul>
+  <li>“Can Agentic AI Transform Chemicals &amp; Materials R&amp;D?” (2025)</li>
+  <li>“Tracking LLMs in Materials Science” (2024)</li>
+  <li>“Revolutionising Energy Storage with AI” (2023)</li>
+  <li>Formulation development and design-of-experiments webinars (2021–2024)</li>
+</ul>
+
+<h3 id="selected-research-topics">Selected research topics</h3>
+<p>Topics explored at Intellegens, 2025–2026:</p>
+<ul>
+  <li>Targets up front for more focused adaptive design</li>
+  <li>Machine learning for oligonucleotides</li>
+  <li>The benefits of accelerators for science</li>
+  <li>Federated learning for adaptive design</li>
+</ul>
+
+<h2 id="education-certifications">Education and certifications</h2>
+<h3 id="phd">PhD in Materials Science with Machine Learning</h3>
+<p class="career-dates">University of Leicester · September 2016 – June 2021</p>
+<ul>
+  <li>Sponsored by Rolls-Royce plc</li>
+  <li>Thesis: “<a href="https://figshare.le.ac.uk/articles/thesis/Patterns_in_Directionally_Solidified_Alloys/19336604">Patterns in Directionally Solidified Alloys</a>” (algorithmic microstructure analysis)</li>
+  <li>Developed DenMap, an image feature recognition tool for automated microstructure analysis</li>
+  <li>16 publications during the PhD, 4 as first author</li>
+  <li>Advanced training: solidification modelling (ESI Group, Switzerland)</li>
+</ul>
+<h3 id="meng">MEng Mechanical Engineering, First Class Honours</h3>
+<p class="career-dates">University of Leicester · September 2011 – June 2016</p>
+<h3 id="professional-certifications">Professional certifications</h3>
+<ul>
+  <li>Chartered Engineer (CEng)</li>
+  <li>Professional Member, Institute of Materials, Minerals and Mining (MIMMM)</li>
+  <li>Associate Fellow of the Higher Education Academy (AFHEA)</li>
+  <li>LangChain <a href="https://certs.langchain.com/374c43df-233b-4647-a50d-91b83e8d262f">Certified Agent Engineer</a></li>
+  <li>Essential Management Skills Certificate</li>
+  <li>IBM Data Science Certificate</li>
+</ul>
+
+<h2 id="professional-activities">Professional activities</h2>
+<ul>
+  <li><strong>Visiting Expert</strong>, University of Leicester (2024–present): academic collaboration, concept reviews, and research supervision</li>
+  <li><strong>Grant Evaluator</strong>, BEDAI research proposals (January–February 2025)</li>
+  <li><strong>Consortium Leadership</strong>, AgenticAI Consortium proposal development (February 2025)</li>
+  <li><strong>Peer Reviewer</strong>: <em>International Dairy Journal</em>, <em>Acta Materialia</em>, <em>Scientific Reports</em>, <em>Materials Characterization</em></li>
+</ul>
+
+<h2 id="beyond-work">Beyond work</h2>
+<p><strong>Continental Divide Trail (2017):</strong> hiked 3,100 miles from Mexico to Canada along the Rocky Mountains over six months, raising funds for <a href="https://www.mqmentalhealth.org/">MQ Mental Health</a> and the University of Leicester’s Widening Participation scheme. One of approximately 200 annual completions. (<a href="https://www.facebook.com/UniofLeicester/videos/1762538647120237/">University feature</a>, <a href="https://www.facebook.com/walkingthecdt/">trail journal</a>)</p>
 <p>I later spent six months working remotely across Central and South America.</p>
 </main>
 
@@ -437,33 +280,16 @@ Materialia, Scientific Reports, Materials Characterization</li>
 <div id="footer-placeholder"></div>
 
 <script src="config.js"></script>
-<script src="nav.js?v=4"></script>
+<script src="nav.js?v=5"></script>
 <script>
-    // Calculate years since PhD started (September 2016)
-    function calculateYears() {
-        const phdStart = new Date(2016, 8, 1);
-        const now = new Date();
-        const years = (now - phdStart) / (1000 * 60 * 60 * 24 * 365.25);
-        return Math.floor(years * 10) / 10;
-    }
-
-    // Update dynamic years on page load
+    // Whole years since the PhD started (September 2016)
     document.addEventListener('DOMContentLoaded', function() {
         const cvYears = document.getElementById('cv-years');
         if (cvYears) {
-            cvYears.textContent = calculateYears().toFixed(1);
+            const years = (new Date() - new Date(2016, 8, 1)) / (1000 * 60 * 60 * 24 * 365.25);
+            cvYears.textContent = Math.floor(years);
         }
     });
-    
-    // Toggle expandable skill sections
-    function toggleSkill(header) {
-        const content = header.nextElementSibling;
-        const toggle = header.querySelector('.skill-toggle');
-        
-        content.classList.toggle('expanded');
-        toggle.classList.toggle('expanded');
-        header.setAttribute('aria-expanded', content.classList.contains('expanded'));
-    }
 </script>
 </body>
 </html>

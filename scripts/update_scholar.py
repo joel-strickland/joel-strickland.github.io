@@ -130,11 +130,7 @@ def main():
             [
                 (r"\d+\+ citations", f"{citations}+ citations"),
                 (r"\d+\+ publications", f"{publications}+ publications"),
-                (
-                    r"<strong>Total Publications:</strong> \d+\+ papers",
-                    f"<strong>Total Publications:</strong> {publications}+ papers",
-                ),
-                (r'id="cv-years">[0-9.]+</span>', f'id="cv-years">{years}</span>'),
+                (r'(id="cv-years">)\d+(</span>)', rf"\g<1>{int(years)}\g<2>"),
             ],
         )
 

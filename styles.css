@@ -329,9 +329,37 @@ a:hover {
 .career-timeline article + article { margin-top: 1.5rem; }
 .career-dates { color: var(--text-2); font-size: 0.95em; }
 
+@page { margin: 15mm 14mm; }
 @media print {
+    body { padding-top: 0 !important; }
+    footer, .quick-nav, .cv-print, .nav-overlay { display: none !important; }
+    .cv-content {
+        max-width: none;
+        padding: 0 !important;
+        font-size: 10.5pt;
+        line-height: 1.45;
+    }
+    .cv-content p, .cv-content li { max-width: none; }
+    .cv-content h1 {
+        font-size: 22pt;
+        border-image: none;
+        border-bottom: 2px solid #1a1a1a;
+        padding-bottom: 6pt;
+        margin-bottom: 6pt;
+    }
+    .cv-content h2 {
+        font-size: 14pt;
+        margin-top: 16pt;
+        padding-bottom: 4pt;
+        break-after: avoid;
+    }
+    .cv-content h2::before { display: none; }
+    .cv-content h3 { font-size: 12pt; margin-top: 12pt; break-after: avoid; }
     .career-timeline { border: 0; padding-inline-start: 0; }
-    .career-timeline h4 { break-after: avoid; }
+    .career-timeline h4 { font-size: 11pt; break-after: avoid; }
+    .career-timeline article, .cv-content li, .cv-skills dd { break-inside: avoid; }
+    .cv-employer + .cv-employer { margin-top: 14pt; }
+    a { text-decoration: none; }
 }
 
 /* ============================================
@@ -1171,6 +1199,46 @@ footer a:hover {
     margin-top: 32px;
     font-size: 1.2rem;
     font-weight: 700;
+}
+.cv-content h1 { border-image: linear-gradient(90deg, var(--accent), var(--secondary)) 1; }
+.cv-role {
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+}
+.cv-contact {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+.cv-print {
+    padding: 10px 18px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.cv-employer + .cv-employer { margin-top: 2.5rem; }
+.career-timeline h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0;
+}
+.career-timeline .career-dates { margin-bottom: 0.4rem; }
+.cv-content ul { padding-left: 1.25rem; }
+.cv-content li { margin-bottom: 0.3rem; }
+.cv-columns {
+    columns: 2 20rem;
+    column-gap: 2.5rem;
+}
+.cv-columns li { break-inside: avoid; }
+.cv-skills {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 0.6rem 1.5rem;
+}
+.cv-skills dt { color: var(--text); }
+.cv-skills dd { margin: 0; color: var(--text-2); }
+@media (max-width: 640px) {
+    .cv-skills { grid-template-columns: 1fr; gap: 0.1rem; }
+    .cv-skills dd { margin-bottom: 0.6rem; }
 }
 .cv-content hr {
     border: none;
