@@ -35,7 +35,7 @@ A small Python build script (`scripts/build_site.py`) turns the content in `_con
 | `_templates/article.html` | Layout for original articles |
 | `scripts/build_site.py` | Build script; `scripts/tests/` holds its tests |
 | `styles.css` | Design tokens and all shared styles |
-| `nav.js`, `loop.js`, `filter.js`, `article.js` | Mobile menu, production loop, list filters, article copy buttons |
+| `nav.js`, `loop.js`, `filter.js`, `article.js`, `stats.js` | Mobile menu, production loop, list filters, article copy buttons, credibility-figure count-up |
 | `assets/images/` | Resized headshot and the social sharing image |
 | `headshot.jpeg` | Original photo (kept for existing share previews and JSON-LD) |
 | `scholar-data.json`, `scripts/update_scholar.py` | Google Scholar totals and the script that refreshes them |
