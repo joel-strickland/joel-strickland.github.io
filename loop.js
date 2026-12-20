@@ -69,19 +69,44 @@ document.querySelectorAll('[data-loop]').forEach(figure => {
         });
     }
 
+    // Switch when the dot lines up with the approaching edge of the box.
+    // Clockwise from Build those edges are left, top, right, and bottom.
+    // Measure on resize only, since the buttons stack their icons on mobile.
+    const orbit = signal.ownerSVGElement;
+    let approach = phases.map(() => 0);
+    function measureEdges() {
+        const width = orbit.getBoundingClientRect().width;
+        if (!width) return;
+        const view = orbit.viewBox.baseVal;
+        const radius = (view.height / 2 - signal.cy.baseVal.value) * width / view.width;
+        approach = buttons.map((button, index) => {
+            const box = button.getBoundingClientRect();
+            const half = (index % 2 ? box.height : box.width) / 2;
+            return Math.asin(Math.min(1, half / radius)) / (2 * Math.PI);
+        });
+        paint();
+    }
+
+    function stageAt(turn) {
+        const previous = Math.floor(turn * phases.length);
+        const next = (previous + 1) % phases.length;
+        const boundary = (previous + 1) / phases.length - approach[next];
+        return turn >= boundary ? next : previous;
+    }
+
     function paint() {
         signal.style.transform = `rotate(${position}turn)`;
-        const nearest = Math.round(position * phases.length) % phases.length;
-        if (nearest !== lit) {
-            lit = nearest;
+        const stage = stageAt(position);
+        if (stage !== lit) {
+            lit = stage;
             phases.forEach((phase, i) => phase.classList.toggle('is-lit', i === lit));
             if (currentLabel) currentLabel.textContent = buttons[lit].textContent.trim();
         }
         if (!comparison?.checked) return;
         manualSignal.style.transform = `rotate(${manualPosition}turn)`;
-        const nearestManual = Math.round(manualPosition * phases.length) % phases.length;
-        if (nearestManual !== manualStage) {
-            manualStage = nearestManual;
+        const manual = stageAt(manualPosition);
+        if (manual !== manualStage) {
+            manualStage = manual;
             manualLabel.textContent = buttons[manualStage].textContent.trim();
         }
     }
@@ -165,6 +190,13 @@ document.querySelectorAll('[data-loop]').forEach(figure => {
     controls.hidden = false;
     setRunning(running);
     goTo(0);
-    paint();
     figure.classList.add('is-interactive');
+    measureEdges();
+    if ('ResizeObserver' in window) {
+        const observer = new ResizeObserver(measureEdges);
+        observer.observe(orbit);
+        buttons.forEach(button => observer.observe(button));
+    } else {
+        window.addEventListener('resize', measureEdges);
+    }
 });
