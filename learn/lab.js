@@ -7,7 +7,6 @@
 
     function showMode() {
         const scale = location.hash === '#scale';
-        loop.dispatchEvent(new Event('pause-loop'));
         modes.forEach(link => {
             const active = (link.hash === '#scale') === scale;
             lab.querySelector(link.hash).hidden = !active;
@@ -40,6 +39,7 @@
         return original;
     });
     const capabilities = [...lab.querySelectorAll('.capability')];
+    const compareToggle = lab.querySelector('[data-compare]');
     const reset = lab.querySelector('[data-reset]');
     const progress = lab.querySelector('[data-progress]');
 
@@ -55,6 +55,9 @@
             originals[i].hidden = !effects.length;
             phases[i].classList.toggle('assisted', effects.length > 0);
         });
+        compareToggle.disabled = !enabled.length;
+        if (compareToggle.disabled) compareToggle.checked = false;
+        loop.dispatchEvent(new CustomEvent('workflow', { detail: enabled.length }));
         selectStage(index);
     }
 
@@ -82,7 +85,7 @@
             updateWorkflow(stage);
         });
     });
-    reset.hidden = progress.hidden = false;
+    reset.hidden = progress.hidden = compareToggle.closest('.pace').hidden = false;
     reset.addEventListener('click', () => {
         capabilities.forEach(row => row.querySelector('input').checked = false);
         explain(null);
