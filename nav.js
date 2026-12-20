@@ -21,7 +21,7 @@
             <div class="nav-links" id="site-nav-links">
                 <a href="${prefix}#production-loop">How I work</a>
                 <a href="${prefix}#writing">Writing</a>
-                <a href="${prefix}#portfolio">Work</a>
+                <a href="${prefix}#work">Work</a>
                 <a href="/cv.html"${isCV ? ' class="active" aria-current="page"' : ''}>CV</a>
                 <a href="${prefix}#contact" class="btn-contact">Contact</a>
             </div>
