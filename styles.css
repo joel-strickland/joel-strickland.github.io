@@ -358,11 +358,14 @@ a:hover {
     border-left: 4px solid var(--accent-strong);
     border-radius: var(--radius-sm);
 }
-.loop-panel-text { flex: 1 1 22rem; min-height: 5.5rem; }
+.loop-panel-text { flex: 1 1 22rem; min-height: 6.75rem; }
+@media (max-width: 575px) { .loop-panel-text { min-height: 8.5rem; } }
 .loop-panel p { margin: 0; }
 .loop-panel-step { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
 .loop-panel-title { font-weight: 700; color: var(--text); font-size: 1.1rem; }
 .loop-play {
+    /* Fixed width so the label change to "Stop" does not move the layout. */
+    min-width: 12rem;
     min-height: 40px;
     padding: 8px 14px;
     font: inherit;
