@@ -88,11 +88,6 @@
             }
         }
         
-        /* Button animation specific to index */
-        .btn-primary-custom {
-            animation: gradientShift 4s ease infinite;
-        }
-        
         /* Bootstrap overrides specific to index */
         .btn-lg {
             padding: 16px 32px !important;
@@ -221,7 +216,7 @@
             <div class="col-md-4">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h5 class="card-title">Data-to-Insight Solutions</h5>
+                        <h3 class="card-title h5">Data-to-Insight Solutions</h3>
                         <p class="card-text">Turning messy, complex data into actionable decisions—especially industrial datasets.</p>
                     </div>
                 </div>
@@ -229,7 +224,7 @@
             <div class="col-md-4">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h5 class="card-title">ML Systems &amp; Backends</h5>
+                        <h3 class="card-title h5">ML Systems &amp; Backends</h3>
                         <p class="card-text">Building ML pipelines and backend services (APIs, data flows); end-to-end solution architecture from data to deployed service.</p>
                     </div>
                 </div>
@@ -237,7 +232,7 @@
             <div class="col-md-4">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h5 class="card-title">Enterprise Enablement</h5>
+                        <h3 class="card-title h5">Enterprise Enablement</h3>
                         <p class="card-text">Technical workshops, training, and translating business requirements into delivery roadmaps.</p>
                     </div>
                 </div>
@@ -245,7 +240,7 @@
             <div class="col-md-4">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h5 class="card-title">Agentic AI &amp; LLM Systems</h5>
+                        <h3 class="card-title h5">Agentic AI &amp; LLM Systems</h3>
                         <p class="card-text">Autonomous agents, multi-agent architectures, and RAG systems built with LangChain/LangGraph—when LLMs are the right tool for the problem.</p>
                     </div>
                 </div>
@@ -253,7 +248,7 @@
             <div class="col-md-4">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h5 class="card-title">Technical Demos &amp; Prototyping</h5>
+                        <h3 class="card-title h5">Technical Demos &amp; Prototyping</h3>
                         <p class="card-text">Building custom proofs-of-concept and demonstrations for enterprise stakeholders.</p>
                     </div>
                 </div>
@@ -261,7 +256,7 @@
             <div class="col-md-4">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h5 class="card-title">Thought Leadership</h5>
+                        <h3 class="card-title h5">Thought Leadership</h3>
                         <p class="card-text">Speaking at webinars and conferences on AI/ML applications and industrial transformation.</p>
                     </div>
                 </div>
@@ -277,12 +272,12 @@
         
         <!-- Filter buttons -->
         <div class="portfolio-filters mb-4">
-            <button class="filter-btn" data-filter="all">All</button>
-            <button class="filter-btn active" data-filter="casestudy">Highlights</button>
-            <button class="filter-btn" data-filter="publication">Publications</button>
-            <button class="filter-btn" data-filter="writing">Technical Writing</button>
-            <button class="filter-btn" data-filter="webinar">Webinars</button>
-            <button class="filter-btn" data-filter="talk">Talks</button>
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="false">All</button>
+            <button type="button" class="filter-btn active" data-filter="casestudy" aria-pressed="true">Highlights</button>
+            <button type="button" class="filter-btn" data-filter="publication" aria-pressed="false">Publications</button>
+            <button type="button" class="filter-btn" data-filter="writing" aria-pressed="false">Technical Writing</button>
+            <button type="button" class="filter-btn" data-filter="webinar" aria-pressed="false">Webinars</button>
+            <button type="button" class="filter-btn" data-filter="talk" aria-pressed="false">Talks</button>
         </div>
         
         <style>
@@ -320,7 +315,7 @@
                 opacity: 0.1;
             }
             .filter-btn.active {
-                background: var(--accent);
+                background: var(--accent-strong);
                 color: white;
                 border-color: transparent;
                 transform: translateY(-2px);
@@ -392,8 +387,8 @@
                 <a href="https://github.com/joel-langchain/throughline" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Open-Source Project &mdash; deepagents / LangGraph, 2026</h6>
-                            <h5 class="card-title">Throughline &mdash; Weekly AI-News Agent</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Open-Source Project &mdash; deepagents / LangGraph, 2026</p>
+                            <h3 class="card-title h5">Throughline &mdash; Weekly AI-News Agent</h3>
                             <div class="case-study-text">
                                 <div class="case-study-section">
                                     <strong>Role:</strong> Designed and built end to end on deepagents&mdash;an agent that reads the week's writing and returns one cited report, structured as four loops: agent, verification, event, and improvement.
@@ -410,8 +405,8 @@
                 <a href="https://intellegens.com/intellegens-wins-frontier-ai-grant-to-drive-next-gen-materials-innovation/" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Grant &mdash; Innovate UK Frontier AI, 2026</h6>
-                            <h5 class="card-title">Adaptive World Models for Experimental Design</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Grant &mdash; Innovate UK Frontier AI, 2026</p>
+                            <h3 class="card-title h5">Adaptive World Models for Experimental Design</h3>
                             <div class="case-study-text">
                                 <div class="case-study-section">
                                     <strong>Role:</strong> Co-developed the core concept, then sole author of the winning application. The idea: training world models (the planning AI behind systems like MuZero) on synthetic trajectories from physics simulators, so they work in manufacturing's sparse-data regime where standard methods need millions of examples.
@@ -428,8 +423,8 @@
                 <a href="https://www.nature.com/articles/s44172-025-00548-6" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Case Study — Equivital | Journal, 2025</h6>
-                            <h5 class="card-title">Conformal Deep Learning for Core Body Temperature</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Case Study — Equivital | Journal, 2025</p>
+                            <h3 class="card-title h5">Conformal Deep Learning for Core Body Temperature</h3>
                             <div class="case-study-text">
                                 <div class="case-study-section">
                                     <strong>Role:</strong> Conceived study, designed/implemented conformal deep learning framework, developed SCOPE algorithm, performed all ML experiments/analyses, wrote manuscript.
@@ -446,8 +441,8 @@
                 <a href="https://intellegens.com/advanced-materials-and-processes-at-voestalpine/" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Case Study — voestalpine, 2024</h6>
-                            <h5 class="card-title">Advanced Materials & Processes at voestalpine</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Case Study — voestalpine, 2024</p>
+                            <h3 class="card-title h5">Advanced Materials & Processes at voestalpine</h3>
                             <div class="case-study-text">
                                 <div class="case-study-section">
                                     <strong>Role:</strong> Key ML lead from Intellegens supporting voestalpine across 4 use cases—new AM alloy design (identified critical chromium concentration + martensitic phase importance), process parameter optimization, QA KPI generation from sensor/monitoring data, and operational model deployment. Ensured teams understood the tools, why they work, and how to translate ML into their domain.
@@ -464,8 +459,8 @@
                 <a href="https://intellegens.com/developing-food-formulations-at-yili/" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Case Study — Yili, 2023</h6>
-                            <h5 class="card-title">Developing Food Formulations at Yili</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Case Study — Yili, 2023</p>
+                            <h3 class="card-title h5">Developing Food Formulations at Yili</h3>
                             <div class="case-study-text">
                                 <div class="case-study-section">
                                     <strong>Role:</strong> Project lead—data formatting, hierarchical time-series ML modelling (predicting 9-month shelf life), insight extraction via XAI to identify key ingredient drivers among 9 stabilizers and 15 emulsifiers.
@@ -482,8 +477,8 @@
                 <a href="https://intellegens.com/understanding-and-improving-steel-performance-with-ocas/" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Case Study — OCAS (ArcelorMittal), 2022</h6>
-                            <h5 class="card-title">Improving Steel Performance with OCAS</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Case Study — OCAS (ArcelorMittal), 2022</p>
+                            <h3 class="card-title h5">Improving Steel Performance with OCAS</h3>
                             <div class="case-study-text">
                                 <div class="case-study-section">
                                     <strong>Role:</strong> Project lead—built multi-modal PSP models integrating chemistry, treatments (23 unique), processing variables (9), and microstructure images encoded via deep learning + PCA; led process parameter optimization using XAI.
@@ -500,8 +495,8 @@
                 <a href="https://intellegens.com/composite-manufacturing-with-the-amrc/" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Case Study — The AMRC, 2022</h6>
-                            <h5 class="card-title">Composite Manufacturing with The AMRC</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Case Study — The AMRC, 2022</p>
+                            <h3 class="card-title h5">Composite Manufacturing with The AMRC</h3>
                             <div class="case-study-text">
                                 <div class="case-study-section">
                                     <strong>Role:</strong> Project lead—built sparse deep learning model with preprocessing pipeline (grouping + aggregation) to predict tooling failure mechanisms across 55 drill/composite pairs with 23 machining responses; used XAI to streamline experiments.
@@ -518,8 +513,8 @@
                 <a href="https://intellegens.com/fuchs-speeds-lubricant-formulation-development/" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Case Study — FUCHS, 2025</h6>
-                            <h5 class="card-title">Lubricant Formulation Development at FUCHS</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Case Study — FUCHS, 2025</p>
+                            <h3 class="card-title h5">Lubricant Formulation Development at FUCHS</h3>
                             <div class="case-study-text">
                                 <div class="case-study-section">
                                     <strong>Role:</strong> Secured pilot engagement, trained their key champion in ML/adaptive DOE workflows, provided ongoing technical support throughout—champion executed work on their side using 24 historic formulations across 3 DOE cycles generating 30 candidates.
@@ -536,8 +531,8 @@
                 <a href="https://link.springer.com/article/10.1186/s13040-024-00375-z" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Case Study — BAT, Zizo, B-Secur | Journal, 2024</h6>
-                            <h5 class="card-title">Nicotine Pharmacokinetic Modelling for E-Cigarettes</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Case Study — BAT, Zizo, B-Secur | Journal, 2024</p>
+                            <h3 class="card-title h5">Nicotine Pharmacokinetic Modelling for E-Cigarettes</h3>
                             <div class="case-study-text">
                                 <div class="case-study-section">
                                     <strong>Role:</strong> Led all machine learning modelling end-to-end—data preparation, model development, validation, analysis, and results translation.
@@ -556,8 +551,8 @@
                 <a href="https://intellegens.com/webinar-can-agentic-ai-transform-chemicals-and-materials-rd/" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Webinar, 2025</h6>
-                            <h5 class="card-title">Can Agentic AI Transform Chemicals & Materials R&D?</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Webinar, 2025</p>
+                            <h3 class="card-title h5">Can Agentic AI Transform Chemicals & Materials R&D?</h3>
                             <p class="card-text small">Agentic AI (tool-using LLM-driven systems) to coordinate/automate R&D workflows—early insights and examples for chemicals/materials R&D.</p>
                         </div>
                     </div>
@@ -567,8 +562,8 @@
                 <a href="https://intellegens.com/webinar-12-nov-empowering-advanced-material-and-process-development-with-machine-learning/" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Webinar — voestalpine, 2024</h6>
-                            <h5 class="card-title">Empowering Advanced Material & Process Development</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Webinar — voestalpine, 2024</p>
+                            <h3 class="card-title h5">Empowering Advanced Material & Process Development</h3>
                             <p class="card-text small">ML in additive manufacturing to optimise new alloys, accelerate process-parameter development, improve process monitoring, and design better heat treatments.</p>
                         </div>
                     </div>
@@ -578,8 +573,8 @@
                 <a href="https://intellegens.com/webinar-15-mar-optimising-additive-manufacturing-processes-with-machine-learning/" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Webinar — LLNL, 2023</h6>
-                            <h5 class="card-title">Lawrence Livermore National Lab Shares AM Insights</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Webinar — LLNL, 2023</p>
+                            <h3 class="card-title h5">Lawrence Livermore National Lab Shares AM Insights</h3>
                             <p class="card-text small">ML to improve repeatability/quality in additive manufacturing; LLNL work using ML to predict and optimise print parameters.</p>
                         </div>
                     </div>
@@ -589,8 +584,8 @@
                 <a href="https://web.archive.org/web/20260314025611/https://intellegens.com/webinar-transforming-materials-and-process-development-through-machine-learning/" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Webinar — Lucideon, 2021</h6>
-                            <h5 class="card-title">Transforming Materials & Process Development</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Webinar — Lucideon, 2021</p>
+                            <h3 class="card-title h5">Transforming Materials & Process Development</h3>
                             <p class="card-text small">ML applied to controlled release drug delivery, battery tech, ceramics, polymers, and complex formulations.</p>
                         </div>
                     </div>
@@ -600,8 +595,8 @@
                 <a href="https://intellegens.com/webinar-machine-learning-for-formulation-development-a-food-industry-case-study/" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Webinar — Yili, 2023</h6>
-                            <h5 class="card-title">Formulation Development: A Food Industry Case Study</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Webinar — Yili, 2023</p>
+                            <h3 class="card-title h5">Formulation Development: A Food Industry Case Study</h3>
                             <p class="card-text small">How formulation teams use ML to reduce experimentation, gain system insight, and find new recipes/processing paths.</p>
                         </div>
                     </div>
@@ -611,8 +606,8 @@
                 <a href="https://web.archive.org/web/20260812141812/https://intellegens.com/webinar-design-of-experiments-made-easy-with-machine-learning/" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Webinar, 2024</h6>
-                            <h5 class="card-title">Design of Experiments Made Easy with ML</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Webinar, 2024</p>
+                            <h3 class="card-title h5">Design of Experiments Made Easy with ML</h3>
                             <p class="card-text small">ML-led Design of Experiments positioned as reducing experiments by ~50–80% via adaptive DOE and graphical analysis tools.</p>
                         </div>
                     </div>
@@ -622,8 +617,8 @@
                 <a href="https://web.archive.org/web/20260808190219/https://www.uk-cpi.com/events/batteries-manufacturing-made-smarter" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Webinar — CPI, 2024</h6>
-                            <h5 class="card-title">Digital Tech and AI for Battery Industrialisation (AMBIC)</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Webinar — CPI, 2024</p>
+                            <h3 class="card-title h5">Digital Tech and AI for Battery Industrialisation (AMBIC)</h3>
                             <p class="card-text small">AI, simulation, predictive modelling, adaptive DOE, and image analysis to improve battery material development and manufacturing.</p>
                         </div>
                     </div>
@@ -635,8 +630,8 @@
                 <a href="https://intellegens.com/wp-content/uploads/2026/02/Trustworthy-AI-agents-NOA.pdf" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Technical Paper, 2026</h6>
-                            <h5 class="card-title">Building Trustworthy AI Agents for Science</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Technical Paper, 2026</p>
+                            <h3 class="card-title h5">Building Trustworthy AI Agents for Science</h3>
                             <p class="card-text small">Lessons from NOA, a schema-gated conversational research testbed—exploring how to deliver accuracy, control, transparency and flexibility through validated tools and deterministic workflows for scientific R&D.</p>
                         </div>
                     </div>
@@ -646,8 +641,8 @@
                 <a href="https://intellegens.com/wp-content/uploads/2025/06/Agentic-AI-in-R-and-D-Jun-2025.pdf" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Seminar Summary, 2025</h6>
-                            <h5 class="card-title">The Future of Agentic AI in R&D</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Seminar Summary, 2025</p>
+                            <h3 class="card-title h5">The Future of Agentic AI in R&D</h3>
                             <p class="card-text small">Strategic summary from invitation-only seminar on agentic AI as workflow-orchestrating, tool-using LLM systems—opportunities and challenges.</p>
                         </div>
                     </div>
@@ -657,8 +652,8 @@
                 <a href="https://intellegens.com/mapping-whats-next-for-conversational-ai-in-alchemite/" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Blog, 2026</h6>
-                            <h5 class="card-title">Mapping What's Next for Conversational AI in Alchemite</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Blog, 2026</p>
+                            <h3 class="card-title h5">Mapping What's Next for Conversational AI in Alchemite</h3>
                             <p class="card-text small">Balancing conversational flexibility with execution determinism—how to make scientific software easier to use without sacrificing reproducibility.</p>
                         </div>
                     </div>
@@ -668,8 +663,8 @@
                 <a href="https://intellegens.com/conversational-ai-for-science-cutting-through-the-noise/" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Blog, 2026</h6>
-                            <h5 class="card-title">Conversational AI for Science: Cutting Through the Noise</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Blog, 2026</p>
+                            <h3 class="card-title h5">Conversational AI for Science: Cutting Through the Noise</h3>
                             <p class="card-text small">Key learnings from building conversational AI for scientific workflows—why smaller specialist agents, MCP-based determinism, and schema-gated tools outperform monolithic chatbots.</p>
                         </div>
                     </div>
@@ -679,8 +674,8 @@
                 <a href="https://intellegens.com/conversational-ai-for-science-finding-a-route-through-the-jungle/" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Blog, 2025</h6>
-                            <h5 class="card-title">Conversational AI for Science: Finding a Route Through the Jungle</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Blog, 2025</p>
+                            <h3 class="card-title h5">Conversational AI for Science: Finding a Route Through the Jungle</h3>
                             <p class="card-text small">Building trustworthy conversational AI for scientific work—executing validated, reproducible workflows rather than only generating answers.</p>
                         </div>
                     </div>
@@ -690,8 +685,8 @@
                 <a href="https://intellegens.com/agents-of-change/" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Blog, 2025</h6>
-                            <h5 class="card-title">Agents of Change</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Blog, 2025</p>
+                            <h3 class="card-title h5">Agents of Change</h3>
                             <p class="card-text small">What agentic AI means for chemicals/materials R&D—agents orchestrating tools/workflows for optimisation, experimentation, and decision-making.</p>
                         </div>
                     </div>
@@ -701,8 +696,8 @@
                 <a href="https://intellegens.com/tracking-the-potential-for-large-language-models-in-materials-science/" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Blog, 2024</h6>
-                            <h5 class="card-title">Tracking the Potential for LLMs in Materials Science</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Blog, 2024</p>
+                            <h3 class="card-title h5">Tracking the Potential for LLMs in Materials Science</h3>
                             <p class="card-text small">Emerging uses of LLMs in materials science—analysing structured/unstructured information and supporting discovery workflows.</p>
                         </div>
                     </div>
@@ -712,8 +707,8 @@
                 <a href="https://intellegens.com/three-ways-ai-can-switch-on-battery-research/" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Blog</h6>
-                            <h5 class="card-title">Three Ways AI Can Switch On Battery Research</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Blog</p>
+                            <h3 class="card-title h5">Three Ways AI Can Switch On Battery Research</h3>
                             <p class="card-text small">ML/adaptive experimental methods to accelerate battery innovation—multi-parameter optimisation across materials, formulations, and manufacturing.</p>
                         </div>
                     </div>
@@ -723,8 +718,8 @@
                 <a href="https://intercalationstation.substack.com/p/revolutionising-energy-storage-the" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Technical Report, Substack</h6>
-                            <h5 class="card-title">Revolutionising Energy Storage: AI and Experimental Design</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Technical Report, Substack</p>
+                            <h3 class="card-title h5">Revolutionising Energy Storage: AI and Experimental Design</h3>
                             <p class="card-text small">How AI/machine learning can supercharge battery optimisation—produced in collaboration with Intellegens for the battery industry.</p>
                         </div>
                     </div>
@@ -735,8 +730,8 @@
             <div class="col-md-6 portfolio-item" data-type="talk" data-index="1">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h6 class="card-subtitle mb-2 text-muted">Conference, 2025</h6>
-                        <h5 class="card-title">AIChE Global Process Safety Conference</h5>
+                        <p class="card-subtitle h6 mb-2 text-muted">Conference, 2025</p>
+                        <h3 class="card-title h5">AIChE Global Process Safety Conference</h3>
                         <p class="card-text small">ML applications in process safety</p>
                     </div>
                 </div>
@@ -744,8 +739,8 @@
             <div class="col-md-6 portfolio-item" data-type="talk" data-index="2">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h6 class="card-subtitle mb-2 text-muted">Conference, 2025</h6>
-                        <h5 class="card-title">AIM 2025: Federated Learning in Materials Science</h5>
+                        <p class="card-subtitle h6 mb-2 text-muted">Conference, 2025</p>
+                        <h3 class="card-title h5">AIM 2025: Federated Learning in Materials Science</h3>
                         <p class="card-text small">Privacy-preserving ML for R&D at AI in Materials conference</p>
                     </div>
                 </div>
@@ -753,8 +748,8 @@
             <div class="col-md-6 portfolio-item" data-type="talk" data-index="3">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h6 class="card-subtitle mb-2 text-muted">Conference, 2024</h6>
-                        <h5 class="card-title">AIChE Spring Meeting</h5>
+                        <p class="card-subtitle h6 mb-2 text-muted">Conference, 2024</p>
+                        <h3 class="card-title h5">AIChE Spring Meeting</h3>
                         <p class="card-text small">ML for Process Safety presentation</p>
                     </div>
                 </div>
@@ -762,8 +757,8 @@
             <div class="col-md-6 portfolio-item" data-type="talk" data-index="4">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h6 class="card-subtitle mb-2 text-muted">Conference, 2023</h6>
-                        <h5 class="card-title">CATMAT Phase 2 Meeting, Birmingham</h5>
+                        <p class="card-subtitle h6 mb-2 text-muted">Conference, 2023</p>
+                        <h3 class="card-title h5">CATMAT Phase 2 Meeting, Birmingham</h3>
                         <p class="card-text small">How ML + adaptive experimental design can accelerate battery R&D</p>
                     </div>
                 </div>
@@ -771,8 +766,8 @@
             <div class="col-md-6 portfolio-item" data-type="talk" data-index="5">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h6 class="card-subtitle mb-2 text-muted">Conference, 2023</h6>
-                        <h5 class="card-title">3rd International Forum on Intelligent Metallurgy & Materials, Beijing</h5>
+                        <p class="card-subtitle h6 mb-2 text-muted">Conference, 2023</p>
+                        <h3 class="card-title h5">3rd International Forum on Intelligent Metallurgy & Materials, Beijing</h3>
                         <p class="card-text small">Metallurgical Optimisation with ML: From Unstructured Data to Structured Insights</p>
                     </div>
                 </div>
@@ -780,8 +775,8 @@
             <div class="col-md-6 portfolio-item" data-type="talk" data-index="6">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h6 class="card-subtitle mb-2 text-muted">Conference, 2022</h6>
-                        <h5 class="card-title">The Advanced Materials Show</h5>
+                        <p class="card-subtitle h6 mb-2 text-muted">Conference, 2022</p>
+                        <h3 class="card-title h5">The Advanced Materials Show</h3>
                         <p class="card-text small">Information Alchemy: Extracting Value from Real-World Experimental Data in Materials R&D</p>
                     </div>
                 </div>
@@ -792,8 +787,8 @@
                 <a href="https://arxiv.org/abs/2603.06394" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Preprint, 2026</h6>
-                            <h5 class="card-title">Schema-Gated Agentic AI for Scientific Workflows</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Preprint, 2026</p>
+                            <h3 class="card-title h5">Schema-Gated Agentic AI for Scientific Workflows</h3>
                             <p class="card-text small">arXiv<br>
                             <span class="text-muted" style="font-size: 0.85em;">Proposes schema-gated orchestration to balance conversational flexibility with execution determinism in LLM-driven scientific workflows. Interviews with 18 experts across 10 industrial R&D stakeholders; multi-model scoring protocol achieving near-perfect inter-rater reliability.</span></p>
                         </div>
@@ -804,8 +799,8 @@
                 <a href="https://www.nature.com/articles/s44172-025-00548-6" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Journal, 2025</h6>
-                            <h5 class="card-title">Conformal Deep Learning for Core Body Temperature</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Journal, 2025</p>
+                            <h3 class="card-title h5">Conformal Deep Learning for Core Body Temperature</h3>
                             <p class="card-text small">Communications Engineering (Nature)<br>
                             <span class="text-muted" style="font-size: 0.85em;">Safety-critical positioning: introduces conformal deep learning framework providing calibrated uncertainty for real-time core body temperature prediction in high-risk heat-stress environments.</span></p>
                         </div>
@@ -816,8 +811,8 @@
                 <a href="https://www.mdpi.com/2073-4352/10/7/627" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Journal, 2020</h6>
-                            <h5 class="card-title">Directional Dendritic Growth and Primary Spacing—A Review</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Journal, 2020</p>
+                            <h3 class="card-title h5">Directional Dendritic Growth and Primary Spacing—A Review</h3>
                             <p class="card-text small">Crystals (MDPI)<br>
                             <span class="text-muted" style="font-size: 0.85em;">High-traction reference consolidating mechanisms and spacing-selection understanding governing defect formation and microstructure control in directional solidification.</span></p>
                         </div>
@@ -828,8 +823,8 @@
                 <a href="https://www.sciencedirect.com/science/article/pii/S2214860424007577" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Journal, 2025</h6>
-                            <h5 class="card-title">Rapid Residual Stress Simulation in AM via ML</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Journal, 2025</p>
+                            <h3 class="card-title h5">Rapid Residual Stress Simulation in AM via ML</h3>
                             <p class="card-text small">Additive Manufacturing<br>
                             <span class="text-muted" style="font-size: 0.85em;">Inverse design reduced warping from 0.94 mm to 0.06 mm; integrated simplified FEA + contour-method stress mapping + ML surrogate for efficiency.</span></p>
                         </div>
@@ -840,8 +835,8 @@
                 <a href="https://pubs.acs.org/doi/10.1021/acs.jcim.3c01662" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Journal, 2024</h6>
-                            <h5 class="card-title">Quantifying Benefits of Imputation over QSAR</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Journal, 2024</p>
+                            <h3 class="card-title h5">Quantifying Benefits of Imputation over QSAR</h3>
                             <p class="card-text small">Journal of Chemical Information and Modeling<br>
                             <span class="text-muted" style="font-size: 0.85em;">Demonstrated imputation models outperform QSAR counterparts on sparse toxicology data (~2,500 ingredients, OECD QSAR Toolbox dataset).</span></p>
                         </div>
@@ -852,8 +847,8 @@
                 <a href="https://www.taylorfrancis.com/chapters/edit/10.1201/9781003385974-15/adaptive-experimental-design-joel-strickland-phillip-woolston-thomas-whitehead" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Book Chapter, 2024</h6>
-                            <h5 class="card-title">Adaptive Experimental Design</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Book Chapter, 2024</p>
+                            <h3 class="card-title h5">Adaptive Experimental Design</h3>
                             <p class="card-text small">The Digital Transformation of Product Formulation (Taylor & Francis)<br>
                             <span class="text-muted" style="font-size: 0.85em;">Data-driven Adaptive Experimental Design approach explored through focused case study with Domino Printing Sciences on cutting-edge ink formulation development.</span></p>
                         </div>
@@ -864,8 +859,8 @@
                 <a href="https://link.springer.com/article/10.1186/s13040-024-00375-z" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Journal, 2024</h6>
-                            <h5 class="card-title">Nicotine Pharmacokinetic Modelling for E-Cigarettes</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Journal, 2024</p>
+                            <h3 class="card-title h5">Nicotine Pharmacokinetic Modelling for E-Cigarettes</h3>
                             <p class="card-text small">BioData Mining<br>
                             <span class="text-muted" style="font-size: 0.85em;">Multi-partner validation (BAT, Zizo, B-Secur) of ML approach for pharmacokinetic predictions on industrial datasets.</span></p>
                         </div>
@@ -876,8 +871,8 @@
                 <a href="https://www.sciencedirect.com/science/article/pii/S1359645421005024" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Journal, 2021</h6>
-                            <h5 class="card-title">Origin of Mosaicity in Ni-Base Superalloys</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Journal, 2021</p>
+                            <h3 class="card-title h5">Origin of Mosaicity in Ni-Base Superalloys</h3>
                             <p class="card-text small">Acta Materialia<br>
                             <span class="text-muted" style="font-size: 0.85em;">Clarified defect mechanism: showed mosaicity correlates with local primary spacing, linking to secondary grain formation and defect mitigation in directionally solidified superalloys.</span></p>
                         </div>
@@ -888,8 +883,8 @@
                 <a href="https://doi.org/10.3390/jimaging6040019" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Journal, 2020</h6>
-                            <h5 class="card-title">Automatic Recognition of Dendritic Structures: DenMap</h5>
+                            <p class="card-subtitle h6 mb-2 text-muted">Journal, 2020</p>
+                            <h3 class="card-title h5">Automatic Recognition of Dendritic Structures: DenMap</h3>
                             <p class="card-text small">Journal of Imaging<br>
                             <span class="text-muted" style="font-size: 0.85em;">Automated approach for recognizing dendritic solidification structures; open GitHub implementation adopted by international groups.</span></p>
                         </div>
@@ -899,7 +894,7 @@
         </div>
         
         <div class="text-center mt-4 show-more-container">
-            <button class="show-more-btn" onclick="toggleShowMore()">Show More</button>
+            <button type="button" class="show-more-btn" onclick="toggleShowMore()" aria-expanded="false" aria-controls="portfolio-grid">Show More</button>
             <a href="https://scholar.google.com/citations?user=G7DjT5kAAAAJ" target="_blank" rel="noopener noreferrer" class="show-more-btn" style="text-decoration: none; display: inline-block;">
                 All Publications
             </a>
@@ -945,6 +940,7 @@
         btns.forEach(btn => {
             if (btn.tagName === 'BUTTON') {
                 btn.textContent = showingAll ? 'Show Less' : 'Show More';
+                btn.setAttribute('aria-expanded', showingAll);
             }
         });
         applyFilters();
@@ -956,8 +952,12 @@
         filterBtns.forEach(btn => {
             btn.addEventListener('click', function() {
                 currentTypeFilter = this.dataset.filter;
-                filterBtns.forEach(b => b.classList.remove('active'));
+                filterBtns.forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-pressed', 'false');
+                });
                 this.classList.add('active');
+                this.setAttribute('aria-pressed', 'true');
                 applyFilters();
             });
         });
@@ -999,15 +999,6 @@
                 opacity: 0;
                 z-index: -1;
                 transition: opacity 0.25s ease;
-            }
-            .approach-card:hover {
-                background: var(--surface-2);
-                border-color: transparent;
-                transform: translateY(-4px);
-                box-shadow: var(--shadow-lg), 0 0 20px var(--glow-teal);
-            }
-            .approach-card:hover::before {
-                opacity: 0.15;
             }
             .approach-icon {
                 width: 44px;
@@ -1153,50 +1144,50 @@
         </style>
         
         <div class="tech-skill-category">
-            <div class="tech-skill-header" onclick="toggleTechSkill(this)">
+            <button type="button" class="tech-skill-header" aria-expanded="false" onclick="toggleTechSkill(this)">
                 <strong>Modelling & ML</strong>
-                <span class="tech-skill-toggle">▼</span>
-            </div>
+                <span class="tech-skill-toggle" aria-hidden="true">▼</span>
+            </button>
             <div class="tech-skill-content">
                 <p>PyTorch • TensorFlow • Scikit-Learn • Conformal Prediction • Uncertainty Quantification • Bayesian Optimization • Active Learning • Federated Learning</p>
             </div>
         </div>
 
         <div class="tech-skill-category">
-            <div class="tech-skill-header" onclick="toggleTechSkill(this)">
+            <button type="button" class="tech-skill-header" aria-expanded="false" onclick="toggleTechSkill(this)">
                 <strong>Languages & Frameworks</strong>
-                <span class="tech-skill-toggle">▼</span>
-            </div>
+                <span class="tech-skill-toggle" aria-hidden="true">▼</span>
+            </button>
             <div class="tech-skill-content">
                 <p>Python • FastAPI • NumPy • Pandas • SQL • REST APIs</p>
             </div>
         </div>
 
         <div class="tech-skill-category">
-            <div class="tech-skill-header" onclick="toggleTechSkill(this)">
+            <button type="button" class="tech-skill-header" aria-expanded="false" onclick="toggleTechSkill(this)">
                 <strong>LLM Tooling</strong>
-                <span class="tech-skill-toggle">▼</span>
-            </div>
+                <span class="tech-skill-toggle" aria-hidden="true">▼</span>
+            </button>
             <div class="tech-skill-content">
                 <p>LangChain • LangGraph • RAG Systems • MCP Protocol • Gemini • Claude • OpenAI</p>
             </div>
         </div>
 
         <div class="tech-skill-category">
-            <div class="tech-skill-header" onclick="toggleTechSkill(this)">
+            <button type="button" class="tech-skill-header" aria-expanded="false" onclick="toggleTechSkill(this)">
                 <strong>Infrastructure & Dev</strong>
-                <span class="tech-skill-toggle">▼</span>
-            </div>
+                <span class="tech-skill-toggle" aria-hidden="true">▼</span>
+            </button>
             <div class="tech-skill-content">
                 <p>Docker • GCP • Vertex AI • Git • CI/CD</p>
             </div>
         </div>
 
         <div class="tech-skill-category">
-            <div class="tech-skill-header" onclick="toggleTechSkill(this)">
+            <button type="button" class="tech-skill-header" aria-expanded="false" onclick="toggleTechSkill(this)">
                 <strong>Industry Background</strong>
-                <span class="tech-skill-toggle">▼</span>
-            </div>
+                <span class="tech-skill-toggle" aria-hidden="true">▼</span>
+            </button>
             <div class="tech-skill-content">
                 <p>Materials Science • Pharmaceuticals • Chemicals • Manufacturing • Consumer Goods • Food & Beverage</p>
             </div>
@@ -1288,28 +1279,28 @@
         
         <div class="faq-list">
             <div class="faq-item">
-                <button class="faq-question">What industries have you worked in?</button>
+                <button type="button" class="faq-question" aria-expanded="false">What industries have you worked in?</button>
                 <div class="faq-answer">
                     <p>Pharma, chemicals, materials science, manufacturing, food & beverage, and aerospace. Most of my work involves high-stakes industrial R&D data.</p>
                 </div>
             </div>
             
             <div class="faq-item">
-                <button class="faq-question">Do you only do LLM/agent work?</button>
+                <button type="button" class="faq-question" aria-expanded="false">Do you only do LLM/agent work?</button>
                 <div class="faq-answer">
                     <p>No—those are tools. I use whatever approach best fits the problem, whether that's classical statistics, ML, or modern LLMs.</p>
                 </div>
             </div>
             
             <div class="faq-item">
-                <button class="faq-question">What's your technical background?</button>
+                <button type="button" class="faq-question" aria-expanded="false">What's your technical background?</button>
                 <div class="faq-answer">
                     <p>PhD in Materials Science with ML (Rolls-Royce sponsored), Chartered Engineer (CEng), 30+ publications with 380+ citations. Strong in Python, ML/statistics, and backend development.</p>
                 </div>
             </div>
             
             <div class="faq-item">
-                <button class="faq-question">What makes your approach different?</button>
+                <button type="button" class="faq-question" aria-expanded="false">What makes your approach different?</button>
                 <div class="faq-answer">
                     <p>I start with the decision, not the model. What action will change based on the answer? Then I build the simplest thing that proves value and make it reliable.</p>
                 </div>
@@ -1321,10 +1312,14 @@
             btn.addEventListener('click', () => {
                 const item = btn.parentElement;
                 const wasOpen = item.classList.contains('open');
-                // Close all
-                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-                // Open clicked if it wasn't open
-                if (!wasOpen) item.classList.add('open');
+                document.querySelectorAll('.faq-item').forEach(i => {
+                    i.classList.remove('open');
+                    i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                });
+                if (!wasOpen) {
+                    item.classList.add('open');
+                    btn.setAttribute('aria-expanded', 'true');
+                }
             });
         });
         </script>
@@ -1363,6 +1358,7 @@
             
             content.classList.toggle('expanded');
             toggle.classList.toggle('expanded');
+            header.setAttribute('aria-expanded', content.classList.contains('expanded'));
         }
 
         // Calculate years since PhD started (September 2016)
