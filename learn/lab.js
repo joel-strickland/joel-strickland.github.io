@@ -100,14 +100,17 @@
     const back = example.querySelector('[data-back]');
     const forward = example.querySelector('[data-forward]');
     const options = example.querySelector('fieldset');
-    const verdict = example.querySelector('[data-verdict]');
-    const passText = verdict.textContent;
+    const pass = example.querySelector('[data-pass]');
+    const fail = example.querySelector('[data-fail]');
     const track = document.createElement('ol');
     track.className = 'track';
     track.setAttribute('aria-label', 'Refund investigation');
-    steps.forEach(step => {
+    steps.forEach((step, index) => {
         const marker = document.createElement('li');
-        marker.textContent = step.querySelector('h3').textContent;
+        const title = step.querySelector('h3');
+        marker.textContent = title.textContent;
+        title.textContent = `Step ${index + 1} of ${steps.length} · ${marker.textContent}`;
+        title.tabIndex = -1;
         track.append(marker);
     });
     example.querySelector('.case-box').prepend(track);
@@ -128,15 +131,12 @@
         const result = example.querySelector('tbody tr:nth-child(2) td:last-child');
         result.textContent = failed ? 'Approve' : 'Decline';
         result.classList.toggle('regression', failed);
-        verdict.textContent = failed
-            ? 'Release blocked. The new rule approves a used item on day 7. Return to Build and preserve the condition check.'
-            : passText;
+        pass.hidden = failed;
+        fail.hidden = !failed;
         back.disabled = !position;
         forward.textContent = failed ? 'Revise the rule' : step.dataset.action;
-        const title = step.querySelector('h3');
-        title.textContent = `Step ${position + 1} of ${steps.length} · ${track.children[position].textContent}`;
-        title.tabIndex = -1;
         if (focus) {
+            const title = step.querySelector('h3');
             selectStage(Number(step.dataset.stage));
             title.focus({ preventScroll: true });
             if (title.getBoundingClientRect().top < 75 || forward.getBoundingClientRect().bottom > innerHeight) {

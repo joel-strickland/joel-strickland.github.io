@@ -1761,7 +1761,19 @@ details[open] > summary { margin-bottom: 0.35rem; }
 }
 .track li { border-top: 3px solid var(--border); padding-top: .4rem; font-size: .88rem; }
 .track [aria-current] { border-color: var(--accent-strong); color: var(--accent-strong); font-weight: 700; }
+/* Overlap steps and both verdicts so the longest content sets the height.
+   The static, unenhanced article still shows every step in reading order. */
+.enhanced :is(.case-steps, [data-verdict]) { display: grid; grid-template-columns: minmax(0, 1fr); }
+.enhanced :is(.case-steps, [data-verdict]) > * { grid-area: 1 / 1; }
+.enhanced :is(.case-steps, [data-verdict]) > [hidden] { display: block !important; visibility: hidden; }
 .case-steps li { max-width: none; margin-bottom: 1.5rem; }
+.case-steps li > :last-child { margin-bottom: 0; }
+.case-results [data-verdict] { margin: 0; }
+@media (min-width: 900px) {
+    .case-results { display: grid; grid-template-columns: 3fr 2fr; gap: 2rem; align-items: start; margin-top: 1rem; }
+    .case-results [data-verdict] { padding: 1rem; background: var(--wash); border-left: 3px solid var(--accent); }
+    .case-box .case-results table { margin: 0; }
+}
 .case-box h3 { margin-bottom: .5rem; }
 .case-box h4 { font-size: 1.35rem; font-weight: 700; }
 .case-box pre, .case-box blockquote { max-width: 70ch; padding: .85rem 1rem; margin-block: 1rem; background: var(--wash); color: var(--primary); border-left: 3px solid var(--accent); white-space: pre-wrap; }
@@ -1774,6 +1786,7 @@ details[open] > summary { margin-bottom: 0.35rem; }
 .regression { font-weight: 700; text-decoration: underline wavy; }
 .case-controls { padding-top: 1rem; border-top: 1px solid var(--border); }
 .case-controls :disabled { visibility: hidden; }
+.case-controls [data-forward] { width: 13rem; justify-content: center; }
 .next-mode { margin-top: 1rem; }
 .scale-inputs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) auto; align-items: end; gap: 2rem; padding: 1.6rem 2rem; }
 .scale-inputs label, .scale-inputs output { font-weight: 600; font-size: .98rem; }
@@ -1828,11 +1841,13 @@ details[open] > summary { margin-bottom: 0.35rem; }
     .foundation { padding: 1rem; }
 }
 @media (max-width: 425px) {
-    .case-box table { font-size: .86rem; }
-    .case-box tr { display: grid; grid-template-columns: repeat(3, 1fr); }
-    .case-box th:first-child { grid-column: 1 / -1; }
-    .case-box tbody th { padding-top: .9rem; border: 0; }
-    .case-box thead th:first-child { position: absolute; clip-path: inset(100%); }
+    .case-box table { line-height: 1.4; overflow-wrap: normal; margin-block: .65rem; }
+    .case-box :is(th,td) { padding: .32rem .12rem; }
+    .case-box caption { padding-bottom: 0; }
+    .case-box th:first-child { width: 29%; }
+    .case-steps { font-size: 1rem; line-height: 1.5; }
+    .case-box h4 { font-size: 1.2rem; }
+    .track { margin-bottom: 1rem; }
 }
 @media (forced-colors: active) {
     .cap-line input { appearance: auto; }
