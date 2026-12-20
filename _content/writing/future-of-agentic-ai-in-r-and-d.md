@@ -8,5 +8,7 @@ year: 2025
 topics: [Scientific AI]
 source_label: Intellegens seminar summary
 external_url: https://intellegens.com/wp-content/uploads/2025/06/Agentic-AI-in-R-and-D-Jun-2025.pdf
+authorship: unconfirmed
+credit: Company publication
 order: 13
 ---

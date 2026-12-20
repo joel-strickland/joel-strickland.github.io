@@ -8,5 +8,7 @@ year: 2025
 topics: [Scientific AI]
 source_label: Intellegens blog
 external_url: https://intellegens.com/agents-of-change/
+authorship: unconfirmed  # no byline on the page
+credit: Company publication
 order: 15
 ---

@@ -145,6 +145,22 @@ class BuildTests(unittest.TestCase):
             "a &lt;b&gt;x&lt;/b&gt; &amp; R&amp;D <code>&lt;tool&gt; &amp; y</code> <em>Acta</em>",
         )
 
+    def test_entries_not_by_joel_are_labelled_and_never_featured(self):
+        self.site.write("about-me", writing_entry("about-me", authorship="coverage", credit="Coverage of my talk"))
+        outputs = self.build()
+        self.assertIn('<span class="writing-credit">Coverage of my talk</span>', outputs["writing/index.html"])
+        self.assertIn("· Coverage of my talk</p>", outputs["portfolio/index.html"])
+        for slug, fields in {
+            "no-credit": {"authorship": "unconfirmed"},
+            "featured-coverage": {"authorship": "coverage", "credit": "About me", "homepage": "featured"},
+        }.items():
+            with self.subTest(slug=slug):
+                site = FixtureSite()
+                self.addCleanup(site.cleanup)
+                site.write(slug, writing_entry(slug, **fields))
+                with self.assertRaises(build_site.BuildError):
+                    build_site.build(site.root)
+
     def test_invalid_entries_are_rejected(self):
         cases = {
             "no-url": writing_entry("no-url", external_url=None),

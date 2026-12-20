@@ -49,6 +49,8 @@ The long-term professional home of Joel Strickland: writing, selected work, rese
 - Each writing entry is a Markdown file in `_content/writing/`. External entries (LinkedIn, Intellegens) link out; original articles (`kind: original`) are rendered to `/writing/<slug>/`. `homepage: featured` or `secondary` places an entry on the homepage.
 - `status: draft` entries never reach the generated site, sitemap, or feed. Preview them with `--preview DIR` (see README.md). Publishing a new article still needs Joel's approval.
 - Only use a `date` that is the real publication date; otherwise use `year`, or neither.
+- Do not present others' writing as Joel's. Use `authorship: coverage` or `unconfirmed` with a visible `credit` label unless his byline is confirmed.
+- Grant, customer, and partner details stay off the site unless they are public or Joel confirms he may disclose them.
 - `sitemap.xml` and `feed.xml` are generated. The feed exists only once an original article is published.
 - `_content/portfolio.yml` is the single source for `/portfolio/` and the homepage "Selected work" cards. Keep "My role" separate from team or customer outcomes, and give every entry a public source where one exists.
 

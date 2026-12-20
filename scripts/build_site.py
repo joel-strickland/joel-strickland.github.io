@@ -214,12 +214,20 @@ def load_writing(root, include_drafts=False):
             raise BuildError(f"{path}: topics must be a list")
         if data.get("homepage") not in (None, "featured", "secondary"):
             raise BuildError(f"{path}: homepage must be 'featured' or 'secondary'")
+        authorship = data.get("authorship", "author")
+        if authorship not in ("author", "coverage", "unconfirmed"):
+            raise BuildError(f"{path}: authorship must be 'author', 'coverage', or 'unconfirmed'")
+        if authorship != "author" and not data.get("credit"):
+            raise BuildError(f"{path}: entries not authored by Joel need a visible 'credit' label")
+        if authorship != "author" and (data.get("homepage") or data["kind"] == "original"):
+            raise BuildError(f"{path}: only authored entries can be original or on the homepage")
         entry = dict(data)
         entry["path"] = path
         entry["body"] = body
         entry["date"] = to_date(data.get("date"), "date", path)
         entry["updated"] = to_date(data.get("updated"), "updated", path)
         entry["order"] = int(data.get("order", 100))
+        entry["authorship"] = authorship
         if entry["kind"] == "external":
             if not data.get("external_url"):
                 raise BuildError(f"{path}: external entries need external_url")
@@ -453,6 +461,8 @@ def render_writing_index(entries):
         date = entry_date_html(entry)
         if date:
             meta.append(date)
+        if entry.get("credit"):
+            meta.append(f'<span class="writing-credit">{esc(entry["credit"])}</span>')
         tags = " ".join(slugify(t) for t in entry["topics"])
         topic_list = "".join(f"<li>{esc(t)}</li>" for t in entry["topics"])
         rows.append(f"""<li class="writing-entry" data-filter-item data-tags="{tags}">
@@ -507,6 +517,8 @@ def writing_as_portfolio_item(entry):
     year = entry["date"].year if entry["date"] else entry.get("year")
     if year:
         meta = f"{meta}, {year}"
+    if entry.get("credit"):
+        meta = f"{meta} · {entry['credit']}"
     return {
         "id": f"writing-{entry['slug']}",
         "kinds": ["writing"],

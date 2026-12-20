@@ -18,6 +18,7 @@
 #             (summary approx. 45-85 words; sources default to the entry's sources)
 #
 # `- include: writing` marks where writing entries appear in the portfolio list.
+# Writing entries not authored by Joel carry their `credit` label in the meta line.
 
 - id: langchain-production-agents
   kinds: [casestudy]
@@ -31,7 +32,7 @@
     - label: Workshop
       text: At Interrupt London, LangChain’s flagship event, on 13 October 2026, I led a hands-on technical workshop on using LangSmith Engine to investigate agent failures and test fixes. Attendees worked through the process themselves.
     - label: Recognition
-      text: Promoted within six months of joining. Bias to Action Award (September 2026) and DE Top Performer Award (November 2026).
+      text: Promoted in December 2026, approximately six months after joining. Bias to Action Award (September 2026) and DE Top Performer Award (November 2026).
   sources:
     - label: Interrupt London workshop post
       url: https://www.linkedin.com/feed/update/urn:li:activity:7516439677101395969/
@@ -43,7 +44,7 @@
     meta: LangChain · Production agent engineering · 2026–present
     summary: As part of LangChain’s founding EMEA team, I work with enterprise engineering teams across agent architecture, evaluation, observability, governance, and production deployment. At Interrupt London, I led a hands-on technical workshop on investigating agent failures and testing improvements using LangSmith Engine.
     recognition:
-      - Promoted within six months of joining
+      - Promoted in December 2026, approximately six months after joining
       - Bias to Action Award, September 2026
       - DE Top Performer Award, November 2026
     sources:
@@ -58,20 +59,20 @@
     - label: Problem
       text: A product’s properties often depend on a long sequence of manufacturing steps, but most machine learning tools optimise each step in isolation, and manufacturing rarely has the volume of data that standard methods need.
     - label: My role
-      text: Co-developed the core concept and was sole author of the successful application.
+      text: Co-developed the core concept and authored the successful Innovate UK Frontier AI grant application.
     - label: Approach
       text: Train world models, the class of planning AI behind systems such as MuZero, on synthetic trajectories from physics simulations so they can plan across the whole manufacturing route, even in manufacturing’s sparse-data regime, where standard methods need millions of examples.
     - label: Outcome
-      text: Won a £151k Innovate UK grant. The application scored ~86% (assessor range 72–89%), a top ~1% application by score; separately, ~24 of ~620 applications were funded.
+      text: Selected for an Innovate UK Frontier AI grant from over 600 applications.
     - label: Next
-      text: The project extends Intellegens’ Alchemite platform into sequential, path-dependent manufacturing, with validation planned on cemented-carbide tooling with Milwaukee Tool.
+      text: The project aims to refine and validate adaptive world models for sequential manufacturing in partnership with a major manufacturing organisation.
   sources:
     - label: Intellegens announcement
       url: https://intellegens.com/intellegens-wins-frontier-ai-grant-to-drive-next-gen-materials-innovation/
   home:
     order: 2
     meta: Intellegens · Innovate UK Frontier AI grant · 2026
-    summary: Product properties often depend on long, path-dependent sequences of manufacturing steps, yet manufacturing rarely has the data standard methods need. The project trains world models on synthetic trajectories from physics simulations so they can plan across the whole route. I co-developed the core concept and was sole author of the successful application, securing £151k through Innovate UK’s Frontier AI programme; the application scored approximately 86% across assessor scores.
+    summary: Product properties often depend on long, path-dependent sequences of manufacturing steps, yet manufacturing rarely has the data standard methods need. The project trains world models on synthetic trajectories from physics simulations so they can plan across the whole route. I co-developed the core concept and authored the successful Innovate UK Frontier AI grant application, selected from over 600 applications. The project aims to refine and validate the approach in partnership with a major manufacturing organisation.
 
 - id: voestalpine
   kinds: [casestudy]
@@ -203,7 +204,7 @@
   meta: Preprint, 2026
   url: https://arxiv.org/abs/2603.06394
   summary: arXiv
-  detail: Proposes schema-gated orchestration to balance conversational flexibility with execution determinism in LLM-driven scientific workflows. Interviews with 18 experts across 10 industrial R&D stakeholders; multi-model scoring protocol achieving near-perfect inter-rater reliability.
+  detail: Proposes schema-gated orchestration to balance conversational flexibility with execution determinism in LLM-driven scientific workflows. Interviews with 18 experts across 10 industrial R&D stakeholders; achieved substantial-to-near-perfect inter-model agreement across three LLM families (Krippendorff’s α = 0.80 for execution determinism and 0.98 for conversational flexibility).
 
 - id: conformal-deep-learning-for-core-body-temperature
   kinds: [publication]

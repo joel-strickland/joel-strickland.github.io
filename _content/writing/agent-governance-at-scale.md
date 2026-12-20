@@ -4,7 +4,7 @@ slug: agent-governance-at-scale
 kind: external
 status: published
 description: How shared infrastructure and governance change as organisations deploy more agents.
-date: 2026-11-16  # derived from the LinkedIn post ID; please confirm
+date: 2026-11-16  # from the LinkedIn post ID; confirmed by Joel
 topics: [Governance]
 source_label: LinkedIn post
 external_url: https://www.linkedin.com/feed/update/urn:li:activity:7528118674558337024/

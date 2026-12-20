@@ -1208,6 +1208,7 @@ details[open] > summary { margin-bottom: 0.35rem; }
 .writing-entry:last-child { border-bottom: 1px solid var(--border); }
 .writing-entry:first-child { border-top: 0; padding-top: 0.25rem; }
 .writing-entry-meta { font-size: 0.85rem; color: var(--text-3); margin-bottom: 0.2rem; }
+.writing-credit { font-weight: 600; color: var(--secondary); }
 .section .writing-entry-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.3rem; }
 .writing-entry-title a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
 .writing-entry-title a:hover { color: var(--accent-strong-hover); }

@@ -108,7 +108,7 @@ Generated HTML sits between `<!-- build:NAME -->` and `<!-- /build:NAME -->` com
 4. To publish, set `status: published`, run the build, check the page, and commit the Markdown together with the generated files. The build adds the article to the writing index, `sitemap.xml`, and `feed.xml`, and creates `feed.xml` (and its `<link>` tags) with the first original article.
 5. Share it on LinkedIn, linking back to the article, and add the post URL as `linkedin_url` if you want a discussion link on the page.
 
-External articles use the same files with `kind: external`, `external_url`, and `source_label` (for example `LinkedIn post`) and no body. Use `date` only when the real publication date is known, or `year` when only the year is; undated entries are ordered by `order`.
+External articles use the same files with `kind: external`, `external_url`, and `source_label` (for example `LinkedIn post`) and no body. Entries not written by Joel need `authorship: coverage` (about his work) or `authorship: unconfirmed` (no confirmed byline), plus a visible `credit` label such as `Company publication`; they cannot be featured on the homepage. Use `date` only when the real publication date is known, or `year` when only the year is; undated entries are ordered by `order`.
 
 ## Adding a portfolio entry or case study
 
