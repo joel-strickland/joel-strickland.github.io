@@ -3,21 +3,21 @@
         {
             title: 'The agent improvement loop in 9 concepts',
             category: 'Evaluation & observability',
-            summary: 'How to turn production feedback and traces into evaluation cases, tested fixes, and a repeatable improvement process.',
+            summary: 'How production feedback becomes evaluation cases and tested improvements.',
             url: 'https://www.linkedin.com/feed/update/urn:li:activity:7533507772479344640/',
             featured: true,
         },
         {
             title: 'Persistent agents in 12 concepts',
             category: 'Agent architecture',
-            summary: 'A framework for always-on agents, from goals, memory, and durable runs to evaluations, identity, limits, and kill switches.',
+            summary: 'Design considerations for long-running agents, memory, identity, control, and durable execution.',
             url: 'https://www.linkedin.com/feed/update/urn:li:activity:7538943570012094464/',
             featured: true,
         },
         {
             title: 'Agent governance at scale',
             category: 'Enterprise AI',
-            summary: 'Why governance changes when one production agent becomes many, and what shared infrastructure can do about it.',
+            summary: 'How shared infrastructure and governance change as organisations deploy more agents.',
             url: 'https://www.linkedin.com/feed/update/urn:li:activity:7528118674558337024/',
             featured: true,
         },
@@ -55,11 +55,14 @@
             heading.append(link);
             const description = document.createElement('p');
             description.textContent = summary;
-            card.append(label, heading, description);
+            const source = document.createElement('p');
+            source.className = 'writing-source';
+            source.textContent = 'On LinkedIn';
+            card.append(label, heading, description, source);
             featured.append(card);
         } else {
             const item = document.createElement('li');
-            item.append(link);
+            item.append(link, ' (LinkedIn)');
             more.append(item);
         }
     }
