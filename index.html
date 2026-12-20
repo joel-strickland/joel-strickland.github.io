@@ -71,7 +71,7 @@
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23F7F9FB'/%3E%3Ctext x='50' y='68' font-family='Inter,system-ui,sans-serif' font-size='50' font-weight='bold' fill='%230B1F3A' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E">
     
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="/styles.css?v=e3faa51846">
+    <link rel="stylesheet" href="/styles.css?v=954b2d3d93">
 </head>
 <body>
     <!-- Skip to main content for accessibility -->
@@ -283,45 +283,85 @@
         <h2 id="work-title">Selected work</h2>
         <!-- build:selected-work -->
         <div class="work-cards">
-            <article class="work-card work-card-lead" id="workshop">
-                <p class="work-meta">LangChain · Production agent engineering · 2026–present</p>
-                <h3>Production agent engineering at LangChain</h3>
-                <p>As part of LangChain’s founding EMEA team, I work with enterprise engineering teams across agent architecture, evaluation, observability, governance, and production deployment. At Interrupt London, I led a hands-on technical workshop on investigating agent failures and testing improvements using LangSmith Engine.</p>
-                <ul class="work-recognition" aria-label="Recognition">
-                    <li>Promoted in December 2026, approximately six months after joining</li>
-                    <li>Bias to Action Award, September 2026</li>
-                    <li>DE Top Performer Award, November 2026</li>
-                </ul>
-                <p class="work-source">Source: <a href="https://www.linkedin.com/feed/update/urn:li:activity:7516439677101395969/">Interrupt London workshop, 13 October 2026 (LinkedIn)</a></p>
-                <p class="work-more"><a href="/portfolio/#langchain-production-agents">Full record<span class="visually-hidden">: Production agent engineering at LangChain</span></a></p>
+            <article class="work-card" id="workshop">
+                <div>
+                    <p class="work-meta">LangChain · Production agent engineering · 2026–present</p>
+                    <h3>Production agent engineering at LangChain</h3>
+                </div>
+                <div>
+                    <p>As part of LangChain’s founding EMEA team, I work with enterprise engineering teams across agent architecture, evaluation, observability, governance, and production deployment.</p>
+                    <details class="project-details">
+                        <summary>Project details<span class="visually-hidden"> for Production agent engineering at LangChain</span></summary>
+                        <p>At Interrupt London, I led a hands-on technical workshop on investigating agent failures and testing improvements using LangSmith Engine.</p>
+                        <ul class="work-recognition" aria-label="Recognition">
+                            <li>Promoted in December 2026, approximately six months after joining</li>
+                            <li>Bias to Action Award, September 2026</li>
+                            <li>DE Top Performer Award, November 2026</li>
+                        </ul>
+                        <p class="work-source">Source: <a href="https://www.linkedin.com/feed/update/urn:li:activity:7516439677101395969/">Interrupt London workshop, 13 October 2026 (LinkedIn)</a></p>
+                        <p class="work-more"><a href="/portfolio/#langchain-production-agents">Full record<span class="visually-hidden">: Production agent engineering at LangChain</span></a></p>
+                    </details>
+                </div>
             </article>
             <article class="work-card">
-                <p class="work-meta">Intellegens · Innovate UK Frontier AI grant · 2026</p>
-                <h3>Adaptive world models for experimental design</h3>
-                <p>Product properties often depend on long, path-dependent sequences of manufacturing steps, yet manufacturing rarely has the data standard methods need. The project trains world models on synthetic trajectories from physics simulations so they can plan across the whole route. I co-developed the core concept and authored the successful Innovate UK Frontier AI grant application, selected from over 600 applications. The project aims to refine and validate the approach in partnership with a major manufacturing organisation.</p>
-                <p class="work-source">Source: <a href="https://intellegens.com/intellegens-wins-frontier-ai-grant-to-drive-next-gen-materials-innovation/">Intellegens announcement</a></p>
-                <p class="work-more"><a href="/portfolio/#frontier-ai-world-models">Full record<span class="visually-hidden">: Adaptive world models for experimental design</span></a></p>
+                <div>
+                    <p class="work-meta">Intellegens · Innovate UK Frontier AI grant · 2026</p>
+                    <h3>Adaptive world models for experimental design</h3>
+                </div>
+                <div>
+                    <p>I co-developed the core concept and authored the successful Innovate UK Frontier AI grant application, selected from over 600 applications.</p>
+                    <details class="project-details">
+                        <summary>Project details<span class="visually-hidden"> for Adaptive world models for experimental design</span></summary>
+                        <p>Product properties often depend on long, path-dependent sequences of manufacturing steps, yet manufacturing rarely has the data standard methods need. The project trains world models on synthetic trajectories from physics simulations so they can plan across the whole route. The project aims to refine and validate the approach in partnership with a major manufacturing organisation.</p>
+                        <p class="work-source">Source: <a href="https://intellegens.com/intellegens-wins-frontier-ai-grant-to-drive-next-gen-materials-innovation/">Intellegens announcement</a></p>
+                        <p class="work-more"><a href="/portfolio/#frontier-ai-world-models">Full record<span class="visually-hidden">: Adaptive world models for experimental design</span></a></p>
+                    </details>
+                </div>
             </article>
             <article class="work-card">
-                <p class="work-meta">Intellegens · Agentic AI product development · 2025–2026</p>
-                <h3>Schema-gated agents for scientific workflows</h3>
-                <p>Developed multi-agent workflows for scientific R&amp;D using Google ADK, LangGraph, and custom frameworks, balancing conversational flexibility with validated tool execution and reproducibility. The work led to a first-author preprint and a technical paper on the NOA research testbed.</p>
-                <p class="work-source">Sources: <a href="https://arxiv.org/abs/2603.06394">arXiv preprint</a>, <a href="https://intellegens.com/wp-content/uploads/2026/02/Trustworthy-AI-agents-NOA.pdf">technical paper</a></p>
-                <p class="work-more"><a href="/portfolio/#schema-gated-agents">Full record<span class="visually-hidden">: Schema-gated agents for scientific workflows</span></a></p>
+                <div>
+                    <p class="work-meta">Intellegens · Agentic AI product development · 2025–2026</p>
+                    <h3>Schema-gated agents for scientific workflows</h3>
+                </div>
+                <div>
+                    <p>Developed multi-agent workflows for scientific R&amp;D using Google ADK, LangGraph, and custom frameworks, balancing conversational flexibility with validated tool execution and reproducibility.</p>
+                    <details class="project-details">
+                        <summary>Project details<span class="visually-hidden"> for Schema-gated agents for scientific workflows</span></summary>
+                        <p>The work led to a first-author preprint and a technical paper on the NOA research testbed.</p>
+                        <p class="work-source">Sources: <a href="https://arxiv.org/abs/2603.06394">arXiv preprint</a>, <a href="https://intellegens.com/wp-content/uploads/2026/02/Trustworthy-AI-agents-NOA.pdf">technical paper</a></p>
+                        <p class="work-more"><a href="/portfolio/#schema-gated-agents">Full record<span class="visually-hidden">: Schema-gated agents for scientific workflows</span></a></p>
+                    </details>
+                </div>
             </article>
             <article class="work-card">
-                <p class="work-meta">voestalpine · Customer case study · Intellegens · 2024</p>
-                <h3>Industrial machine learning at voestalpine</h3>
-                <p>Served as a key ML lead on four additive-manufacturing use cases, covering alloy development, process optimisation, monitoring, and operational model deployment. The published customer case study reported almost 40% cost savings over three years in process-parameter optimisation, testing, and manufacturing.</p>
-                <p class="work-source">Sources: <a href="https://intellegens.com/advanced-materials-and-processes-at-voestalpine/">case study</a>, <a href="https://intellegens.com/webinar-12-nov-empowering-advanced-material-and-process-development-with-machine-learning/">webinar</a></p>
-                <p class="work-more"><a href="/portfolio/#voestalpine">Full record<span class="visually-hidden">: Industrial machine learning at voestalpine</span></a></p>
+                <div>
+                    <p class="work-meta">voestalpine · Customer case study · Intellegens · 2024</p>
+                    <h3>Industrial machine learning at voestalpine</h3>
+                </div>
+                <div>
+                    <p>The published customer case study reported almost 40% cost savings over three years in process-parameter optimisation, testing, and manufacturing.</p>
+                    <details class="project-details">
+                        <summary>Project details<span class="visually-hidden"> for Industrial machine learning at voestalpine</span></summary>
+                        <p>Served as a key ML lead on four additive-manufacturing use cases, covering alloy development, process optimisation, monitoring, and operational model deployment.</p>
+                        <p class="work-source">Sources: <a href="https://intellegens.com/advanced-materials-and-processes-at-voestalpine/">case study</a>, <a href="https://intellegens.com/webinar-12-nov-empowering-advanced-material-and-process-development-with-machine-learning/">webinar</a></p>
+                        <p class="work-more"><a href="/portfolio/#voestalpine">Full record<span class="visually-hidden">: Industrial machine learning at voestalpine</span></a></p>
+                    </details>
+                </div>
             </article>
             <article class="work-card">
-                <p class="work-meta">Equivital · Peer-reviewed research · 2025</p>
-                <h3>Calibrated uncertainty for core body temperature</h3>
-                <p>Real-time core body temperature prediction for people in high-risk heat-stress environments. I conceived the study, developed an uncertainty-aware conformal deep learning framework, implemented the SCOPE algorithm, and led the experimental analysis and manuscript. The work was published as a first-author paper in <em>Communications Engineering</em> (Nature Portfolio).</p>
-                <p class="work-source">Source: <a href="https://www.nature.com/articles/s44172-025-00548-6">Communications Engineering</a></p>
-                <p class="work-more"><a href="/portfolio/#core-body-temperature">Full record<span class="visually-hidden">: Calibrated uncertainty for core body temperature</span></a></p>
+                <div>
+                    <p class="work-meta">Equivital · Peer-reviewed research · 2025</p>
+                    <h3>Calibrated uncertainty for core body temperature</h3>
+                </div>
+                <div>
+                    <p>The work was published as a first-author paper in <em>Communications Engineering</em> (Nature Portfolio).</p>
+                    <details class="project-details">
+                        <summary>Project details<span class="visually-hidden"> for Calibrated uncertainty for core body temperature</span></summary>
+                        <p>Real-time core body temperature prediction for people in high-risk heat-stress environments. I conceived the study, developed an uncertainty-aware conformal deep learning framework, implemented the SCOPE algorithm, and led the experimental analysis and manuscript.</p>
+                        <p class="work-source">Source: <a href="https://www.nature.com/articles/s44172-025-00548-6">Communications Engineering</a></p>
+                        <p class="work-more"><a href="/portfolio/#core-body-temperature">Full record<span class="visually-hidden">: Calibrated uncertainty for core body temperature</span></a></p>
+                    </details>
+                </div>
             </article>
         </div>
         <!-- /build:selected-work -->
@@ -460,7 +500,7 @@
     </footer>
     <!-- /build:footer -->
 
-    <script src="/nav.js?v=472ff161d0" defer></script>
+    <script src="/nav.js?v=491dd45bbb" defer></script>
     <script src="/stats.js?v=c037294980" defer></script>
     <script src="/loop.js?v=d3ade7f596" defer></script>
 </body>

@@ -14,11 +14,17 @@
         const resets = root.querySelectorAll('[data-filter-reset]');
         const param = root.dataset.filterParam;
         const noun = root.dataset.filterNounPlural;
-        const items = [...root.querySelectorAll('[data-filter-item]')].map(el => ({
-            el,
-            tags: (el.dataset.tags || '').split(' '),
-            text: normalise(`${el.textContent} ${el.dataset.terms || ''}`),
-        }));
+        const items = [...root.querySelectorAll('[data-filter-item]')].map(el => {
+            const details = el.querySelector('.project-details');
+            const text = `${el.textContent} ${el.dataset.terms || ''}`;
+            return {
+                el, details,
+                tags: (el.dataset.tags || '').split(' '),
+                text: normalise(text),
+                overview: details && normalise(text.replace(details.textContent, '')),
+                openedBySearch: false,
+            };
+        });
         if (!controls || !search || !items.length) continue;
 
         const values = new Set(buttons.map(button => button.dataset.filterValue));
@@ -43,6 +49,17 @@
                 const match = (value === 'all' || item.tags.includes(value)) && terms.every(term => item.text.includes(term));
                 item.el.hidden = !match;
                 if (match) shown += 1;
+                // Reveal a match in the supporting text without closing manually opened entries.
+                if (item.details) {
+                    const reveal = match && terms.some(term => !item.overview.includes(term));
+                    if (reveal && !item.details.open) {
+                        item.details.open = true;
+                        item.openedBySearch = true;
+                    } else if (!reveal && item.openedBySearch) {
+                        item.details.open = false;
+                        item.openedBySearch = false;
+                    }
+                }
             }
             for (const button of buttons) {
                 button.setAttribute('aria-pressed', String(button.dataset.filterValue === value));

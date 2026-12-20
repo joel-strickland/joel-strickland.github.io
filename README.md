@@ -137,6 +137,7 @@ Add an entry to `_content/portfolio.yml` (its header documents every field), the
     - label: My role
       text: What I personally did.
     - label: Approach
+      more: true
       text: How it was done.
     - label: Outcome
       text: The reported team or customer result, attributed to its source.
@@ -145,7 +146,7 @@ Add an entry to `_content/portfolio.yml` (its header documents every field), the
       url: https://example.org/public-case-study
 ```
 
-Kinds are `casestudy`, `publication`, `grant`, `software`, `webinar`, and `talk` (writing comes from `_content/writing/`). Each entry gets an anchor at `/portfolio/#<id>`. To feature an entry on the homepage, add a `home` block with `order`, `meta`, and a 45–85 word `summary`; the first card is shown wide.
+Kinds are `casestudy`, `publication`, `grant`, `software`, `webinar`, and `talk` (writing comes from `_content/writing/`). Each entry gets an anchor at `/portfolio/#<id>`. Keep the problem, role, and outcome visible. Use `more: true` on supporting facts to group them with sources under “Project details”. To feature an entry on the homepage, add a `home` block with `order`, `meta`, and a one-sentence `summary`. Put further context in `home.detail`.
 
 ## Scholar automation
 
