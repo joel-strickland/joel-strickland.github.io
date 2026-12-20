@@ -1354,3 +1354,20 @@ button.skill-header {
     color: inherit;
     text-align: left;
 }
+
+/* ============================================
+   404 PAGE
+   ============================================ */
+.not-found { min-height: 55vh; }
+.not-found h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+.not-found-links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+}
