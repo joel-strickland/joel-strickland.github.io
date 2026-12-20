@@ -32,6 +32,9 @@ nav:
   - label: Work
     url: /portfolio/
     section: work
+  - label: Learn
+    url: /learn/
+    section: learn
   - label: CV
     url: /cv.html
     section: cv

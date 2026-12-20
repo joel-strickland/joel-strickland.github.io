@@ -1,0 +1,33 @@
+# Only list complete modules. Other subjects point to existing research.
+modules:
+  - slug: agent-engineering
+    fragments: [lifecycle, controls, governance]
+    topic: Agent engineering
+    title: Agent Engineering Lab
+    description: Follow an incorrect refund decision through one agent’s development cycle, then see what changes when several teams share the infrastructure.
+    preview: lifecycle
+    writing:
+      - agent-improvement-loop-9-concepts
+      - five-approaches-to-agent-evaluation
+      - agent-governance-at-scale
+    portfolio:
+      - langchain-production-agents
+      - schema-gated-agents
+      - schema-gated-agentic-ai-for-scientific-workflows
+
+reading:
+  - topic: Machine learning engineering
+    description: How can you tell when a temperature prediction is too uncertain to act on?
+    preview: uncertainty
+    portfolio: core-body-temperature
+    label: Read the case study
+  - topic: Experimental design & optimisation
+    description: How can the results of one experiment guide the choice of the next?
+    preview: design
+    portfolio: adaptive-experimental-design
+    label: Find the book chapter
+  - topic: Scientific machine learning
+    description: How can a surrogate model help predict distortion in a printed metal part?
+    preview: stress
+    portfolio: rapid-residual-stress-simulation-in-am-via-ml
+    label: Find the paper

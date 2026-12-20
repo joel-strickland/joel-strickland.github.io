@@ -1,111 +1,83 @@
-// Production loop: makes each stage selectable and shows its detail in one
-// panel. Without JavaScript, every stage shows its detail inline.
-
-(() => {
-    const figure = document.querySelector('[data-loop]');
-    if (!figure) return;
-
-    const phases = [...figure.querySelectorAll('.loop-phase')];
-    const returnText = figure.querySelector('.loop-return').textContent.trim();
-    const panel = document.createElement('div');
-    panel.className = 'loop-panel';
-    panel.id = 'loop-panel';
-    panel.innerHTML = `
-        <div class="loop-panel-text" aria-live="polite">
-            <p class="loop-panel-step"></p>
-            <p class="loop-panel-title"></p>
-            <p class="loop-panel-detail"></p>
-        </div>
-        <button type="button" class="loop-play" aria-pressed="false">Step through the loop</button>`;
-    const step = panel.querySelector('.loop-panel-step');
-    const title = panel.querySelector('.loop-panel-title');
-    const detail = panel.querySelector('.loop-panel-detail');
-    const play = panel.querySelector('.loop-play');
+// Enhance a static diagram and its ordered descriptions. One user-started lap
+// returns to the starting stage, with the same reading time at each stop.
+document.querySelectorAll('[data-loop]').forEach(figure => {
+    const cycle = figure.querySelector('.cycle');
+    const phases = [...cycle.querySelectorAll('.loop-phase')];
+    const details = [...figure.querySelectorAll('.loop-detail')];
+    const controls = figure.querySelector('.loop-controls');
+    const play = controls.querySelector('.loop-play');
+    const playLabel = play.innerHTML;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let timer;
+    let remaining = phases.length;
 
     const buttons = phases.map((phase, index) => {
-        const heading = phase.querySelector('.loop-phase-title');
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'loop-select';
-        button.setAttribute('aria-pressed', 'false');
-        button.setAttribute('aria-controls', panel.id);
-        button.textContent = heading.textContent;
-        heading.textContent = '';
-        heading.append(button);
-        phase.querySelector('.loop-detail').hidden = true;
-        button.addEventListener('click', () => {
-            stop();
-            select(index);
-        });
+        button.setAttribute('aria-controls', 'loop-panel');
+        button.append(...phase.childNodes);
+        phase.append(button);
+        button.addEventListener('click', () => goTo(index));
         button.addEventListener('keydown', event => {
-            const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
-            let next = null;
-            if (event.key in keys) next = (index + keys[event.key] + phases.length) % phases.length;
-            if (event.key === 'Home') next = 0;
-            if (event.key === 'End') next = phases.length - 1;
-            if (next === null) return;
+            const adjacent = {
+                ArrowRight: index + 1, ArrowDown: index + 1,
+                ArrowLeft: index - 1, ArrowUp: index - 1,
+                Home: 0, End: phases.length - 1
+            };
+            if (!Object.hasOwn(adjacent, event.key)) return;
             event.preventDefault();
-            stop();
-            select(next);
-            buttons[next].focus();
+            goTo(adjacent[event.key]);
+            buttons[current].focus();
         });
         return button;
     });
 
     function select(index) {
-        figure.classList.remove('is-returning');
-        phases.forEach((phase, i) => {
-            phase.classList.toggle('is-selected', i === index);
-            buttons[i].setAttribute('aria-pressed', String(i === index));
+        current = (index + phases.length) % phases.length;
+        buttons.forEach((button, i) => {
+            button.setAttribute('aria-pressed', String(i === current));
+            details[i].hidden = i !== current;
         });
-        step.textContent = `Stage ${index + 1} of ${phases.length}`;
-        title.textContent = buttons[index].textContent;
-        detail.textContent = phases[index].querySelector('.loop-detail').textContent;
     }
 
-    function showReturn() {
-        phases.forEach((phase, i) => {
-            phase.classList.remove('is-selected');
-            buttons[i].setAttribute('aria-pressed', 'false');
-        });
-        figure.classList.add('is-returning');
-        step.textContent = 'Back to the start';
-        title.textContent = 'The loop repeats';
-        detail.textContent = `${returnText}.`;
-    }
-
-    // Optional, user-started walkthrough: stages 1-4, the return path, then stage 1.
-    // Long enough per step to read the stage title and description.
-    const STEP_MS = 4000;
-    let timer = null;
-    function stop() {
-        if (timer === null) return;
+    function pause() {
         clearTimeout(timer);
         timer = null;
-        play.setAttribute('aria-pressed', 'false');
-        play.textContent = 'Step through the loop';
+        cycle.classList.remove('running');
+        play.innerHTML = playLabel;
     }
-    function run(position) {
-        if (position < phases.length) select(position);
-        else if (position === phases.length) showReturn();
-        else {
-            select(0);
-            stop();
-            return;
-        }
-        timer = setTimeout(() => run(position + 1), STEP_MS);
-    }
-    play.addEventListener('click', () => {
-        if (timer !== null) {
-            stop();
-            return;
-        }
-        play.setAttribute('aria-pressed', 'true');
-        play.textContent = 'Stop';
-        run(0);
-    });
 
-    figure.after(panel);
-    figure.classList.add('is-interactive');
+    function goTo(index) {
+        pause();
+        remaining = phases.length;
+        select(index);
+    }
+
+    function advance() {
+        select(current + 1);
+        if (--remaining) {
+            timer = setTimeout(advance, 4000);
+        } else {
+            goTo(current);
+        }
+    }
+
+    play.addEventListener('click', () => {
+        if (timer) return pause();
+        play.textContent = 'Ⅱ  Pause';
+        cycle.style.setProperty('--start-offset', `-${current * 4}s`);
+        cycle.classList.add('running');
+        timer = setTimeout(advance, 4000);
+    });
+    motion.addEventListener('change', pause);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+    controls.querySelector('[data-previous]').addEventListener('click', () => goTo(current - 1));
+    controls.querySelector('[data-next]').addEventListener('click', () => goTo(current + 1));
+    figure.addEventListener('select-stage', event => goTo(event.detail));
+    figure.addEventListener('pause-loop', pause);
+    controls.hidden = false;
     select(0);
-})();
+    figure.classList.add('is-interactive');
+});
