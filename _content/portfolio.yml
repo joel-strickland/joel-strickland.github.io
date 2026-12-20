@@ -10,12 +10,13 @@
 #   url       optional primary link (publisher page, case study, repository)
 #   summary   optional short description
 #   detail    optional secondary description
-#   facts     optional list of {label, text}, e.g. Problem / My role / Approach / Outcome.
+#   facts     optional list of {label, text, more?}, e.g. Problem / My role / Approach / Outcome.
 #             Keep "My role" (personal contribution) separate from "Outcome" (team or customer result).
+#             Set more: true for supporting facts in the expandable project details.
 #   sources   optional list of {label, url}
 #   terms     optional extra search keywords that do not appear in the visible text
-#   home      optional homepage card: {order, meta, summary, recognition?, sources?}
-#             (summary approx. 45-85 words; sources default to the entry's sources)
+#   home      optional homepage card: {order, meta, summary, detail?, recognition?, sources?}
+#             (one visible sentence, optional detail on expansion, sources default to the entry's sources)
 #
 # `- include: writing` marks where writing entries appear in the portfolio list.
 # Writing entries not authored by Joel carry their `credit` label in the meta line.
@@ -28,10 +29,13 @@
     - label: My role
       text: Part of LangChain’s founding EMEA team, working with enterprise engineering teams across agent architecture, evaluation, observability, governance, and production deployment with LangChain, LangGraph, and LangSmith.
     - label: Approach
+      more: true
       text: Turn production failures into evaluation cases using LLM judges, human review, and CI/CD quality gates. Developed a machine learning approach that predicts evaluator scores from trace data, helping identify potential weaknesses in evaluators and gaps in evaluation coverage.
     - label: Workshop
+      more: true
       text: At Interrupt London, LangChain’s flagship event, on 13 October 2026, I led a hands-on technical workshop on using LangSmith Engine to investigate agent failures and test fixes. Attendees worked through the process themselves.
     - label: Recognition
+      more: true
       text: Promoted in December 2026, approximately six months after joining. Bias to Action Award (September 2026) and DE Top Performer Award (November 2026).
   sources:
     - label: Interrupt London workshop post
@@ -42,7 +46,8 @@
     order: 1
     anchor: workshop
     meta: LangChain · Production agent engineering · 2026–present
-    summary: As part of LangChain’s founding EMEA team, I work with enterprise engineering teams across agent architecture, evaluation, observability, governance, and production deployment. At Interrupt London, I led a hands-on technical workshop on investigating agent failures and testing improvements using LangSmith Engine.
+    summary: As part of LangChain’s founding EMEA team, I work with enterprise engineering teams across agent architecture, evaluation, observability, governance, and production deployment.
+    detail: At Interrupt London, I led a hands-on technical workshop on investigating agent failures and testing improvements using LangSmith Engine.
     recognition:
       - Promoted in December 2026, approximately six months after joining
       - Bias to Action Award, September 2026
@@ -61,10 +66,12 @@
     - label: My role
       text: Co-developed the core concept and authored the successful Innovate UK Frontier AI grant application.
     - label: Approach
+      more: true
       text: Train world models, the class of planning AI behind systems such as MuZero, on synthetic trajectories from physics simulations so they can plan across the whole manufacturing route, even in manufacturing’s sparse-data regime, where standard methods need millions of examples.
     - label: Outcome
       text: Selected for an Innovate UK Frontier AI grant from over 600 applications.
     - label: Next
+      more: true
       text: The project aims to refine and validate adaptive world models for sequential manufacturing in partnership with a major manufacturing organisation.
   sources:
     - label: Intellegens announcement
@@ -72,7 +79,8 @@
   home:
     order: 2
     meta: Intellegens · Innovate UK Frontier AI grant · 2026
-    summary: Product properties often depend on long, path-dependent sequences of manufacturing steps, yet manufacturing rarely has the data standard methods need. The project trains world models on synthetic trajectories from physics simulations so they can plan across the whole route. I co-developed the core concept and authored the successful Innovate UK Frontier AI grant application, selected from over 600 applications. The project aims to refine and validate the approach in partnership with a major manufacturing organisation.
+    summary: I co-developed the core concept and authored the successful Innovate UK Frontier AI grant application, selected from over 600 applications.
+    detail: Product properties often depend on long, path-dependent sequences of manufacturing steps, yet manufacturing rarely has the data standard methods need. The project trains world models on synthetic trajectories from physics simulations so they can plan across the whole route. The project aims to refine and validate the approach in partnership with a major manufacturing organisation.
 
 - id: voestalpine
   kinds: [casestudy]
@@ -84,6 +92,7 @@
     - label: My role
       text: 'Key ML lead from Intellegens across four use cases: new additive-manufacturing alloy design (identifying a critical chromium concentration and the importance of the martensitic phase), process-parameter optimisation, quality-assurance KPIs from sensor and monitoring data, and operational model deployment. Made sure teams understood the tools, why they work, and how to apply machine learning in their domain.'
     - label: Approach
+      more: true
       text: Models that identified a critical chromium concentration and the importance of the martensitic phase in alloy design, alongside process-parameter optimisation.
     - label: Project outcome
       text: 'As published in the case study: almost 40% cost savings over three years in process-parameter optimisation, testing, and manufacturing; iterations reduced from multiple tests to one round of testing; broader teams equipped with validated models.'
@@ -95,7 +104,8 @@
   home:
     order: 4
     meta: voestalpine · Customer case study · Intellegens · 2024
-    summary: Served as a key ML lead on four additive-manufacturing use cases, covering alloy development, process optimisation, monitoring, and operational model deployment. The published customer case study reported almost 40% cost savings over three years in process-parameter optimisation, testing, and manufacturing.
+    summary: The published customer case study reported almost 40% cost savings over three years in process-parameter optimisation, testing, and manufacturing.
+    detail: Served as a key ML lead on four additive-manufacturing use cases, covering alloy development, process optimisation, monitoring, and operational model deployment.
 
 - id: schema-gated-agents
   kinds: [casestudy]
@@ -107,6 +117,7 @@
     - label: My role
       text: Turned early LLM prototypes into a dedicated agentic AI team, built multi-agent workflows with Google ADK, LangGraph, and custom frameworks, and helped develop Alchemite Insight and MCP tools for scientific machine learning.
     - label: Approach
+      more: true
       text: 'Schema-gated orchestration: users talk freely, while execution runs through validated tools and deterministic workflows, tested in the NOA research testbed.'
     - label: Outcome
       text: A first-author preprint drawing on interviews with 18 experts across 10 industrial R&D stakeholders, and a technical paper on lessons from NOA.
@@ -118,7 +129,8 @@
   home:
     order: 3
     meta: Intellegens · Agentic AI product development · 2025–2026
-    summary: Developed multi-agent workflows for scientific R&D using Google ADK, LangGraph, and custom frameworks, balancing conversational flexibility with validated tool execution and reproducibility. The work led to a first-author preprint and a technical paper on the NOA research testbed.
+    summary: Developed multi-agent workflows for scientific R&D using Google ADK, LangGraph, and custom frameworks, balancing conversational flexibility with validated tool execution and reproducibility.
+    detail: The work led to a first-author preprint and a technical paper on the NOA research testbed.
 
 - id: core-body-temperature
   kinds: [casestudy]
@@ -130,6 +142,7 @@
     - label: My role
       text: Conceived the study, designed and implemented the framework, developed the SCOPE algorithm, ran all experiments and analyses, and wrote the manuscript.
     - label: Approach
+      more: true
       text: Conformal deep learning that provides calibrated uncertainty alongside each real-time prediction.
     - label: Outcome
       text: First-author paper in *Communications Engineering* (Nature Portfolio).
@@ -139,7 +152,8 @@
   home:
     order: 5
     meta: Equivital · Peer-reviewed research · 2025
-    summary: Real-time core body temperature prediction for people in high-risk heat-stress environments. I conceived the study, developed an uncertainty-aware conformal deep learning framework, implemented the SCOPE algorithm, and led the experimental analysis and manuscript. The work was published as a first-author paper in *Communications Engineering* (Nature Portfolio).
+    summary: The work was published as a first-author paper in *Communications Engineering* (Nature Portfolio).
+    detail: Real-time core body temperature prediction for people in high-risk heat-stress environments. I conceived the study, developed an uncertainty-aware conformal deep learning framework, implemented the SCOPE algorithm, and led the experimental analysis and manuscript.
 
 - id: lubricant-formulation-development-at-fuchs
   kinds: [casestudy]

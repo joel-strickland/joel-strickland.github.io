@@ -384,30 +384,45 @@ def render_featured_writing(entries):
     return out
 
 
+def project_details(item, content):
+    label = f'Project details<span class="visually-hidden"> for {esc(item["title"])}</span>'
+    return f'<details class="project-details">\n    <summary>{label}</summary>\n{nest(content)}\n</details>'
+
+
+def work_sources(sources):
+    label = "Source" if len(sources) == 1 else "Sources"
+    return f'<p class="work-source">{label}: {link_list(sources)}</p>'
+
+
 def render_selected_work(items):
     featured = sorted((i for i in items if i.get("home")), key=lambda i: i["home"]["order"])
     cards = []
-    for index, item in enumerate(featured):
+    for item in featured:
         home = item["home"]
-        classes = "work-card work-card-lead" if index == 0 else "work-card"
         anchor = f' id="{esc(home["anchor"])}"' if home.get("anchor") else ""
-        parts = [
+        heading = [
             f'<p class="work-meta">{inline(home["meta"])}</p>',
             f'<h3>{inline(item["title"])}</h3>',
-            f'<p>{inline(home["summary"])}</p>',
         ]
+        extra = []
+        if home.get("detail"):
+            extra.append(f'<p>{inline(home["detail"])}</p>')
         if home.get("recognition"):
             recognition = "\n    ".join(f"<li>{inline(r)}</li>" for r in home["recognition"])
-            parts.append(f'<ul class="work-recognition" aria-label="Recognition">\n    {recognition}\n</ul>')
+            extra.append(f'<ul class="work-recognition" aria-label="Recognition">\n    {recognition}\n</ul>')
         sources = home.get("sources", item.get("sources", []))
         if sources:
-            label = "Source" if len(sources) == 1 else "Sources"
-            parts.append(f'<p class="work-source">{label}: {link_list(sources)}</p>')
-        parts.append(
+            extra.append(work_sources(sources))
+        record = (
             f'<p class="work-more"><a href="/portfolio/#{esc(item["id"])}">Full record'
             f'<span class="visually-hidden">: {inline(item["title"])}</span></a></p>'
         )
-        cards.append(f'<article class="{classes}"{anchor}>\n{nest(parts)}\n</article>')
+        body = [f'<p>{inline(home["summary"])}</p>']
+        body.append(project_details(item, [*extra, record]) if extra else record)
+        cards.append(
+            f'<article class="work-card"{anchor}>\n    <div>\n{nest(heading, 2)}\n    </div>\n'
+            f'    <div>\n{nest(body, 2)}\n    </div>\n</article>'
+        )
     return '<div class="work-cards">\n' + nest(cards) + "\n</div>"
 
 
@@ -483,6 +498,11 @@ def render_writing_index(entries):
     ])
 
 
+def work_facts(facts):
+    rows = [f'<dt>{inline(f["label"])}</dt>\n<dd>{inline(f["text"])}</dd>' for f in facts]
+    return f'<dl class="work-facts">\n{nest(rows)}\n</dl>'
+
+
 def render_portfolio_entry(item):
     kinds = " · ".join(KINDS[k][1] for k in item["kinds"])
     title = inline(item["title"])
@@ -497,14 +517,19 @@ def render_portfolio_entry(item):
         parts.append(f'<p class="portfolio-summary">{inline(item["summary"])}</p>')
     if item.get("detail"):
         parts.append(f'<p class="portfolio-detail">{inline(item["detail"])}</p>')
-    if item.get("facts"):
-        facts = "\n    ".join(
-            f"<dt>{inline(f['label'])}</dt>\n    <dd>{inline(f['text'])}</dd>" for f in item["facts"]
-        )
-        parts.append(f'<dl class="work-facts">\n    {facts}\n</dl>')
+    facts = item.get("facts", [])
+    overview = [f for f in facts if not f.get("more")]
+    supporting = [f for f in facts if f.get("more")]
+    if overview:
+        parts.append(work_facts(overview))
+    extra = []
+    if supporting:
+        extra.append(work_facts(supporting))
     if item.get("sources"):
-        label = "Source" if len(item["sources"]) == 1 else "Sources"
-        parts.append(f'<p class="work-source">{label}: {link_list(item["sources"])}</p>')
+        destination = extra if supporting else parts
+        destination.append(work_sources(item["sources"]))
+    if extra:
+        parts.append(project_details(item, extra))
     if item.get("lab_link"):
         parts.append(item["lab_link"])
     classes = "portfolio-entry has-facts" if item.get("facts") else "portfolio-entry"

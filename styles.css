@@ -439,44 +439,24 @@ a:hover {
     .proof-note { font-size: 0.8rem; line-height: 1.35; }
 }
 
-/* Selected work cards */
-.work-cards {
+/* Each project expands in its own row. */
+.work-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
+    gap: .65rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    font-size: .97rem;
 }
+.work-card:first-child { padding-top: 0; }
 @media (min-width: 768px) {
-    .work-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .work-card.work-card-lead {
-        grid-column: 1 / -1;
-        display: grid;
-        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-        column-gap: 2rem;
-    }
-    .work-card-lead > * { grid-column: 1; }
-    .work-card-lead > .work-recognition {
-        grid-column: 2;
-        grid-row: 1 / span 3;
-        align-self: start;
-        border-top: 0;
-        border-left: 1px solid var(--border);
-        padding: 0.25rem 0 0.25rem 1.5rem;
-        margin: 0;
-    }
+    .work-card { grid-template-columns: 2fr 3fr; gap: 2rem; }
 }
-.work-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-top: 3px solid var(--accent);
-    border-radius: var(--radius-sm);
-    padding: 1.25rem 1.25rem 1.1rem;
-    display: flex;
-    flex-direction: column;
-}
-.work-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; }
-.work-card .work-meta { margin-bottom: 0.4rem; }
-.work-card > p:not(.work-meta):not(.work-source) { font-size: 0.97rem; }
-.work-card .work-source { margin-top: auto; padding-top: 0.25rem; }
+.work-card h3 { font-size: 1.15rem; font-weight: 700; margin: 0; text-wrap: balance; }
+.work-card p { margin-bottom: .35rem; text-wrap: pretty; }
+.work-card .work-meta { margin-bottom: .25rem; text-wrap: balance; }
+.project-details > summary { min-height: 44px; padding-block: .65rem; }
+.project-details > :last-child { margin-bottom: 0; }
 .work-recognition {
     list-style: none;
     padding: 0.6rem 0 0;
@@ -1419,7 +1399,9 @@ details[open] > summary { margin-bottom: 0.35rem; }
    PRINT STYLES
    ============================================ */
 @media print {
-    .main-nav, .skip-link { display: none !important; }
+    .main-nav, .skip-link, details > summary { display: none !important; }
+    details::details-content { content-visibility: visible; }
+    .work-card, .portfolio-entry { break-inside: avoid; }
     body { 
         background: white !important;
         color: #1a1a1a !important;

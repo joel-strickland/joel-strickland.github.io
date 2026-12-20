@@ -132,8 +132,29 @@ class BuildTests(unittest.TestCase):
         self.assertIn("<dd>Did the <em>thing</em> for R&amp;D.</dd>", portfolio)
         self.assertIn('id="writing-post"', portfolio)  # writing included where marked
         self.assertLess(portfolio.index("writing-post"), portfolio.index("example-talk"))
-        self.assertIn('<article class="work-card work-card-lead" id="legacy-anchor">', home)
+        self.assertIn('<article class="work-card" id="legacy-anchor">', home)
         self.assertIn('href="/portfolio/#example-case"', home)
+        self.assertNotIn('<details', portfolio)
+
+    def test_project_details_keep_the_overview_visible(self):
+        item = build_site.load_portfolio(self.site.root)[0]
+        item["home"]["detail"] = "Workshop with *R&D*."
+        item["facts"].extend([
+            {"label": "Approach", "text": "Tested *three* options.", "more": True},
+            {"label": "Outcome", "text": "One option selected."},
+        ])
+        home = build_site.render_selected_work([item])
+        portfolio = build_site.render_portfolio_entry(item)
+        for html in (home, portfolio):
+            self.assertEqual(html.count('<details class="project-details">'), 1)
+            self.assertIn("https://example.org/case", html.split("<details")[1])
+        self.assertIn("Short summary.", home.split("<details")[0])
+        self.assertIn("Workshop with <em>R&amp;D</em>.", home.split("<details")[1])
+        overview, extra = portfolio.split("<details")
+        self.assertIn("My role", overview)
+        self.assertIn("One option selected.", overview)
+        self.assertNotIn("Approach", overview)
+        self.assertIn("Tested <em>three</em> options.", extra)
 
     def test_text_fields_escape_raw_html(self):
         self.site.write("post", writing_entry("post", description='"<script>alert(1)</script>"'))

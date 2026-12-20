@@ -1,6 +1,4 @@
 // Site-wide behaviour for joelstrickland.dev.
-// The header and footer are static HTML written by scripts/build_site.py;
-// this script only enhances them.
 
 (() => {
     const toggle = document.querySelector('.nav-toggle');
@@ -46,4 +44,27 @@
     if (onHome && location.hash === '#portfolio') {
         location.replace('/portfolio/');
     }
+
+    // A link to a specific project should show its full record.
+    const revealProject = () => {
+        const target = document.getElementById(location.hash.slice(1));
+        if (!target?.matches('.work-card, .portfolio-entry')) return;
+        const details = target.querySelector('.project-details');
+        if (details) details.open = true;
+    };
+    revealProject();
+    window.addEventListener('hashchange', revealProject);
+
+    // Restore the reader’s choices when the print dialog closes.
+    let openedForPrint = [];
+    window.addEventListener('beforeprint', () => {
+        for (const details of document.querySelectorAll('details:not([open])')) {
+            details.open = true;
+            openedForPrint.push(details);
+        }
+    });
+    window.addEventListener('afterprint', () => {
+        for (const details of openedForPrint) details.open = false;
+        openedForPrint = [];
+    });
 })();
