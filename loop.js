@@ -75,6 +75,8 @@
     }
 
     // Optional, user-started walkthrough: stages 1-4, the return path, then stage 1.
+    // Long enough per step to read the stage title and description.
+    const STEP_MS = 4000;
     let timer = null;
     function stop() {
         if (timer === null) return;
@@ -91,7 +93,7 @@
             stop();
             return;
         }
-        timer = setTimeout(() => run(position + 1), 2200);
+        timer = setTimeout(() => run(position + 1), STEP_MS);
     }
     play.addEventListener('click', () => {
         if (timer !== null) {
