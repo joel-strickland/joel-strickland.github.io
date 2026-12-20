@@ -29,7 +29,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23F7F9FB'/%3E%3Ctext x='50' y='68' font-family='Inter,system-ui,sans-serif' font-size='50' font-weight='bold' fill='%230B1F3A' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="/styles.css?v=1ba3425ba6">
+    <link rel="stylesheet" href="/styles.css?v=2c77cc8801">
     <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -67,7 +67,7 @@
             </nav>
             <section id="accelerate" aria-labelledby="accelerate-title">
                 <h2 id="accelerate-title">Shorten the feedback loop</h2>
-                <p>Follow the dot around one agent’s lifecycle. Switch on a capability to see where it shortens a wait or adds a check.</p>
+                <p>Each capability makes the dot move faster. Follow the highlighted stage or select any stage to read how the work changes.</p>
                 <div class="loop-figure" data-loop>
                     <div class="experiment">
                         <div class="simulation">
@@ -78,19 +78,19 @@
                             <!-- build:lifecycle -->
                             <div class="cycle">
                                 <svg class="orbit" aria-hidden="true" viewBox="0 0 400 340" fill="none" stroke="currentColor">
-                                    <circle cx="200" cy="170" r="155" pathLength="120" stroke-dasharray=".18 .82" stroke-width="6" opacity=".48"/>
-                                    <circle cx="200" cy="170" r="125" stroke-width="18" opacity=".08"/>
-                                    <circle cx="200" cy="170" r="101" stroke-dasharray="3 5" opacity=".5"/>
+                                    <circle cx="200" cy="170" r="117" pathLength="120" stroke-dasharray=".18 .82" stroke-width="6" opacity=".48"/>
+                                    <circle cx="200" cy="170" r="87" stroke-width="18" opacity=".08"/>
+                                    <circle cx="200" cy="170" r="104" stroke-dasharray="3 5" opacity=".5"/>
                                     <g stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                                         <g id="arc">
-                                            <path d="M200 45A125 125 0 0 1 325 170"/>
-                                            <path d="M290 69l2 16-16-2" fill="currentColor" stroke="none"/>
+                                            <path d="M200 83A87 87 0 0 1 287 170"/>
+                                            <path d="M264 97l1 15-15-1" fill="currentColor" stroke="none"/>
                                         </g>
                                         <use href="#arc" transform="rotate(90 200 170)"/>
                                         <use href="#arc" transform="rotate(180 200 170)"/>
                                         <use href="#arc" transform="rotate(270 200 170)"/>
                                     </g>
-                                    <circle class="pulse" cx="200" cy="45" r="6" fill="currentColor" stroke="var(--surface)" stroke-width="2"/>
+                                    <circle class="pulse" cx="200" cy="83" r="8" fill="currentColor" stroke="var(--surface)" stroke-width="2"/>
                                 </svg>
                                 <div class="cycle-centre">
                                     <svg aria-hidden="true" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M24 12C17 3 14 3 11 3a9 9 0 0 0 0 18C21 21 27 3 37 3a9 9 0 1 1 0 18c-3 0-6 0-10-5"/></svg>
@@ -125,7 +125,6 @@
                                     <span>Current · <b data-current></b></span>
                                     <span>Manual · <b data-manual></b></span>
                                 </div>
-                                <p data-timing role="status"></p>
                             </div>
                             <div class="loop-panel" id="loop-panel" aria-live="polite">
                                 <div class="loop-detail"><h4>Build</h4><p>Read individual reports and reconstruct the problem before editing the agent’s instructions.</p></div>
@@ -141,7 +140,7 @@
                             </div>
                             <p data-progress hidden role="status">Manual workflow · 0 of 9 enabled</p>
                             <p class="fallback">Each step below describes a change to the manual workflow.</p>
-                            <div class="capability" data-shortcut data-stage="Monitor" data-effect="Inspect the tool calls and inputs behind a wrong answer.">
+                            <div class="capability" data-stage="Monitor" data-effect="Inspect the tool calls and inputs behind a wrong answer.">
                                 <div class="cap-line">
                                     <button type="button" class="explain" hidden>Tracing and observability</button>
                                     <span class="fallback">Tracing and observability</span>
@@ -152,7 +151,7 @@
                                     <a class="editorial-link" href="https://docs.langchain.com/langsmith/observability">Inspect traces</a>
                                 </div>
                             </div>
-                            <div class="capability" data-shortcut data-stage="Test" data-effect="Replay saved requests with expected decisions.">
+                            <div class="capability" data-stage="Test" data-effect="Replay saved requests with expected decisions.">
                                 <div class="cap-line">
                                     <button type="button" class="explain" hidden>Reusable datasets</button>
                                     <span class="fallback">Reusable datasets</span>
@@ -163,7 +162,7 @@
                                     <a class="editorial-link" href="https://docs.langchain.com/langsmith/manage-datasets">Manage datasets</a>
                                 </div>
                             </div>
-                            <div class="capability" data-shortcut data-stage="Test" data-effect="Score candidate replies against expected outcomes before release.">
+                            <div class="capability" data-stage="Test" data-effect="Score candidate replies against expected outcomes before release.">
                                 <div class="cap-line">
                                     <button type="button" class="explain" hidden>Offline evaluations</button>
                                     <span class="fallback">Offline evaluations</span>
@@ -174,7 +173,7 @@
                                     <a class="editorial-link" href="https://docs.langchain.com/langsmith/evaluation-concepts">Compare experiments</a>
                                 </div>
                             </div>
-                            <div class="capability" data-shortcut data-stage="Monitor" data-effect="Check selected live traces for policy violations.">
+                            <div class="capability" data-stage="Monitor" data-effect="Check selected live traces for policy violations.">
                                 <div class="cap-line">
                                     <button type="button" class="explain" hidden>Online evaluations</button>
                                     <span class="fallback">Online evaluations</span>
@@ -185,7 +184,7 @@
                                     <a class="editorial-link" href="https://docs.langchain.com/langsmith/evaluation-types">Choose an evaluator</a>
                                 </div>
                             </div>
-                            <div class="capability" data-shortcut data-stage="Test" data-effect="Run regression checks in CI and block failures.">
+                            <div class="capability" data-stage="Test" data-effect="Run regression checks in CI and block failures.">
                                 <div class="cap-line">
                                     <button type="button" class="explain" hidden>Automated regression tests</button>
                                     <span class="fallback">Automated regression tests</span>
@@ -207,7 +206,7 @@
                                     <a class="editorial-link" href="https://docs.langchain.com/langsmith/engine-red-teaming">Review beta requirements</a>
                                 </div>
                             </div>
-                            <div class="capability" data-shortcut data-stage="Deploy" data-effect="Release reviewed commits from the configured branch.">
+                            <div class="capability" data-stage="Deploy" data-effect="Release reviewed commits from the configured branch.">
                                 <div class="cap-line">
                                     <button type="button" class="explain" hidden>CI/CD and deployment</button>
                                     <span class="fallback">CI/CD and deployment</span>
@@ -229,7 +228,7 @@
                                     <a class="editorial-link" href="https://docs.langchain.com/langsmith/annotation-queues">Use annotation queues</a>
                                 </div>
                             </div>
-                            <div class="capability" data-shortcut data-stage="Build" data-effect="Review a proposed fix alongside the traces that motivated it.">
+                            <div class="capability" data-stage="Build" data-effect="Review a proposed fix alongside the traces that motivated it.">
                                 <div class="cap-line">
                                     <button type="button" class="explain" hidden>Issue discovery and fixes</button>
                                     <span class="fallback">Issue discovery and fixes</span>
@@ -250,7 +249,7 @@
                     </div>
                     <!-- /build:governance -->
                 </div>
-                <p class="sim-note">The pauses illustrate manual work. The timings are hypothetical. Faster feedback gives you more chances to test a change, but speed alone cannot guarantee quality. Red teaming and human review add checks without speeding up this simulation.</p>
+                <p class="sim-note">The animation illustrates faster iteration. Its speed is hypothetical. In practice, checks such as red teaming and human review can take extra time and catch failures that automated tests miss. Faster iteration alone cannot guarantee better results.</p>
 
                 <section id="refund" class="case">
                     <p class="kicker">Worked example · Synthetic data</p>
@@ -445,7 +444,7 @@ refund       → approved</pre>
     </footer>
     <!-- /build:footer -->
     <script src="/nav.js?v=472ff161d0" defer></script>
-    <script src="/loop.js?v=2586005b29" defer></script>
-    <script src="/learn/lab.js?v=d69a5495cd" defer></script>
+    <script src="/loop.js?v=4975ffcf45" defer></script>
+    <script src="/learn/lab.js?v=5b2beaee38" defer></script>
 </body>
 </html>

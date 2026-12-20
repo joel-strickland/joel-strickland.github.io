@@ -1,5 +1,5 @@
-// The homepage follows the moving signal. In the lab, the visitor controls
-// the explanation independently so faster laps never shorten reading time.
+// The signal, the reading interval, and the selected explanation are independent.
+// Use one clock for the dot and its stage highlight so they stay synchronised.
 document.querySelectorAll('[data-loop]').forEach(figure => {
     const cycle = figure.querySelector('.cycle');
     const phases = [...cycle.querySelectorAll('.loop-phase')];
@@ -12,21 +12,31 @@ document.querySelectorAll('[data-loop]').forEach(figure => {
     const home = figure.classList.contains('home-loop');
     const signal = cycle.querySelector('.pulse');
     const readingTime = 15000;
-    const manualTime = 4000;
-    let durations = phases.map(() => home ? readingTime : manualTime);
-    let current = 0;
-    let running = !motion.matches;
-    let visible = !('IntersectionObserver' in window);
-    let journey;
-    let baseline;
-
+    const manualLap = 10000;
+    // Two full turns plus one stage in each homepage reading interval.
+    const homeLap = readingTime / 2.25;
     const comparison = figure.querySelector('[data-compare]');
     const manualSignal = comparison && signal.cloneNode();
-    if (comparison) {
+    const currentLabel = figure.querySelector('[data-current]');
+    const manualLabel = figure.querySelector('[data-manual]');
+    if (manualSignal) {
         manualSignal.classList.add('manual-signal');
-        manualSignal.setAttribute('cy', '15');
-        signal.after(manualSignal);
+        manualSignal.setAttribute('r', '10');
+        signal.before(manualSignal);
     }
+
+    let current = 0;
+    let running = !motion.matches;
+    let cycleVisible = !('IntersectionObserver' in window);
+    let readingVisible = home && cycleVisible;
+    let frame = null;
+    let lastTime = null;
+    let readingElapsed = 0;
+    let position = 0;
+    let manualPosition = 0;
+    let speed = 1;
+    let lit = -1;
+    let manualStage = -1;
 
     const buttons = phases.map((phase, index) => {
         const button = document.createElement('button');
@@ -51,6 +61,7 @@ document.querySelectorAll('[data-loop]').forEach(figure => {
     });
 
     function select(index) {
+        readingElapsed = 0;
         current = (index + phases.length) % phases.length;
         buttons.forEach((button, i) => {
             button.setAttribute('aria-pressed', String(i === current));
@@ -58,56 +69,54 @@ document.querySelectorAll('[data-loop]').forEach(figure => {
         });
     }
 
-    // Animate one arc at a time. Its completion drives the next step, so
-    // pausing freezes the signal and the remaining reading time together.
-    function travel(dot, index, manual = false) {
-        const angle = index * 90;
-        const rotation = degrees => `rotate(${angle + degrees}deg)`;
-        const duration = manual ? manualTime : durations[index];
-        // In Accelerate only the wait varies. Travel always takes 900ms.
-        const frames = home ? [
-            { transform: rotation(0) },
-            { transform: rotation(90) }
-        ] : [
-            { transform: rotation(0) },
-            { transform: rotation(35), offset: 350 / duration },
-            { transform: rotation(35), offset: 1 - 550 / duration },
-            { transform: rotation(90) }
-        ];
-        const animation = dot.animate(frames, duration);
-        const label = figure.querySelector(manual ? '[data-manual]' : '[data-current]');
-        if (label) label.textContent = buttons[index].textContent.trim();
-        animation.onfinish = () => {
-            const next = (index + 1) % phases.length;
-            if (home) select(next);
-            if (manual) baseline = travel(dot, next, true);
-            else journey = travel(dot, next);
-            sync();
-        };
-        return animation;
-    }
-
-    function sync() {
-        const active = running && visible && !document.hidden;
-        for (const animation of [journey, baseline]) {
-            if (!animation || animation.playState === 'finished') continue;
-            if (active) animation.play();
-            else animation.pause();
+    function paint() {
+        signal.style.transform = `rotate(${position}turn)`;
+        const nearest = Math.round(position * phases.length) % phases.length;
+        if (nearest !== lit) {
+            lit = nearest;
+            phases.forEach((phase, i) => phase.classList.toggle('is-lit', i === lit));
+            if (currentLabel) currentLabel.textContent = buttons[lit].textContent.trim();
+        }
+        if (!comparison?.checked) return;
+        manualSignal.style.transform = `rotate(${manualPosition}turn)`;
+        const nearestManual = Math.round(manualPosition * phases.length) % phases.length;
+        if (nearestManual !== manualStage) {
+            manualStage = nearestManual;
+            manualLabel.textContent = buttons[manualStage].textContent.trim();
         }
     }
 
-    function restart(index) {
-        journey?.cancel();
-        baseline?.cancel();
-        journey = travel(signal, index);
-        baseline = comparison?.checked ? travel(manualSignal, index, true) : null;
-        cycle.classList.toggle('comparing', Boolean(baseline));
-        sync();
+    function tick(now) {
+        const elapsed = lastTime === null ? 0 : now - lastTime;
+        lastTime = now;
+        if (home) {
+            position = (position + elapsed / homeLap) % 1;
+            if (readingVisible) readingElapsed += elapsed;
+            if (readingElapsed >= readingTime) select(current + 1);
+        } else {
+            position = (position + elapsed * speed / manualLap) % 1;
+            if (comparison.checked) manualPosition = (manualPosition + elapsed / manualLap) % 1;
+        }
+        paint();
+        frame = requestAnimationFrame(tick);
+    }
+
+    function sync() {
+        const active = running && (cycleVisible || readingVisible) && !document.hidden;
+        if (active && frame === null) {
+            frame = requestAnimationFrame(tick);
+        } else if (!active && frame !== null) {
+            cancelAnimationFrame(frame);
+            frame = lastTime = null;
+        }
     }
 
     function goTo(index) {
         select(index);
-        restart(current);
+        if (!running) {
+            position = manualPosition = current / phases.length;
+            paint();
+        }
     }
 
     function setRunning(value) {
@@ -124,22 +133,38 @@ document.querySelectorAll('[data-loop]').forEach(figure => {
     motion.addEventListener('change', () => setRunning(false));
     document.addEventListener('visibilitychange', sync);
     if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(([entry]) => {
-            visible = entry.intersectionRatio >= 0.35;
+        // On mobile the diagram can be visible before its reading panel.
+        const observer = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (entry.target === cycle) cycleVisible = entry.isIntersecting;
+                else readingVisible = entry.intersectionRatio >= 0.35;
+            }
             sync();
-        }, { threshold: 0.35, rootMargin: '-60px 0px 0px' });
-        observer.observe(home ? panel : cycle);
+        }, { threshold: [0, 0.35], rootMargin: '-60px 0px 0px' });
+        observer.observe(cycle);
+        if (home) observer.observe(panel);
     }
     controls.querySelector('[data-previous]').addEventListener('click', () => goTo(current - 1));
     controls.querySelector('[data-next]').addEventListener('click', () => goTo(current + 1));
     figure.addEventListener('select-stage', event => goTo(event.detail));
-    figure.addEventListener('workflow', event => {
-        // Illustrative delays only, never timings measured from an agent.
-        durations = event.detail.map(shortcuts => manualTime / (1 + shortcuts));
-    });
-    comparison?.addEventListener('change', () => restart(current));
+    function compare() {
+        cycle.classList.toggle('comparing', comparison.checked);
+        if (comparison.checked) manualPosition = position;
+        paint();
+    }
+
+    if (comparison) {
+        figure.addEventListener('workflow', event => {
+            // An illustration of iteration speed, not a performance estimate.
+            // Keep the existing angle when the user changes the speed.
+            speed = 1 + event.detail * 0.32;
+            if (!comparison.checked) cycle.classList.remove('comparing');
+        });
+        comparison.addEventListener('change', compare);
+    }
     controls.hidden = false;
     setRunning(running);
     goTo(0);
+    paint();
     figure.classList.add('is-interactive');
 });
