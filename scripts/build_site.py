@@ -93,13 +93,15 @@ def esc(value):
 
 
 _inline_md = markdown.Markdown(output_format="html")
+# Raw HTML is escaped rather than passed through; Markdown syntax and entities still work.
+_inline_md.preprocessors.deregister("html_block")
+_inline_md.inlinePatterns.deregister("html")
 
 
 def inline(text):
     """Render a short inline-Markdown string (italics, links) to escaped HTML."""
     _inline_md.reset()
-    # Escape raw HTML first; Markdown syntax still works and entities are kept.
-    out = _inline_md.convert(html.escape(str(text), quote=False)).strip()
+    out = _inline_md.convert(str(text)).strip()
     if out.startswith("<p>") and out.endswith("</p>") and out.count("<p>") == 1:
         return out[3:-4]
     raise BuildError(f"Expected a single line of inline text, got: {text!r}")
@@ -410,7 +412,7 @@ def render_filter_controls(name, label, options, placeholder):
         buttons.append(
             f'<button type="button" class="filter-btn" data-filter-value="{esc(value)}" aria-pressed="false">{esc(text)}</button>'
         )
-    return f"""<div class="list-controls" data-filter-controls hidden>
+    return f"""<div class="list-controls" data-filter-controls>
     <div class="filter-group" role="group" aria-label="{esc(label)}">
         {chr(10).join(" " * 8 + b for b in buttons).strip()}
     </div>

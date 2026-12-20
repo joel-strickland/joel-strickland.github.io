@@ -1089,7 +1089,9 @@ details[open] > summary { margin-bottom: 0.35rem; }
 .page-intro-note { font-size: 0.95rem; color: var(--text-3); }
 .list-section { padding-top: 8px; }
 
-.list-controls {
+/* Shown only when JavaScript runs; the `js` class is set in <head> before first paint. */
+.list-controls { display: none; }
+.js .list-controls {
     display: grid;
     gap: 0.75rem;
     margin-bottom: 1.5rem;

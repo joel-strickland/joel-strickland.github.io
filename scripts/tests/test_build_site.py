@@ -139,6 +139,12 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn("<script>", index)
         self.assertIn("&lt;script&gt;", index)
 
+    def test_inline_text_escapes_once(self):
+        self.assertEqual(
+            build_site.inline("a <b>x</b> & R&D `<tool> & y` *Acta*"),
+            "a &lt;b&gt;x&lt;/b&gt; &amp; R&amp;D <code>&lt;tool&gt; &amp; y</code> <em>Acta</em>",
+        )
+
     def test_invalid_entries_are_rejected(self):
         cases = {
             "no-url": writing_entry("no-url", external_url=None),
