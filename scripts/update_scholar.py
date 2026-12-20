@@ -101,25 +101,25 @@ def main():
         # Update hardcoded values across the site
         print("Updating hardcoded references...")
 
-        # index.html - fallback counter values and expertise text
+        # index.html - credibility strip figures and expertise text
         update_file(
             "index.html",
             [
                 (
-                    r'(id="publications-counter" data-target=")\d+("[^>]*>)\d+\+',
-                    rf"\g<1>{publications}\g<2>{publications}+",
+                    r'(id="publications-counter">)\d+\+',
+                    rf"\g<1>{publications}+",
                 ),
                 (
-                    r'(id="citations-counter" data-target=")\d+("[^>]*>)\d+\+',
-                    rf"\g<1>{citations}\g<2>{citations}+",
+                    r'(id="citations-counter">)\d+\+',
+                    rf"\g<1>{citations}+",
                 ),
                 (
                     r"\d+\+ publications with \d+\+ citations",
                     f"{publications}+ publications with {citations}+ citations",
                 ),
                 (
-                    r'(id="years-counter" data-target=")\d+("[^>]*>)\d+\+',
-                    rf"\g<1>{int(years)}\g<2>{int(years)}+",
+                    r'(id="years-counter">)\d+\+',
+                    rf"\g<1>{int(years)}+",
                 ),
             ],
         )

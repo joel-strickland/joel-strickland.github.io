@@ -1,0 +1,41 @@
+# Site-wide settings used by scripts/build_site.py for the header, footer,
+# profile and contact links, metadata, sitemap, and feed.
+
+url: https://joelstrickland.dev
+name: Joel Strickland
+title: Joel Strickland, PhD, CEng
+job_title: Deployed Engineer
+email: joel@joelstrickland.dev
+language: en-GB
+copyright_year: 2026
+default_image: /assets/images/og-image.png
+default_image_alt: Joel Strickland, PhD, CEng - Deployed Engineer at LangChain
+
+profiles:
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/joel-strickland
+    icon: linkedin
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?user=G7DjT5kAAAAJ
+    icon: scholar
+  - label: ResearchGate
+    url: https://www.researchgate.net/profile/Joel-Strickland
+    icon: researchgate
+  - label: GitHub
+    url: https://github.com/joel-strickland
+    icon: github
+
+nav:
+  - label: Writing
+    url: /writing/
+    section: writing
+  - label: Work
+    url: /portfolio/
+    section: work
+  - label: CV
+    url: /cv.html
+    section: cv
+  - label: Contact
+    url: /#contact
+    section: contact
+    cta: true

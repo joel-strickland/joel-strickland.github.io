@@ -1,0 +1,5 @@
+# Build-time only: used by scripts/build_site.py. Nothing here runs on the live site.
+Markdown==3.9
+pymdown-extensions==10.21.3
+Pygments==2.21.0
+PyYAML==6.0.3

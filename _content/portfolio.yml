@@ -1,0 +1,372 @@
+# Portfolio: the single source for /portfolio/ and the homepage "Selected work" cards.
+# After editing, run `python scripts/build_site.py` (see README.md).
+#
+# Fields (text fields accept inline Markdown: *italic*, [link](url)):
+#   id        unique kebab-case anchor, e.g. /portfolio/#voestalpine
+#   kinds     one or more of: casestudy, publication, grant, software, webinar, talk
+#             (the first kind decides the label shown; "writing" entries come from _content/writing/)
+#   title     entry title; linked to `url` when present
+#   meta      short context line: organisation, type, and year
+#   url       optional primary link (publisher page, case study, repository)
+#   summary   optional short description
+#   detail    optional secondary description
+#   facts     optional list of {label, text}, e.g. Problem / My role / Approach / Outcome.
+#             Keep "My role" (personal contribution) separate from "Outcome" (team or customer result).
+#   sources   optional list of {label, url}
+#   terms     optional extra search keywords that do not appear in the visible text
+#   home      optional homepage card: {order, meta, summary, recognition?, sources?}
+#             (summary approx. 45-85 words; sources default to the entry's sources)
+#
+# `- include: writing` marks where writing entries appear in the portfolio list.
+# Writing entries not authored by Joel carry their `credit` label in the meta line.
+
+- id: langchain-production-agents
+  kinds: [casestudy]
+  title: Production agent engineering at LangChain
+  meta: Deployed Engineer · LangChain · 2026–present
+  facts:
+    - label: My role
+      text: Part of LangChain’s founding EMEA team, working with enterprise engineering teams across agent architecture, evaluation, observability, governance, and production deployment with LangChain, LangGraph, and LangSmith.
+    - label: Approach
+      text: Turn production failures into evaluation cases using LLM judges, human review, and CI/CD quality gates. Developed a machine learning approach that predicts evaluator scores from trace data, helping identify potential weaknesses in evaluators and gaps in evaluation coverage.
+    - label: Workshop
+      text: At Interrupt London, LangChain’s flagship event, on 13 October 2026, I led a hands-on technical workshop on using LangSmith Engine to investigate agent failures and test fixes. Attendees worked through the process themselves.
+    - label: Recognition
+      text: Promoted in December 2026, approximately six months after joining. Bias to Action Award (September 2026) and DE Top Performer Award (November 2026).
+  sources:
+    - label: Interrupt London workshop post
+      url: https://www.linkedin.com/feed/update/urn:li:activity:7516439677101395969/
+    - label: CV
+      url: /cv.html#langchain
+  home:
+    order: 1
+    anchor: workshop
+    meta: LangChain · Production agent engineering · 2026–present
+    summary: As part of LangChain’s founding EMEA team, I work with enterprise engineering teams across agent architecture, evaluation, observability, governance, and production deployment. At Interrupt London, I led a hands-on technical workshop on investigating agent failures and testing improvements using LangSmith Engine.
+    recognition:
+      - Promoted in December 2026, approximately six months after joining
+      - Bias to Action Award, September 2026
+      - DE Top Performer Award, November 2026
+    sources:
+      - label: Interrupt London workshop, 13 October 2026 (LinkedIn)
+        url: https://www.linkedin.com/feed/update/urn:li:activity:7516439677101395969/
+
+- id: frontier-ai-world-models
+  kinds: [casestudy, grant]
+  title: Adaptive world models for experimental design
+  meta: Innovate UK Frontier AI grant · Intellegens · 2026
+  facts:
+    - label: Problem
+      text: A product’s properties often depend on a long sequence of manufacturing steps, but most machine learning tools optimise each step in isolation, and manufacturing rarely has the volume of data that standard methods need.
+    - label: My role
+      text: Co-developed the core concept and authored the successful Innovate UK Frontier AI grant application.
+    - label: Approach
+      text: Train world models, the class of planning AI behind systems such as MuZero, on synthetic trajectories from physics simulations so they can plan across the whole manufacturing route, even in manufacturing’s sparse-data regime, where standard methods need millions of examples.
+    - label: Outcome
+      text: Selected for an Innovate UK Frontier AI grant from over 600 applications.
+    - label: Next
+      text: The project aims to refine and validate adaptive world models for sequential manufacturing in partnership with a major manufacturing organisation.
+  sources:
+    - label: Intellegens announcement
+      url: https://intellegens.com/intellegens-wins-frontier-ai-grant-to-drive-next-gen-materials-innovation/
+  home:
+    order: 2
+    meta: Intellegens · Innovate UK Frontier AI grant · 2026
+    summary: Product properties often depend on long, path-dependent sequences of manufacturing steps, yet manufacturing rarely has the data standard methods need. The project trains world models on synthetic trajectories from physics simulations so they can plan across the whole route. I co-developed the core concept and authored the successful Innovate UK Frontier AI grant application, selected from over 600 applications. The project aims to refine and validate the approach in partnership with a major manufacturing organisation.
+
+- id: voestalpine
+  kinds: [casestudy]
+  title: Industrial machine learning at voestalpine
+  meta: Customer case study · voestalpine · Intellegens · 2024
+  facts:
+    - label: Problem
+      text: 'Four additive-manufacturing use cases: designing a new alloy, optimising process parameters, generating quality-assurance KPIs from sensor and monitoring data, and deploying models in operations.'
+    - label: My role
+      text: 'Key ML lead from Intellegens across four use cases: new additive-manufacturing alloy design (identifying a critical chromium concentration and the importance of the martensitic phase), process-parameter optimisation, quality-assurance KPIs from sensor and monitoring data, and operational model deployment. Made sure teams understood the tools, why they work, and how to apply machine learning in their domain.'
+    - label: Approach
+      text: Models that identified a critical chromium concentration and the importance of the martensitic phase in alloy design, alongside process-parameter optimisation.
+    - label: Project outcome
+      text: 'As published in the case study: almost 40% cost savings over three years in process-parameter optimisation, testing, and manufacturing; iterations reduced from multiple tests to one round of testing; broader teams equipped with validated models.'
+  sources:
+    - label: case study
+      url: https://intellegens.com/advanced-materials-and-processes-at-voestalpine/
+    - label: webinar
+      url: https://intellegens.com/webinar-12-nov-empowering-advanced-material-and-process-development-with-machine-learning/
+  home:
+    order: 4
+    meta: voestalpine · Customer case study · Intellegens · 2024
+    summary: Served as a key ML lead on four additive-manufacturing use cases, covering alloy development, process optimisation, monitoring, and operational model deployment. The published customer case study reported almost 40% cost savings over three years in process-parameter optimisation, testing, and manufacturing.
+
+- id: schema-gated-agents
+  kinds: [casestudy]
+  title: Schema-gated agents for scientific workflows
+  meta: Agentic AI product development · Intellegens · 2025–2026
+  facts:
+    - label: Problem
+      text: Conversational AI makes scientific software easier to use, but scientific work needs accuracy, control, and reproducible execution.
+    - label: My role
+      text: Turned early LLM prototypes into a dedicated agentic AI team, built multi-agent workflows with Google ADK, LangGraph, and custom frameworks, and helped develop Alchemite Insight and MCP tools for scientific machine learning.
+    - label: Approach
+      text: 'Schema-gated orchestration: users talk freely, while execution runs through validated tools and deterministic workflows, tested in the NOA research testbed.'
+    - label: Outcome
+      text: A first-author preprint drawing on interviews with 18 experts across 10 industrial R&D stakeholders, and a technical paper on lessons from NOA.
+  sources:
+    - label: arXiv preprint
+      url: https://arxiv.org/abs/2603.06394
+    - label: technical paper
+      url: https://intellegens.com/wp-content/uploads/2026/02/Trustworthy-AI-agents-NOA.pdf
+  home:
+    order: 3
+    meta: Intellegens · Agentic AI product development · 2025–2026
+    summary: Developed multi-agent workflows for scientific R&D using Google ADK, LangGraph, and custom frameworks, balancing conversational flexibility with validated tool execution and reproducibility. The work led to a first-author preprint and a technical paper on the NOA research testbed.
+
+- id: core-body-temperature
+  kinds: [casestudy]
+  title: Calibrated uncertainty for core body temperature
+  meta: Peer-reviewed research · with Equivital · 2025
+  facts:
+    - label: Problem
+      text: Real-time core body temperature prediction for people in high-risk heat-stress environments, a safety-critical setting that needs calibrated uncertainty.
+    - label: My role
+      text: Conceived the study, designed and implemented the framework, developed the SCOPE algorithm, ran all experiments and analyses, and wrote the manuscript.
+    - label: Approach
+      text: Conformal deep learning that provides calibrated uncertainty alongside each real-time prediction.
+    - label: Outcome
+      text: First-author paper in *Communications Engineering* (Nature Portfolio).
+  sources:
+    - label: Communications Engineering
+      url: https://www.nature.com/articles/s44172-025-00548-6
+  home:
+    order: 5
+    meta: Equivital · Peer-reviewed research · 2025
+    summary: Real-time core body temperature prediction for people in high-risk heat-stress environments. I conceived the study, developed an uncertainty-aware conformal deep learning framework, implemented the SCOPE algorithm, and led the experimental analysis and manuscript. The work was published as a first-author paper in *Communications Engineering* (Nature Portfolio).
+
+- id: lubricant-formulation-development-at-fuchs
+  kinds: [casestudy]
+  title: Lubricant Formulation Development at FUCHS
+  meta: Customer case study — FUCHS, 2025
+  url: https://intellegens.com/fuchs-speeds-lubricant-formulation-development/
+  facts:
+    - label: My role
+      text: Secured the pilot engagement, trained FUCHS’s key champion in machine learning and adaptive design-of-experiments workflows, and provided technical support throughout. The champion ran the work on FUCHS’s side, using 24 historical formulations across three DOE cycles that generated 30 candidates.
+    - label: Project outcome
+      text: Met the 50% performance-improvement target. The chemist tested 7 of the 30 ML-generated candidates; 2 met the target and were shared with FUCHS’s customer, in significantly less time than traditional approaches.
+
+- id: developing-food-formulations-at-yili
+  kinds: [casestudy]
+  title: Developing Food Formulations at Yili
+  meta: Customer case study — Yili, 2023
+  url: https://intellegens.com/developing-food-formulations-at-yili/
+  facts:
+    - label: My role
+      text: 'Project lead: data formatting, hierarchical time-series modelling to predict nine-month shelf life, and explainable AI to identify the key ingredient drivers among 9 stabilisers and 15 emulsifiers.'
+    - label: Project outcome
+      text: Enabled down-selection from 24 ingredient options and prediction of later-month shelf-life behaviour from early tests, modelling 15,000 data points spanning two to three years with good R² performance.
+
+- id: improving-steel-performance-with-ocas
+  kinds: [casestudy]
+  title: Improving Steel Performance with OCAS
+  meta: Customer case study — OCAS (ArcelorMittal), 2022
+  url: https://intellegens.com/understanding-and-improving-steel-performance-with-ocas/
+  facts:
+    - label: My role
+      text: 'Project lead: built multi-modal process–structure–property models combining chemistry, 23 unique treatments, 9 processing variables, and microstructure images encoded with deep learning and PCA; led process-parameter optimisation using explainable AI.'
+    - label: Project outcome
+      text: R² above 0.8 for property prediction across four material chemistries; identified the optimal image magnification; reduced imaging data by up to 30% without loss of accuracy in some circumstances.
+
+- id: composite-manufacturing-with-the-amrc
+  kinds: [casestudy]
+  title: Composite Manufacturing with The AMRC
+  meta: Customer case study — The AMRC, 2022
+  url: https://intellegens.com/composite-manufacturing-with-the-amrc/
+  facts:
+    - label: My role
+      text: 'Project lead: built a sparse deep learning model with a preprocessing pipeline (grouping and aggregation) to predict tooling failure mechanisms across 55 drill and composite pairs with 23 machining responses; used explainable AI to streamline experiments.'
+    - label: Project outcome
+      text: R² = 0.73 despite 82% missing targets; 80% fewer experiments (200 holes rather than the typical 1,000), cutting direct testing costs by more than 80%; tool life predicted from start-of-life performance.
+
+- id: enterprise-engagements
+  kinds: [casestudy]
+  title: Enterprise customer engagements
+  meta: Technical pre-sales and delivery · Intellegens 2021–2026 · LangChain 2026–present
+  facts:
+    - label: My role
+      text: At Intellegens, led technical discovery, demonstrations, workshops, and proof-of-value engagements alongside account managers and commercial leads. At LangChain, technical discovery, competitive evaluations, and production engagements with enterprise customers in EMEA.
+    - label: Outcome
+      text: At Intellegens, supported approximately £3M in closed business as a lead technical contributor, working alongside account managers and commercial leads. LangChain customer details are confidential.
+  sources:
+    - label: documented list of organisations
+      url: /cv.html#selected-client-engagements
+
+- id: schema-gated-agentic-ai-for-scientific-workflows
+  kinds: [publication]
+  title: Schema-Gated Agentic AI for Scientific Workflows
+  meta: Preprint, 2026
+  url: https://arxiv.org/abs/2603.06394
+  summary: arXiv
+  detail: Proposes schema-gated orchestration to balance conversational flexibility with execution determinism in LLM-driven scientific workflows. Interviews with 18 experts across 10 industrial R&D stakeholders; achieved substantial-to-near-perfect inter-model agreement across three LLM families (Krippendorff’s α = 0.80 for execution determinism and 0.98 for conversational flexibility).
+
+- id: conformal-deep-learning-for-core-body-temperature
+  kinds: [publication]
+  title: Conformal Deep Learning for Core Body Temperature
+  meta: Journal article, 2025
+  url: https://www.nature.com/articles/s44172-025-00548-6
+  summary: Communications Engineering (Nature Portfolio)
+  detail: A conformal deep learning framework providing calibrated uncertainty for real-time core body temperature prediction in high-risk heat-stress environments, with Equivital. I conceived the study, developed the SCOPE algorithm, ran all experiments and analyses, and wrote the manuscript.
+
+- id: rapid-residual-stress-simulation-in-am-via-ml
+  kinds: [publication]
+  title: Rapid Residual Stress Simulation in AM via ML
+  meta: Journal article, 2025
+  url: https://www.sciencedirect.com/science/article/pii/S2214860424007577
+  summary: Additive Manufacturing
+  detail: Inverse design reduced warping from 0.94 mm to 0.06 mm, combining simplified FEA, contour-method stress mapping, and an ML surrogate.
+
+- id: nicotine-pharmacokinetic-modelling-for-e-cigarettes
+  kinds: [publication]
+  title: Nicotine Pharmacokinetic Modelling for E-Cigarettes
+  meta: Journal article, 2024
+  url: https://link.springer.com/article/10.1186/s13040-024-00375-z
+  summary: BioData Mining
+  detail: A validated ML approach for pharmacokinetic predictions on industrial datasets, with BAT, Zizo, and B-Secur. I led all machine learning modelling, from data preparation and model development to validation and analysis.
+
+- id: quantifying-benefits-of-imputation-over-qsar
+  kinds: [publication]
+  title: Quantifying Benefits of Imputation over QSAR
+  meta: Journal article, 2024
+  url: https://pubs.acs.org/doi/10.1021/acs.jcim.3c01662
+  summary: Journal of Chemical Information and Modeling
+  detail: Showed that imputation models outperform QSAR counterparts on sparse toxicology data (around 2,500 ingredients from the OECD QSAR Toolbox dataset).
+
+- id: adaptive-experimental-design
+  kinds: [publication]
+  title: Adaptive Experimental Design
+  meta: Book chapter, 2024
+  url: https://www.taylorfrancis.com/chapters/edit/10.1201/9781003385974-15/adaptive-experimental-design-joel-strickland-phillip-woolston-thomas-whitehead
+  summary: The Digital Transformation of Product Formulation (Taylor & Francis)
+  detail: Data-driven adaptive experimental design, explored through a case study with Domino Printing Sciences on ink formulation development.
+
+- id: origin-of-mosaicity-in-ni-base-superalloys
+  kinds: [publication]
+  title: Origin of Mosaicity in Ni-Base Superalloys
+  meta: Journal article, 2021
+  url: https://www.sciencedirect.com/science/article/pii/S1359645421005024
+  summary: Acta Materialia
+  detail: Showed that mosaicity correlates with local primary spacing, linking it to secondary grain formation and defect mitigation in directionally solidified superalloys.
+
+- id: directional-dendritic-growth-and-primary-spacing
+  kinds: [publication]
+  title: Directional Dendritic Growth and Primary Spacing
+  meta: Review, 2020
+  url: https://www.mdpi.com/2073-4352/10/7/627
+  summary: Crystals (MDPI)
+  detail: Review of the mechanisms and spacing selection that govern defect formation and microstructure control in directional solidification.
+
+- id: automatic-recognition-of-dendritic-structures-denmap
+  kinds: [publication]
+  title: 'Automatic Recognition of Dendritic Structures: DenMap'
+  meta: Journal article, 2020
+  url: https://doi.org/10.3390/jimaging6040019
+  summary: Journal of Imaging
+  detail: Automated recognition of dendritic solidification structures, with an open-source implementation adopted by international groups.
+
+- id: throughline
+  kinds: [software]
+  title: Throughline
+  meta: Open-source project, in development
+  url: https://github.com/joel-langchain/throughline
+  summary: An open-source AI agent I am building on deepagents.
+
+- id: denmap
+  kinds: [software]
+  title: DenMap
+  meta: Open-source software
+  url: https://github.com/joel-strickland/DenMap
+  summary: Co-developed algorithm for automated recognition of dendritic microstructures, adopted by international research groups.
+
+- include: writing
+
+- id: can-agentic-ai-transform-chemicals-materials-r-d
+  kinds: [webinar]
+  title: Can Agentic AI Transform Chemicals & Materials R&D?
+  meta: Webinar, 2025
+  url: https://intellegens.com/webinar-can-agentic-ai-transform-chemicals-and-materials-rd/
+  summary: 'Agentic AI (tool-using, LLM-driven systems) to coordinate and automate R&D workflows: early insights and examples for chemicals and materials R&D.'
+
+- id: empowering-advanced-material-process-development
+  kinds: [webinar]
+  title: Empowering Advanced Material & Process Development
+  meta: Webinar — voestalpine, 2024
+  url: https://intellegens.com/webinar-12-nov-empowering-advanced-material-and-process-development-with-machine-learning/
+  summary: Machine learning in additive manufacturing to optimise new alloys, accelerate process-parameter development, improve process monitoring, and design better heat treatments.
+
+- id: digital-tech-and-ai-for-battery-industrialisation-ambic
+  kinds: [webinar]
+  title: Digital Tech and AI for Battery Industrialisation (AMBIC)
+  meta: Webinar — CPI, 2024
+  url: https://web.archive.org/web/20260808190219/https://www.uk-cpi.com/events/batteries-manufacturing-made-smarter
+  summary: AI, simulation, predictive modelling, adaptive DOE, and image analysis to improve battery material development and manufacturing. Archived event page.
+
+- id: design-of-experiments-made-easy-with-ml
+  kinds: [webinar]
+  title: Design of Experiments Made Easy with ML
+  meta: Webinar, 2024
+  url: https://web.archive.org/web/20260812141812/https://intellegens.com/webinar-design-of-experiments-made-easy-with-machine-learning/
+  summary: How ML-led adaptive design of experiments and graphical analysis tools can reduce the number of experiments by around 50–80%. Archived event page.
+
+- id: formulation-development-a-food-industry-case-study
+  kinds: [webinar]
+  title: 'Formulation Development: A Food Industry Case Study'
+  meta: Webinar — Yili, 2023
+  url: https://intellegens.com/webinar-machine-learning-for-formulation-development-a-food-industry-case-study/
+  summary: How formulation teams use machine learning to reduce experimentation, gain insight into their systems, and find new recipes and processing paths.
+
+- id: lawrence-livermore-national-lab-shares-am-insights
+  kinds: [webinar]
+  title: Lawrence Livermore National Lab Shares AM Insights
+  meta: Webinar — LLNL, 2023
+  url: https://intellegens.com/webinar-15-mar-optimising-additive-manufacturing-processes-with-machine-learning/
+  summary: Machine learning to improve repeatability and quality in additive manufacturing, including LLNL’s work predicting and optimising print parameters.
+
+- id: transforming-materials-process-development
+  kinds: [webinar]
+  title: Transforming Materials & Process Development
+  meta: Webinar — Lucideon, 2021
+  url: https://web.archive.org/web/20260314025611/https://intellegens.com/webinar-transforming-materials-and-process-development-through-machine-learning/
+  summary: Machine learning applied to controlled-release drug delivery, battery technology, ceramics, polymers, and complex formulations. Archived event page.
+
+- id: aiche-global-process-safety-conference
+  kinds: [talk]
+  title: AIChE Global Process Safety Conference
+  meta: Conference, 2025
+  summary: Machine learning applications in process safety.
+
+- id: aim-2025-federated-learning-in-materials-science
+  kinds: [talk]
+  title: 'AIM 2025: Federated Learning in Materials Science'
+  meta: Conference, 2025
+  summary: Privacy-preserving machine learning for R&D at the AI in Materials conference.
+
+- id: aiche-spring-meeting
+  kinds: [talk]
+  title: AIChE Spring Meeting
+  meta: Conference, 2024
+  summary: Machine learning for process safety.
+
+- id: catmat-phase-2-meeting-birmingham
+  kinds: [talk]
+  title: CATMAT Phase 2 Meeting, Birmingham
+  meta: Conference, 2023
+  summary: How machine learning and adaptive experimental design can accelerate battery R&D.
+
+- id: 3rd-international-forum-on-intelligent-metallurgy-materials
+  kinds: [talk]
+  title: 3rd International Forum on Intelligent Metallurgy & Materials, Beijing
+  meta: Conference, 2023
+  summary: 'Metallurgical Optimisation with ML: From Unstructured Data to Structured Insights.'
+
+- id: the-advanced-materials-show
+  kinds: [talk]
+  title: The Advanced Materials Show
+  meta: Conference, 2022
+  summary: 'Information Alchemy: Extracting Value from Real-World Experimental Data in Materials R&D.'

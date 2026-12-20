@@ -1,0 +1,32 @@
+name: Check site
+
+# Verifies that generated HTML matches the content in _content/ and that the
+# build tests pass. This workflow does not deploy anything.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install build dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Generated files are up to date
+        run: python scripts/build_site.py --check
+
+      - name: Build tests
+        run: python -m unittest discover -s scripts/tests -v

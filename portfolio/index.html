@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Joel Strickland, PhD, CEng</title>
+    <meta name="description" content="The full record of Joel Strickland's work: case studies, publications, grants, software, writing, webinars, and talks, each with its source.">
+    <meta name="author" content="Joel Strickland">
+    <link rel="canonical" href="https://joelstrickland.dev/portfolio/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Joel Strickland">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="Portfolio | Joel Strickland, PhD, CEng">
+    <meta property="og:description" content="Case studies, publications, grants, software, writing, webinars, and talks, each with its source.">
+    <meta property="og:url" content="https://joelstrickland.dev/portfolio/">
+    <meta property="og:image" content="https://joelstrickland.dev/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Joel Strickland, PhD, CEng - Deployed Engineer at LangChain">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Portfolio | Joel Strickland, PhD, CEng">
+    <meta name="twitter:description" content="Case studies, publications, grants, software, writing, webinars, and talks, each with its source.">
+    <meta name="twitter:image" content="https://joelstrickland.dev/assets/images/og-image.png">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23F7F9FB'/%3E%3Ctext x='50' y='68' font-family='Inter,system-ui,sans-serif' font-size='50' font-weight='bold' fill='%230B1F3A' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="/styles.css?v=debfc2b60c">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <!-- build:header -->
+    <header class="site-header">
+        <nav class="main-nav" aria-label="Main">
+            <div class="container">
+                <a href="/" class="brand">Joel Strickland</a>
+                <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav-links">
+                    <span class="nav-toggle-icon" aria-hidden="true"></span><span class="visually-hidden">Menu</span>
+                </button>
+                <ul class="nav-links" id="site-nav-links">
+                    <li><a href="/writing/">Writing</a></li>
+                    <li><a href="/portfolio/" class="active" aria-current="page">Work</a></li>
+                    <li><a href="/cv.html">CV</a></li>
+                    <li><a href="/#contact" class="btn-contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <!-- /build:header -->
+
+    <main id="main-content" tabindex="-1">
+        <div class="container section page-intro">
+            <h1>Portfolio</h1>
+            <p class="editorial-intro">The fuller record: customer case studies, publications, grants, software, writing, webinars, and talks. Case studies separate my role from the team or customer outcome, and every entry links to its source where one is public.</p>
+        </div>
+
+        <section class="container section list-section" aria-label="Portfolio entries" data-filter data-filter-param="type" data-filter-noun-plural="entries">
+            <!-- build:portfolio-index -->
+            <div class="list-controls" data-filter-controls>
+                <div class="filter-group" role="group" aria-label="Filter by type">
+                    <button type="button" class="filter-btn" data-filter-value="all" aria-pressed="true">All</button>
+                    <button type="button" class="filter-btn" data-filter-value="casestudy" aria-pressed="false">Case studies</button>
+                    <button type="button" class="filter-btn" data-filter-value="publication" aria-pressed="false">Publications</button>
+                    <button type="button" class="filter-btn" data-filter-value="grant" aria-pressed="false">Grants</button>
+                    <button type="button" class="filter-btn" data-filter-value="software" aria-pressed="false">Software</button>
+                    <button type="button" class="filter-btn" data-filter-value="writing" aria-pressed="false">Writing</button>
+                    <button type="button" class="filter-btn" data-filter-value="webinar" aria-pressed="false">Webinars</button>
+                    <button type="button" class="filter-btn" data-filter-value="talk" aria-pressed="false">Talks</button>
+                </div>
+                <div class="filter-search">
+                    <label for="portfolio-search">Search</label>
+                    <input type="search" id="portfolio-search" data-filter-search autocomplete="off" placeholder="Title, organisation, or topic">
+                    <button type="button" class="filter-reset" data-filter-reset>Reset</button>
+                </div>
+                <p class="filter-status" role="status" data-filter-status></p>
+            </div>
+            <ol class="portfolio-list" data-filter-list>
+                <li class="portfolio-entry has-facts" id="langchain-production-agents" data-filter-item data-tags="casestudy">
+                    <article>
+                        <p class="portfolio-kind">Case study</p>
+                        <h2 class="portfolio-title">Production agent engineering at LangChain</h2>
+                        <p class="portfolio-meta">Deployed Engineer · LangChain · 2026–present</p>
+                        <dl class="work-facts">
+                            <dt>My role</dt>
+                            <dd>Part of LangChain’s founding EMEA team, working with enterprise engineering teams across agent architecture, evaluation, observability, governance, and production deployment with LangChain, LangGraph, and LangSmith.</dd>
+                            <dt>Approach</dt>
+                            <dd>Turn production failures into evaluation cases using LLM judges, human review, and CI/CD quality gates. Developed a machine learning approach that predicts evaluator scores from trace data, helping identify potential weaknesses in evaluators and gaps in evaluation coverage.</dd>
+                            <dt>Workshop</dt>
+                            <dd>At Interrupt London, LangChain’s flagship event, on 13 October 2026, I led a hands-on technical workshop on using LangSmith Engine to investigate agent failures and test fixes. Attendees worked through the process themselves.</dd>
+                            <dt>Recognition</dt>
+                            <dd>Promoted in December 2026, approximately six months after joining. Bias to Action Award (September 2026) and DE Top Performer Award (November 2026).</dd>
+                        </dl>
+                        <p class="work-source">Sources: <a href="https://www.linkedin.com/feed/update/urn:li:activity:7516439677101395969/">Interrupt London workshop post</a>, <a href="/cv.html#langchain">CV</a></p>
+                    </article>
+                </li>
+                <li class="portfolio-entry has-facts" id="frontier-ai-world-models" data-filter-item data-tags="casestudy grant">
+                    <article>
+                        <p class="portfolio-kind">Case study · Grant</p>
+                        <h2 class="portfolio-title">Adaptive world models for experimental design</h2>
+                        <p class="portfolio-meta">Innovate UK Frontier AI grant · Intellegens · 2026</p>
+                        <dl class="work-facts">
+                            <dt>Problem</dt>
+                            <dd>A product’s properties often depend on a long sequence of manufacturing steps, but most machine learning tools optimise each step in isolation, and manufacturing rarely has the volume of data that standard methods need.</dd>
+                            <dt>My role</dt>
+                            <dd>Co-developed the core concept and authored the successful Innovate UK Frontier AI grant application.</dd>
+                            <dt>Approach</dt>
+                            <dd>Train world models, the class of planning AI behind systems such as MuZero, on synthetic trajectories from physics simulations so they can plan across the whole manufacturing route, even in manufacturing’s sparse-data regime, where standard methods need millions of examples.</dd>
+                            <dt>Outcome</dt>
+                            <dd>Selected for an Innovate UK Frontier AI grant from over 600 applications.</dd>
+                            <dt>Next</dt>
+                            <dd>The project aims to refine and validate adaptive world models for sequential manufacturing in partnership with a major manufacturing organisation.</dd>
+                        </dl>
+                        <p class="work-source">Source: <a href="https://intellegens.com/intellegens-wins-frontier-ai-grant-to-drive-next-gen-materials-innovation/">Intellegens announcement</a></p>
+                    </article>
+                </li>
+                <li class="portfolio-entry has-facts" id="voestalpine" data-filter-item data-tags="casestudy">
+                    <article>
+                        <p class="portfolio-kind">Case study</p>
+                        <h2 class="portfolio-title">Industrial machine learning at voestalpine</h2>
+                        <p class="portfolio-meta">Customer case study · voestalpine · Intellegens · 2024</p>
+                        <dl class="work-facts">
+                            <dt>Problem</dt>
+                            <dd>Four additive-manufacturing use cases: designing a new alloy, optimising process parameters, generating quality-assurance KPIs from sensor and monitoring data, and deploying models in operations.</dd>
+                            <dt>My role</dt>
+                            <dd>Key ML lead from Intellegens across four use cases: new additive-manufacturing alloy design (identifying a critical chromium concentration and the importance of the martensitic phase), process-parameter optimisation, quality-assurance KPIs from sensor and monitoring data, and operational model deployment. Made sure teams understood the tools, why they work, and how to apply machine learning in their domain.</dd>
+                            <dt>Approach</dt>
+                            <dd>Models that identified a critical chromium concentration and the importance of the martensitic phase in alloy design, alongside process-parameter optimisation.</dd>
+                            <dt>Project outcome</dt>
+                            <dd>As published in the case study: almost 40% cost savings over three years in process-parameter optimisation, testing, and manufacturing; iterations reduced from multiple tests to one round of testing; broader teams equipped with validated models.</dd>
+                        </dl>
+                        <p class="work-source">Sources: <a href="https://intellegens.com/advanced-materials-and-processes-at-voestalpine/">case study</a>, <a href="https://intellegens.com/webinar-12-nov-empowering-advanced-material-and-process-development-with-machine-learning/">webinar</a></p>
+                    </article>
+                </li>
+                <li class="portfolio-entry has-facts" id="schema-gated-agents" data-filter-item data-tags="casestudy">
+                    <article>
+                        <p class="portfolio-kind">Case study</p>
+                        <h2 class="portfolio-title">Schema-gated agents for scientific workflows</h2>
+                        <p class="portfolio-meta">Agentic AI product development · Intellegens · 2025–2026</p>
+                        <dl class="work-facts">
+                            <dt>Problem</dt>
+                            <dd>Conversational AI makes scientific software easier to use, but scientific work needs accuracy, control, and reproducible execution.</dd>
+                            <dt>My role</dt>
+                            <dd>Turned early LLM prototypes into a dedicated agentic AI team, built multi-agent workflows with Google ADK, LangGraph, and custom frameworks, and helped develop Alchemite Insight and MCP tools for scientific machine learning.</dd>
+                            <dt>Approach</dt>
+                            <dd>Schema-gated orchestration: users talk freely, while execution runs through validated tools and deterministic workflows, tested in the NOA research testbed.</dd>
+                            <dt>Outcome</dt>
+                            <dd>A first-author preprint drawing on interviews with 18 experts across 10 industrial R&amp;D stakeholders, and a technical paper on lessons from NOA.</dd>
+                        </dl>
+                        <p class="work-source">Sources: <a href="https://arxiv.org/abs/2603.06394">arXiv preprint</a>, <a href="https://intellegens.com/wp-content/uploads/2026/02/Trustworthy-AI-agents-NOA.pdf">technical paper</a></p>
+                    </article>
+                </li>
+                <li class="portfolio-entry has-facts" id="core-body-temperature" data-filter-item data-tags="casestudy">
+                    <article>
+                        <p class="portfolio-kind">Case study</p>
+                        <h2 class="portfolio-title">Calibrated uncertainty for core body temperature</h2>
+                        <p class="portfolio-meta">Peer-reviewed research · with Equivital · 2025</p>
+                        <dl class="work-facts">
+                            <dt>Problem</dt>
+                            <dd>Real-time core body temperature prediction for people in high-risk heat-stress environments, a safety-critical setting that needs calibrated uncertainty.</dd>
+                            <dt>My role</dt>
+                            <dd>Conceived the study, designed and implemented the framework, developed the SCOPE algorithm, ran all experiments and analyses, and wrote the manuscript.</dd>
+                            <dt>Approach</dt>
+                            <dd>Conformal deep learning that provides calibrated uncertainty alongside each real-time prediction.</dd>
+                            <dt>Outcome</dt>
+                            <dd>First-author paper in <em>Communications Engineering</em> (Nature Portfolio).</dd>
+                        </dl>
+                        <p class="work-source">Source: <a href="https://www.nature.com/articles/s44172-025-00548-6">Communications Engineering</a></p>
+                    </article>
+                </li>
+                <li class="portfolio-entry has-facts" id="lubricant-formulation-development-at-fuchs" data-filter-item data-tags="casestudy">
+                    <article>
+                        <p class="portfolio-kind">Case study</p>
+                        <h2 class="portfolio-title"><a href="https://intellegens.com/fuchs-speeds-lubricant-formulation-development/">Lubricant Formulation Development at FUCHS</a></h2>
+                        <p class="portfolio-meta">Customer case study — FUCHS, 2025</p>
+                        <dl class="work-facts">
+                            <dt>My role</dt>
+                            <dd>Secured the pilot engagement, trained FUCHS’s key champion in machine learning and adaptive design-of-experiments workflows, and provided technical support throughout. The champion ran the work on FUCHS’s side, using 24 historical formulations across three DOE cycles that generated 30 candidates.</dd>
+                            <dt>Project outcome</dt>
+                            <dd>Met the 50% performance-improvement target. The chemist tested 7 of the 30 ML-generated candidates; 2 met the target and were shared with FUCHS’s customer, in significantly less time than traditional approaches.</dd>
+                        </dl>
+                    </article>
+                </li>
+                <li class="portfolio-entry has-facts" id="developing-food-formulations-at-yili" data-filter-item data-tags="casestudy">
+                    <article>
+                        <p class="portfolio-kind">Case study</p>
+                        <h2 class="portfolio-title"><a href="https://intellegens.com/developing-food-formulations-at-yili/">Developing Food Formulations at Yili</a></h2>
+                        <p class="portfolio-meta">Customer case study — Yili, 2023</p>
+                        <dl class="work-facts">
+                            <dt>My role</dt>
+                            <dd>Project lead: data formatting, hierarchical time-series modelling to predict nine-month shelf life, and explainable AI to identify the key ingredient drivers among 9 stabilisers and 15 emulsifiers.</dd>
+                            <dt>Project outcome</dt>
+                            <dd>Enabled down-selection from 24 ingredient options and prediction of later-month shelf-life behaviour from early tests, modelling 15,000 data points spanning two to three years with good R² performance.</dd>
+                        </dl>
+                    </article>
+                </li>
+                <li class="portfolio-entry has-facts" id="improving-steel-performance-with-ocas" data-filter-item data-tags="casestudy">
+                    <article>
+                        <p class="portfolio-kind">Case study</p>
+                        <h2 class="portfolio-title"><a href="https://intellegens.com/understanding-and-improving-steel-performance-with-ocas/">Improving Steel Performance with OCAS</a></h2>
+                        <p class="portfolio-meta">Customer case study — OCAS (ArcelorMittal), 2022</p>
+                        <dl class="work-facts">
+                            <dt>My role</dt>
+                            <dd>Project lead: built multi-modal process–structure–property models combining chemistry, 23 unique treatments, 9 processing variables, and microstructure images encoded with deep learning and PCA; led process-parameter optimisation using explainable AI.</dd>
+                            <dt>Project outcome</dt>
+                            <dd>R² above 0.8 for property prediction across four material chemistries; identified the optimal image magnification; reduced imaging data by up to 30% without loss of accuracy in some circumstances.</dd>
+                        </dl>
+                    </article>
+                </li>
+                <li class="portfolio-entry has-facts" id="composite-manufacturing-with-the-amrc" data-filter-item data-tags="casestudy">
+                    <article>
+                        <p class="portfolio-kind">Case study</p>
+                        <h2 class="portfolio-title"><a href="https://intellegens.com/composite-manufacturing-with-the-amrc/">Composite Manufacturing with The AMRC</a></h2>
+                        <p class="portfolio-meta">Customer case study — The AMRC, 2022</p>
+                        <dl class="work-facts">
+                            <dt>My role</dt>
+                            <dd>Project lead: built a sparse deep learning model with a preprocessing pipeline (grouping and aggregation) to predict tooling failure mechanisms across 55 drill and composite pairs with 23 machining responses; used explainable AI to streamline experiments.</dd>
+                            <dt>Project outcome</dt>
+                            <dd>R² = 0.73 despite 82% missing targets; 80% fewer experiments (200 holes rather than the typical 1,000), cutting direct testing costs by more than 80%; tool life predicted from start-of-life performance.</dd>
+                        </dl>
+                    </article>
+                </li>
+                <li class="portfolio-entry has-facts" id="enterprise-engagements" data-filter-item data-tags="casestudy">
+                    <article>
+                        <p class="portfolio-kind">Case study</p>
+                        <h2 class="portfolio-title">Enterprise customer engagements</h2>
+                        <p class="portfolio-meta">Technical pre-sales and delivery · Intellegens 2021–2026 · LangChain 2026–present</p>
+                        <dl class="work-facts">
+                            <dt>My role</dt>
+                            <dd>At Intellegens, led technical discovery, demonstrations, workshops, and proof-of-value engagements alongside account managers and commercial leads. At LangChain, technical discovery, competitive evaluations, and production engagements with enterprise customers in EMEA.</dd>
+                            <dt>Outcome</dt>
+                            <dd>At Intellegens, supported approximately £3M in closed business as a lead technical contributor, working alongside account managers and commercial leads. LangChain customer details are confidential.</dd>
+                        </dl>
+                        <p class="work-source">Source: <a href="/cv.html#selected-client-engagements">documented list of organisations</a></p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="schema-gated-agentic-ai-for-scientific-workflows" data-filter-item data-tags="publication">
+                    <article>
+                        <p class="portfolio-kind">Publication</p>
+                        <h2 class="portfolio-title"><a href="https://arxiv.org/abs/2603.06394">Schema-Gated Agentic AI for Scientific Workflows</a></h2>
+                        <p class="portfolio-meta">Preprint, 2026</p>
+                        <p class="portfolio-summary">arXiv</p>
+                        <p class="portfolio-detail">Proposes schema-gated orchestration to balance conversational flexibility with execution determinism in LLM-driven scientific workflows. Interviews with 18 experts across 10 industrial R&amp;D stakeholders; achieved substantial-to-near-perfect inter-model agreement across three LLM families (Krippendorff’s α = 0.80 for execution determinism and 0.98 for conversational flexibility).</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="conformal-deep-learning-for-core-body-temperature" data-filter-item data-tags="publication">
+                    <article>
+                        <p class="portfolio-kind">Publication</p>
+                        <h2 class="portfolio-title"><a href="https://www.nature.com/articles/s44172-025-00548-6">Conformal Deep Learning for Core Body Temperature</a></h2>
+                        <p class="portfolio-meta">Journal article, 2025</p>
+                        <p class="portfolio-summary">Communications Engineering (Nature Portfolio)</p>
+                        <p class="portfolio-detail">A conformal deep learning framework providing calibrated uncertainty for real-time core body temperature prediction in high-risk heat-stress environments, with Equivital. I conceived the study, developed the SCOPE algorithm, ran all experiments and analyses, and wrote the manuscript.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="rapid-residual-stress-simulation-in-am-via-ml" data-filter-item data-tags="publication">
+                    <article>
+                        <p class="portfolio-kind">Publication</p>
+                        <h2 class="portfolio-title"><a href="https://www.sciencedirect.com/science/article/pii/S2214860424007577">Rapid Residual Stress Simulation in AM via ML</a></h2>
+                        <p class="portfolio-meta">Journal article, 2025</p>
+                        <p class="portfolio-summary">Additive Manufacturing</p>
+                        <p class="portfolio-detail">Inverse design reduced warping from 0.94 mm to 0.06 mm, combining simplified FEA, contour-method stress mapping, and an ML surrogate.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="nicotine-pharmacokinetic-modelling-for-e-cigarettes" data-filter-item data-tags="publication">
+                    <article>
+                        <p class="portfolio-kind">Publication</p>
+                        <h2 class="portfolio-title"><a href="https://link.springer.com/article/10.1186/s13040-024-00375-z">Nicotine Pharmacokinetic Modelling for E-Cigarettes</a></h2>
+                        <p class="portfolio-meta">Journal article, 2024</p>
+                        <p class="portfolio-summary">BioData Mining</p>
+                        <p class="portfolio-detail">A validated ML approach for pharmacokinetic predictions on industrial datasets, with BAT, Zizo, and B-Secur. I led all machine learning modelling, from data preparation and model development to validation and analysis.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="quantifying-benefits-of-imputation-over-qsar" data-filter-item data-tags="publication">
+                    <article>
+                        <p class="portfolio-kind">Publication</p>
+                        <h2 class="portfolio-title"><a href="https://pubs.acs.org/doi/10.1021/acs.jcim.3c01662">Quantifying Benefits of Imputation over QSAR</a></h2>
+                        <p class="portfolio-meta">Journal article, 2024</p>
+                        <p class="portfolio-summary">Journal of Chemical Information and Modeling</p>
+                        <p class="portfolio-detail">Showed that imputation models outperform QSAR counterparts on sparse toxicology data (around 2,500 ingredients from the OECD QSAR Toolbox dataset).</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="adaptive-experimental-design" data-filter-item data-tags="publication">
+                    <article>
+                        <p class="portfolio-kind">Publication</p>
+                        <h2 class="portfolio-title"><a href="https://www.taylorfrancis.com/chapters/edit/10.1201/9781003385974-15/adaptive-experimental-design-joel-strickland-phillip-woolston-thomas-whitehead">Adaptive Experimental Design</a></h2>
+                        <p class="portfolio-meta">Book chapter, 2024</p>
+                        <p class="portfolio-summary">The Digital Transformation of Product Formulation (Taylor &amp; Francis)</p>
+                        <p class="portfolio-detail">Data-driven adaptive experimental design, explored through a case study with Domino Printing Sciences on ink formulation development.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="origin-of-mosaicity-in-ni-base-superalloys" data-filter-item data-tags="publication">
+                    <article>
+                        <p class="portfolio-kind">Publication</p>
+                        <h2 class="portfolio-title"><a href="https://www.sciencedirect.com/science/article/pii/S1359645421005024">Origin of Mosaicity in Ni-Base Superalloys</a></h2>
+                        <p class="portfolio-meta">Journal article, 2021</p>
+                        <p class="portfolio-summary">Acta Materialia</p>
+                        <p class="portfolio-detail">Showed that mosaicity correlates with local primary spacing, linking it to secondary grain formation and defect mitigation in directionally solidified superalloys.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="directional-dendritic-growth-and-primary-spacing" data-filter-item data-tags="publication">
+                    <article>
+                        <p class="portfolio-kind">Publication</p>
+                        <h2 class="portfolio-title"><a href="https://www.mdpi.com/2073-4352/10/7/627">Directional Dendritic Growth and Primary Spacing</a></h2>
+                        <p class="portfolio-meta">Review, 2020</p>
+                        <p class="portfolio-summary">Crystals (MDPI)</p>
+                        <p class="portfolio-detail">Review of the mechanisms and spacing selection that govern defect formation and microstructure control in directional solidification.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="automatic-recognition-of-dendritic-structures-denmap" data-filter-item data-tags="publication">
+                    <article>
+                        <p class="portfolio-kind">Publication</p>
+                        <h2 class="portfolio-title"><a href="https://doi.org/10.3390/jimaging6040019">Automatic Recognition of Dendritic Structures: DenMap</a></h2>
+                        <p class="portfolio-meta">Journal article, 2020</p>
+                        <p class="portfolio-summary">Journal of Imaging</p>
+                        <p class="portfolio-detail">Automated recognition of dendritic solidification structures, with an open-source implementation adopted by international groups.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="throughline" data-filter-item data-tags="software">
+                    <article>
+                        <p class="portfolio-kind">Software</p>
+                        <h2 class="portfolio-title"><a href="https://github.com/joel-langchain/throughline">Throughline</a></h2>
+                        <p class="portfolio-meta">Open-source project, in development</p>
+                        <p class="portfolio-summary">An open-source AI agent I am building on deepagents.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="denmap" data-filter-item data-tags="software">
+                    <article>
+                        <p class="portfolio-kind">Software</p>
+                        <h2 class="portfolio-title"><a href="https://github.com/joel-strickland/DenMap">DenMap</a></h2>
+                        <p class="portfolio-meta">Open-source software</p>
+                        <p class="portfolio-summary">Co-developed algorithm for automated recognition of dendritic microstructures, adopted by international research groups.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="writing-five-approaches-to-agent-evaluation" data-filter-item data-tags="writing" data-terms="Evaluation and observability">
+                    <article>
+                        <p class="portfolio-kind">Writing</p>
+                        <h2 class="portfolio-title"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7539713158765019136/">Five approaches to agent evaluation</a></h2>
+                        <p class="portfolio-meta">LinkedIn post, 2026</p>
+                        <p class="portfolio-summary">A look at different ways to evaluate AI agents.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="writing-2027-state-of-agent-engineering" data-filter-item data-tags="writing" data-terms="Agent engineering">
+                    <article>
+                        <p class="portfolio-kind">Writing</p>
+                        <h2 class="portfolio-title"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7539346104623017984/">2027 State of Agent Engineering</a></h2>
+                        <p class="portfolio-meta">LinkedIn post, 2026</p>
+                        <p class="portfolio-summary">A look ahead at the direction of agent engineering.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="writing-persistent-agents-12-concepts" data-filter-item data-tags="writing" data-terms="Agent architecture">
+                    <article>
+                        <p class="portfolio-kind">Writing</p>
+                        <h2 class="portfolio-title"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7538943570012094464/">Persistent agents in 12 concepts</a></h2>
+                        <p class="portfolio-meta">LinkedIn post, 2026</p>
+                        <p class="portfolio-summary">Design considerations for long-running agents, memory, identity, control, and durable execution.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="writing-agent-improvement-loop-9-concepts" data-filter-item data-tags="writing" data-terms="Evaluation and observability">
+                    <article>
+                        <p class="portfolio-kind">Writing</p>
+                        <h2 class="portfolio-title"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7533507772479344640/">The agent improvement loop in 9 concepts</a></h2>
+                        <p class="portfolio-meta">LinkedIn post, 2026</p>
+                        <p class="portfolio-summary">How production feedback becomes evaluation cases and tested improvements.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="writing-agent-governance-at-scale" data-filter-item data-tags="writing" data-terms="Governance">
+                    <article>
+                        <p class="portfolio-kind">Writing</p>
+                        <h2 class="portfolio-title"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7528118674558337024/">Agent governance at scale</a></h2>
+                        <p class="portfolio-meta">LinkedIn post, 2026</p>
+                        <p class="portfolio-summary">How shared infrastructure and governance change as organisations deploy more agents.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="writing-building-trustworthy-ai-agents-for-science" data-filter-item data-tags="writing" data-terms="Scientific AI Agent architecture">
+                    <article>
+                        <p class="portfolio-kind">Writing</p>
+                        <h2 class="portfolio-title"><a href="https://intellegens.com/wp-content/uploads/2026/02/Trustworthy-AI-agents-NOA.pdf">Building Trustworthy AI Agents for Science</a></h2>
+                        <p class="portfolio-meta">Intellegens technical paper, 2026</p>
+                        <p class="portfolio-summary">Lessons from NOA, a schema-gated conversational research testbed: delivering accuracy, control, transparency, and flexibility through validated tools and deterministic workflows for scientific R&amp;D.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="writing-mapping-whats-next-for-conversational-ai-in-alchemite" data-filter-item data-tags="writing" data-terms="Scientific AI">
+                    <article>
+                        <p class="portfolio-kind">Writing</p>
+                        <h2 class="portfolio-title"><a href="https://intellegens.com/mapping-whats-next-for-conversational-ai-in-alchemite/">Mapping What’s Next for Conversational AI in Alchemite</a></h2>
+                        <p class="portfolio-meta">Intellegens blog, 2026</p>
+                        <p class="portfolio-summary">Balancing conversational flexibility with execution determinism: making scientific software easier to use without sacrificing reproducibility.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="writing-conversational-ai-for-science-cutting-through-the-noise" data-filter-item data-tags="writing" data-terms="Scientific AI Agent architecture">
+                    <article>
+                        <p class="portfolio-kind">Writing</p>
+                        <h2 class="portfolio-title"><a href="https://intellegens.com/conversational-ai-for-science-cutting-through-the-noise/">Conversational AI for Science: Cutting Through the Noise</a></h2>
+                        <p class="portfolio-meta">Intellegens blog, 2026</p>
+                        <p class="portfolio-summary">Lessons from building conversational AI for scientific workflows, and why smaller specialist agents, MCP-based determinism, and schema-gated tools outperform monolithic chatbots.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="writing-future-of-agentic-ai-in-r-and-d" data-filter-item data-tags="writing" data-terms="Scientific AI">
+                    <article>
+                        <p class="portfolio-kind">Writing</p>
+                        <h2 class="portfolio-title"><a href="https://intellegens.com/wp-content/uploads/2025/06/Agentic-AI-in-R-and-D-Jun-2025.pdf">The Future of Agentic AI in R&amp;D</a></h2>
+                        <p class="portfolio-meta">Intellegens seminar summary, 2025 · Company publication</p>
+                        <p class="portfolio-summary">Summary of an invitation-only seminar on agentic AI as workflow-orchestrating, tool-using LLM systems: opportunities and challenges.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="writing-conversational-ai-for-science-finding-a-route-through-the-jungle" data-filter-item data-tags="writing" data-terms="Scientific AI">
+                    <article>
+                        <p class="portfolio-kind">Writing</p>
+                        <h2 class="portfolio-title"><a href="https://intellegens.com/conversational-ai-for-science-finding-a-route-through-the-jungle/">Conversational AI for Science: Finding a Route Through the Jungle</a></h2>
+                        <p class="portfolio-meta">Intellegens blog, 2025</p>
+                        <p class="portfolio-summary">Building trustworthy conversational AI for scientific work: executing validated, reproducible workflows rather than only generating answers.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="writing-agents-of-change" data-filter-item data-tags="writing" data-terms="Scientific AI">
+                    <article>
+                        <p class="portfolio-kind">Writing</p>
+                        <h2 class="portfolio-title"><a href="https://intellegens.com/agents-of-change/">Agents of Change</a></h2>
+                        <p class="portfolio-meta">Intellegens blog, 2025 · Company publication</p>
+                        <p class="portfolio-summary">What agentic AI means for chemicals and materials R&amp;D: agents orchestrating tools and workflows for optimisation, experimentation, and decision-making.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="writing-revolutionising-energy-storage" data-filter-item data-tags="writing" data-terms="Machine learning">
+                    <article>
+                        <p class="portfolio-kind">Writing</p>
+                        <h2 class="portfolio-title"><a href="https://intercalationstation.substack.com/p/revolutionising-energy-storage-the">Revolutionising Energy Storage: AI and Experimental Design</a></h2>
+                        <p class="portfolio-meta">Technical report, Substack, 2024 · Intercalation Station, in collaboration with Intellegens</p>
+                        <p class="portfolio-summary">How machine learning can accelerate battery optimisation, produced in collaboration with Intellegens for the battery industry.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="writing-tracking-the-potential-for-llms-in-materials-science" data-filter-item data-tags="writing" data-terms="Scientific AI">
+                    <article>
+                        <p class="portfolio-kind">Writing</p>
+                        <h2 class="portfolio-title"><a href="https://intellegens.com/tracking-the-potential-for-large-language-models-in-materials-science/">Tracking the Potential for LLMs in Materials Science</a></h2>
+                        <p class="portfolio-meta">Intellegens blog, 2024</p>
+                        <p class="portfolio-summary">Emerging uses of LLMs in materials science: analysing structured and unstructured information and supporting discovery workflows.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="writing-three-ways-ai-can-switch-on-battery-research" data-filter-item data-tags="writing" data-terms="Machine learning">
+                    <article>
+                        <p class="portfolio-kind">Writing</p>
+                        <h2 class="portfolio-title"><a href="https://intellegens.com/three-ways-ai-can-switch-on-battery-research/">Three Ways AI Can Switch On Battery Research</a></h2>
+                        <p class="portfolio-meta">Intellegens blog · Coverage of my CPI webinar talk</p>
+                        <p class="portfolio-summary">Machine learning and adaptive experimental methods to accelerate battery innovation through multi-parameter optimisation across materials, formulations, and manufacturing.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="can-agentic-ai-transform-chemicals-materials-r-d" data-filter-item data-tags="webinar">
+                    <article>
+                        <p class="portfolio-kind">Webinar</p>
+                        <h2 class="portfolio-title"><a href="https://intellegens.com/webinar-can-agentic-ai-transform-chemicals-and-materials-rd/">Can Agentic AI Transform Chemicals &amp; Materials R&amp;D?</a></h2>
+                        <p class="portfolio-meta">Webinar, 2025</p>
+                        <p class="portfolio-summary">Agentic AI (tool-using, LLM-driven systems) to coordinate and automate R&amp;D workflows: early insights and examples for chemicals and materials R&amp;D.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="empowering-advanced-material-process-development" data-filter-item data-tags="webinar">
+                    <article>
+                        <p class="portfolio-kind">Webinar</p>
+                        <h2 class="portfolio-title"><a href="https://intellegens.com/webinar-12-nov-empowering-advanced-material-and-process-development-with-machine-learning/">Empowering Advanced Material &amp; Process Development</a></h2>
+                        <p class="portfolio-meta">Webinar — voestalpine, 2024</p>
+                        <p class="portfolio-summary">Machine learning in additive manufacturing to optimise new alloys, accelerate process-parameter development, improve process monitoring, and design better heat treatments.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="digital-tech-and-ai-for-battery-industrialisation-ambic" data-filter-item data-tags="webinar">
+                    <article>
+                        <p class="portfolio-kind">Webinar</p>
+                        <h2 class="portfolio-title"><a href="https://web.archive.org/web/20260808190219/https://www.uk-cpi.com/events/batteries-manufacturing-made-smarter">Digital Tech and AI for Battery Industrialisation (AMBIC)</a></h2>
+                        <p class="portfolio-meta">Webinar — CPI, 2024</p>
+                        <p class="portfolio-summary">AI, simulation, predictive modelling, adaptive DOE, and image analysis to improve battery material development and manufacturing. Archived event page.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="design-of-experiments-made-easy-with-ml" data-filter-item data-tags="webinar">
+                    <article>
+                        <p class="portfolio-kind">Webinar</p>
+                        <h2 class="portfolio-title"><a href="https://web.archive.org/web/20260812141812/https://intellegens.com/webinar-design-of-experiments-made-easy-with-machine-learning/">Design of Experiments Made Easy with ML</a></h2>
+                        <p class="portfolio-meta">Webinar, 2024</p>
+                        <p class="portfolio-summary">How ML-led adaptive design of experiments and graphical analysis tools can reduce the number of experiments by around 50–80%. Archived event page.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="formulation-development-a-food-industry-case-study" data-filter-item data-tags="webinar">
+                    <article>
+                        <p class="portfolio-kind">Webinar</p>
+                        <h2 class="portfolio-title"><a href="https://intellegens.com/webinar-machine-learning-for-formulation-development-a-food-industry-case-study/">Formulation Development: A Food Industry Case Study</a></h2>
+                        <p class="portfolio-meta">Webinar — Yili, 2023</p>
+                        <p class="portfolio-summary">How formulation teams use machine learning to reduce experimentation, gain insight into their systems, and find new recipes and processing paths.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="lawrence-livermore-national-lab-shares-am-insights" data-filter-item data-tags="webinar">
+                    <article>
+                        <p class="portfolio-kind">Webinar</p>
+                        <h2 class="portfolio-title"><a href="https://intellegens.com/webinar-15-mar-optimising-additive-manufacturing-processes-with-machine-learning/">Lawrence Livermore National Lab Shares AM Insights</a></h2>
+                        <p class="portfolio-meta">Webinar — LLNL, 2023</p>
+                        <p class="portfolio-summary">Machine learning to improve repeatability and quality in additive manufacturing, including LLNL’s work predicting and optimising print parameters.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="transforming-materials-process-development" data-filter-item data-tags="webinar">
+                    <article>
+                        <p class="portfolio-kind">Webinar</p>
+                        <h2 class="portfolio-title"><a href="https://web.archive.org/web/20260314025611/https://intellegens.com/webinar-transforming-materials-and-process-development-through-machine-learning/">Transforming Materials &amp; Process Development</a></h2>
+                        <p class="portfolio-meta">Webinar — Lucideon, 2021</p>
+                        <p class="portfolio-summary">Machine learning applied to controlled-release drug delivery, battery technology, ceramics, polymers, and complex formulations. Archived event page.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="aiche-global-process-safety-conference" data-filter-item data-tags="talk">
+                    <article>
+                        <p class="portfolio-kind">Talk</p>
+                        <h2 class="portfolio-title">AIChE Global Process Safety Conference</h2>
+                        <p class="portfolio-meta">Conference, 2025</p>
+                        <p class="portfolio-summary">Machine learning applications in process safety.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="aim-2025-federated-learning-in-materials-science" data-filter-item data-tags="talk">
+                    <article>
+                        <p class="portfolio-kind">Talk</p>
+                        <h2 class="portfolio-title">AIM 2025: Federated Learning in Materials Science</h2>
+                        <p class="portfolio-meta">Conference, 2025</p>
+                        <p class="portfolio-summary">Privacy-preserving machine learning for R&amp;D at the AI in Materials conference.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="aiche-spring-meeting" data-filter-item data-tags="talk">
+                    <article>
+                        <p class="portfolio-kind">Talk</p>
+                        <h2 class="portfolio-title">AIChE Spring Meeting</h2>
+                        <p class="portfolio-meta">Conference, 2024</p>
+                        <p class="portfolio-summary">Machine learning for process safety.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="catmat-phase-2-meeting-birmingham" data-filter-item data-tags="talk">
+                    <article>
+                        <p class="portfolio-kind">Talk</p>
+                        <h2 class="portfolio-title">CATMAT Phase 2 Meeting, Birmingham</h2>
+                        <p class="portfolio-meta">Conference, 2023</p>
+                        <p class="portfolio-summary">How machine learning and adaptive experimental design can accelerate battery R&amp;D.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="3rd-international-forum-on-intelligent-metallurgy-materials" data-filter-item data-tags="talk">
+                    <article>
+                        <p class="portfolio-kind">Talk</p>
+                        <h2 class="portfolio-title">3rd International Forum on Intelligent Metallurgy &amp; Materials, Beijing</h2>
+                        <p class="portfolio-meta">Conference, 2023</p>
+                        <p class="portfolio-summary">Metallurgical Optimisation with ML: From Unstructured Data to Structured Insights.</p>
+                    </article>
+                </li>
+                <li class="portfolio-entry" id="the-advanced-materials-show" data-filter-item data-tags="talk">
+                    <article>
+                        <p class="portfolio-kind">Talk</p>
+                        <h2 class="portfolio-title">The Advanced Materials Show</h2>
+                        <p class="portfolio-meta">Conference, 2022</p>
+                        <p class="portfolio-summary">Information Alchemy: Extracting Value from Real-World Experimental Data in Materials R&amp;D.</p>
+                    </article>
+                </li>
+            </ol>
+            <p class="filter-empty" data-filter-empty hidden>No entries match these filters. <button type="button" class="filter-reset" data-filter-reset>Reset filters</button></p>
+            <!-- /build:portfolio-index -->
+            <p class="section-more"><a class="editorial-link" href="https://scholar.google.com/citations?user=G7DjT5kAAAAJ">All publications on Google Scholar</a></p>
+        </section>
+    </main>
+
+    <!-- build:footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p class="footer-name"><strong>Joel Strickland, PhD, CEng</strong></p>
+            <nav aria-label="Footer">
+                <ul class="footer-links">
+                    <li><a href="/writing/">Writing</a></li>
+                    <li><a href="/portfolio/">Work</a></li>
+                    <li><a href="/cv.html">CV</a></li>
+                    <li><a href="mailto:joel@joelstrickland.dev">Email</a></li>
+                    <li><a href="https://www.linkedin.com/in/joel-strickland">LinkedIn</a></li>
+                </ul>
+            </nav>
+            <p class="footer-legal">&copy; 2026 Joel Strickland. Site code MIT; content all rights reserved.</p>
+        </div>
+    </footer>
+    <!-- /build:footer -->
+
+    <script src="/nav.js?v=396ff3d369" defer></script>
+    <script src="/filter.js?v=b7f752b5be" defer></script>
+</body>
+</html>
