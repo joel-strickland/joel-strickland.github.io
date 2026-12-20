@@ -72,6 +72,7 @@ Feel free to learn from and reuse the code. Content remains copyrighted.
 ### Homepage
 - Hero section with photo and social links
 - Production improvement loop, selected technical writing, and Interrupt London workshop
+- “By the Numbers” counters count up on scroll unless reduced motion is enabled; Scholar totals load from `scholar-data.json`
 - Portfolio with filterable content
 - Selected publications
 - Areas of expertise

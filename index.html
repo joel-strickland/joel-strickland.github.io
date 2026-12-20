@@ -1381,7 +1381,47 @@
         }
 
         document.addEventListener('DOMContentLoaded', function() {
-            document.getElementById('years-counter').textContent = calculateYears().toFixed(1);
+            const statsSection = document.getElementById('stats-section');
+            const counters = statsSection.querySelectorAll('.stats-number[data-target]');
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let animating = false;
+
+            function renderCounter(counter, progress = 1) {
+                const value = Number(counter.dataset.target) * progress;
+                const formatted = counter.id === 'years-counter' ? value.toFixed(1) : Math.floor(value);
+                counter.textContent = formatted + (counter.dataset.suffix || '');
+            }
+
+            function updateCounter(id, target) {
+                const counter = document.getElementById(id);
+                counter.dataset.target = target;
+                if (!animating) renderCounter(counter);
+            }
+
+            updateCounter('years-counter', calculateYears().toFixed(1));
+
+            if ('IntersectionObserver' in window && !reducedMotion.matches) {
+                const observer = new IntersectionObserver(entries => {
+                    if (!entries.some(entry => entry.isIntersecting)) return;
+                    observer.disconnect();
+                    if (reducedMotion.matches) return;
+
+                    animating = true;
+                    const start = performance.now();
+                    function tick(now) {
+                        const progress = reducedMotion.matches ? 1 : Math.min((now - start) / 1600, 1);
+                        counters.forEach(counter => renderCounter(counter, 1 - (1 - progress) ** 3));
+                        if (progress < 1) {
+                            requestAnimationFrame(tick);
+                        } else {
+                            animating = false;
+                        }
+                    }
+                    requestAnimationFrame(tick);
+                }, { threshold: 0.15 });
+                observer.observe(statsSection);
+            }
+
             // Load scholar stats from JSON (updated weekly by GitHub Actions)
             fetch('scholar-data.json?v=' + Date.now())
                 .then(response => {
@@ -1389,16 +1429,8 @@
                     return response.json();
                 })
                 .then(data => {
-                    const pubEl = document.getElementById('publications-counter');
-                    const citeEl = document.getElementById('citations-counter');
-                    if (pubEl && data.publications) {
-                        pubEl.dataset.target = data.publications;
-                        pubEl.textContent = data.publications + '+';
-                    }
-                    if (citeEl && data.citations) {
-                        citeEl.dataset.target = data.citations;
-                        citeEl.textContent = data.citations + '+';
-                    }
+                    if (data.publications) updateCounter('publications-counter', data.publications);
+                    if (data.citations) updateCounter('citations-counter', data.citations);
                 })
                 .catch(error => console.warn('Using the published Scholar totals:', error));
         });
