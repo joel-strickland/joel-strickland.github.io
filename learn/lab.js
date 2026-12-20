@@ -7,7 +7,6 @@
 
     function showMode() {
         const scale = location.hash === '#scale';
-        loop.dispatchEvent(new Event('pause-loop'));
         modes.forEach(link => {
             const active = (link.hash === '#scale') === scale;
             lab.querySelector(link.hash).hidden = !active;
@@ -40,6 +39,8 @@
         return original;
     });
     const capabilities = [...lab.querySelectorAll('.capability')];
+    const compareToggle = lab.querySelector('[data-compare]');
+    const timing = lab.querySelector('[data-timing]');
     const reset = lab.querySelector('[data-reset]');
     const progress = lab.querySelector('[data-progress]');
 
@@ -47,14 +48,27 @@
         const enabled = capabilities.filter(row => row.querySelector('input').checked);
         const state = enabled.length ? 'Assisted workflow' : 'Manual workflow';
         progress.textContent = `${state} · ${enabled.length} of ${capabilities.length} enabled`;
-        stages.forEach((stage, i) => {
+        const waits = [];
+        const checks = [];
+        const shortcuts = stages.map((stage, i) => {
             const name = stage.querySelector('h4').textContent;
             const effects = enabled.filter(row => row.dataset.stage === name);
             stage.querySelector('p').textContent = effects.length
                 ? effects.map(row => row.dataset.effect).join(' ') : manual[i];
             originals[i].hidden = !effects.length;
             phases[i].classList.toggle('assisted', effects.length > 0);
+            const faster = effects.filter(row => row.hasAttribute('data-shortcut'));
+            if (faster.length) waits.push(name);
+            if (faster.length < effects.length) checks.push(name);
+            return faster.length;
         });
+        compareToggle.disabled = !enabled.length;
+        if (compareToggle.disabled) compareToggle.checked = false;
+        timing.textContent = [
+            waits.length ? 'Shorter waits at ' + waits.join(', ') + '.' : 'Manual pace.',
+            checks.length ? 'Extra checks at ' + checks.join(', ') + '.' : ''
+        ].join(' ').trim();
+        loop.dispatchEvent(new CustomEvent('workflow', { detail: shortcuts }));
         selectStage(index);
     }
 
@@ -82,7 +96,7 @@
             updateWorkflow(stage);
         });
     });
-    reset.hidden = progress.hidden = false;
+    reset.hidden = progress.hidden = compareToggle.closest('.pace').hidden = false;
     reset.addEventListener('click', () => {
         capabilities.forEach(row => row.querySelector('input').checked = false);
         explain(null);

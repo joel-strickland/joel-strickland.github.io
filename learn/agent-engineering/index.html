@@ -29,7 +29,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23F7F9FB'/%3E%3Ctext x='50' y='68' font-family='Inter,system-ui,sans-serif' font-size='50' font-weight='bold' fill='%230B1F3A' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="/styles.css?v=cda91fb649">
+    <link rel="stylesheet" href="/styles.css?v=1ba3425ba6">
     <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -67,7 +67,7 @@
             </nav>
             <section id="accelerate" aria-labelledby="accelerate-title">
                 <h2 id="accelerate-title">Shorten the feedback loop</h2>
-                <p>Start with one manually managed agent. Switch on a capability to see which step it changes and what work it saves.</p>
+                <p>Follow the dot around one agent’s lifecycle. Switch on a capability to see where it shortens a wait or adds a check.</p>
                 <div class="loop-figure" data-loop>
                     <div class="experiment">
                         <div class="simulation">
@@ -119,6 +119,14 @@
                                 <button type="button" data-next aria-label="Next stage">→</button>
                             </div>
                             <!-- /build:controls -->
+                            <div class="pace" hidden>
+                                <label><input type="checkbox" data-compare> Compare with manual workflow</label>
+                                <div class="pace-key" aria-hidden="true">
+                                    <span>Current · <b data-current></b></span>
+                                    <span>Manual · <b data-manual></b></span>
+                                </div>
+                                <p data-timing role="status"></p>
+                            </div>
                             <div class="loop-panel" id="loop-panel" aria-live="polite">
                                 <div class="loop-detail"><h4>Build</h4><p>Read individual reports and reconstruct the problem before editing the agent’s instructions.</p></div>
                                 <div class="loop-detail"><h4>Test</h4><p>Type sample requests by hand and judge each reply from memory.</p></div>
@@ -133,7 +141,7 @@
                             </div>
                             <p data-progress hidden role="status">Manual workflow · 0 of 9 enabled</p>
                             <p class="fallback">Each step below describes a change to the manual workflow.</p>
-                            <div class="capability" data-stage="Monitor" data-effect="Inspect the tool calls and inputs behind a wrong answer.">
+                            <div class="capability" data-shortcut data-stage="Monitor" data-effect="Inspect the tool calls and inputs behind a wrong answer.">
                                 <div class="cap-line">
                                     <button type="button" class="explain" hidden>Tracing and observability</button>
                                     <span class="fallback">Tracing and observability</span>
@@ -144,7 +152,7 @@
                                     <a class="editorial-link" href="https://docs.langchain.com/langsmith/observability">Inspect traces</a>
                                 </div>
                             </div>
-                            <div class="capability" data-stage="Test" data-effect="Replay saved requests with expected decisions.">
+                            <div class="capability" data-shortcut data-stage="Test" data-effect="Replay saved requests with expected decisions.">
                                 <div class="cap-line">
                                     <button type="button" class="explain" hidden>Reusable datasets</button>
                                     <span class="fallback">Reusable datasets</span>
@@ -155,7 +163,7 @@
                                     <a class="editorial-link" href="https://docs.langchain.com/langsmith/manage-datasets">Manage datasets</a>
                                 </div>
                             </div>
-                            <div class="capability" data-stage="Test" data-effect="Score candidate replies against expected outcomes before release.">
+                            <div class="capability" data-shortcut data-stage="Test" data-effect="Score candidate replies against expected outcomes before release.">
                                 <div class="cap-line">
                                     <button type="button" class="explain" hidden>Offline evaluations</button>
                                     <span class="fallback">Offline evaluations</span>
@@ -166,7 +174,7 @@
                                     <a class="editorial-link" href="https://docs.langchain.com/langsmith/evaluation-concepts">Compare experiments</a>
                                 </div>
                             </div>
-                            <div class="capability" data-stage="Monitor" data-effect="Check selected live traces for policy violations.">
+                            <div class="capability" data-shortcut data-stage="Monitor" data-effect="Check selected live traces for policy violations.">
                                 <div class="cap-line">
                                     <button type="button" class="explain" hidden>Online evaluations</button>
                                     <span class="fallback">Online evaluations</span>
@@ -177,7 +185,7 @@
                                     <a class="editorial-link" href="https://docs.langchain.com/langsmith/evaluation-types">Choose an evaluator</a>
                                 </div>
                             </div>
-                            <div class="capability" data-stage="Test" data-effect="Run regression checks in CI and block failures.">
+                            <div class="capability" data-shortcut data-stage="Test" data-effect="Run regression checks in CI and block failures.">
                                 <div class="cap-line">
                                     <button type="button" class="explain" hidden>Automated regression tests</button>
                                     <span class="fallback">Automated regression tests</span>
@@ -199,7 +207,7 @@
                                     <a class="editorial-link" href="https://docs.langchain.com/langsmith/engine-red-teaming">Review beta requirements</a>
                                 </div>
                             </div>
-                            <div class="capability" data-stage="Deploy" data-effect="Release reviewed commits from the configured branch.">
+                            <div class="capability" data-shortcut data-stage="Deploy" data-effect="Release reviewed commits from the configured branch.">
                                 <div class="cap-line">
                                     <button type="button" class="explain" hidden>CI/CD and deployment</button>
                                     <span class="fallback">CI/CD and deployment</span>
@@ -221,7 +229,7 @@
                                     <a class="editorial-link" href="https://docs.langchain.com/langsmith/annotation-queues">Use annotation queues</a>
                                 </div>
                             </div>
-                            <div class="capability" data-stage="Build" data-effect="Review a proposed fix alongside the traces that motivated it.">
+                            <div class="capability" data-shortcut data-stage="Build" data-effect="Review a proposed fix alongside the traces that motivated it.">
                                 <div class="cap-line">
                                     <button type="button" class="explain" hidden>Issue discovery and fixes</button>
                                     <span class="fallback">Issue discovery and fixes</span>
@@ -242,7 +250,7 @@
                     </div>
                     <!-- /build:governance -->
                 </div>
-                <p class="sim-note">Faster feedback gives you more chances to test a change. Quality still depends on the objective, the cases you cover, and the evidence you accept. The animation illustrates sequence only.</p>
+                <p class="sim-note">The pauses illustrate manual work. The timings are hypothetical. Faster feedback gives you more chances to test a change, but speed alone cannot guarantee quality. Red teaming and human review add checks without speeding up this simulation.</p>
 
                 <section id="refund" class="case">
                     <p class="kicker">Worked example · Synthetic data</p>
@@ -437,7 +445,7 @@ refund       → approved</pre>
     </footer>
     <!-- /build:footer -->
     <script src="/nav.js?v=472ff161d0" defer></script>
-    <script src="/loop.js?v=cd5518d581" defer></script>
-    <script src="/learn/lab.js?v=d7d5fb1856" defer></script>
+    <script src="/loop.js?v=2586005b29" defer></script>
+    <script src="/learn/lab.js?v=d69a5495cd" defer></script>
 </body>
 </html>
