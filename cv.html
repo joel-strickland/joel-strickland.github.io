@@ -39,11 +39,29 @@
   
   <!-- Bootstrap first so styles.css overrides it -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="/styles.css?v=8dae83859c" />
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="cv-page">
 <a href="#cv-content" class="skip-link">Skip to main content</a>
-<!-- Navigation injected by nav.js -->
+<!-- build:header -->
+<header class="site-header">
+    <nav class="main-nav" aria-label="Main">
+        <div class="container">
+            <a href="/" class="brand">Joel Strickland</a>
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav-links">
+                <span class="nav-toggle-icon" aria-hidden="true"></span><span class="visually-hidden">Menu</span>
+            </button>
+            <ul class="nav-links" id="site-nav-links">
+                <li><a href="/writing/">Writing</a></li>
+                <li><a href="/portfolio/">Work</a></li>
+                <li><a href="/cv.html" class="active" aria-current="page">CV</a></li>
+                <li><a href="/#contact" class="btn-contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+<!-- /build:header -->
 
 <main class="cv-content" id="cv-content" tabindex="-1">
 <nav class="quick-nav" aria-label="CV sections">
@@ -279,11 +297,25 @@
 <p>I later spent six months working remotely across Central and South America.</p>
 </main>
 
-<!-- Footer (injected by nav.js) -->
-<div id="footer-placeholder"></div>
+<!-- build:footer -->
+<footer class="site-footer">
+    <div class="container">
+        <p class="footer-name"><strong>Joel Strickland, PhD, CEng</strong></p>
+        <nav aria-label="Footer">
+            <ul class="footer-links">
+                <li><a href="/writing/">Writing</a></li>
+                <li><a href="/portfolio/">Work</a></li>
+                <li><a href="/cv.html">CV</a></li>
+                <li><a href="mailto:joel@joelstrickland.dev">Email</a></li>
+                <li><a href="https://www.linkedin.com/in/joel-strickland">LinkedIn</a></li>
+            </ul>
+        </nav>
+        <p class="footer-legal">&copy; 2026 Joel Strickland. Site code MIT; content all rights reserved.</p>
+    </div>
+</footer>
+<!-- /build:footer -->
 
-<script src="config.js"></script>
-<script src="nav.js?v=5"></script>
+<script src="/nav.js?v=396ff3d369" defer></script>
 <script>
     // Whole years since the PhD started (September 2016)
     document.addEventListener('DOMContentLoaded', function() {

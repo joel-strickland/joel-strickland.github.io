@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Writing | Joel Strickland, PhD, CEng</title>
+    <meta name="description" content="Writing by Joel Strickland on building, evaluating, and operating AI agents in production, with earlier work on scientific AI and machine learning.">
+    <meta name="author" content="Joel Strickland">
+    <link rel="canonical" href="https://joelstrickland.dev/writing/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Joel Strickland">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="Writing | Joel Strickland, PhD, CEng">
+    <meta property="og:description" content="Writing on building, evaluating, and operating AI agents in production, with earlier work on scientific AI and machine learning.">
+    <meta property="og:url" content="https://joelstrickland.dev/writing/">
+    <meta property="og:image" content="https://joelstrickland.dev/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Joel Strickland, PhD, CEng - Deployed Engineer at LangChain">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Writing | Joel Strickland, PhD, CEng">
+    <meta name="twitter:description" content="Writing on building, evaluating, and operating AI agents in production.">
+    <meta name="twitter:image" content="https://joelstrickland.dev/assets/images/og-image.png">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23F7F9FB'/%3E%3Ctext x='50' y='68' font-family='Inter,system-ui,sans-serif' font-size='50' font-weight='bold' fill='%230B1F3A' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="/styles.css?v=8dae83859c">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <!-- build:header -->
+    <header class="site-header">
+        <nav class="main-nav" aria-label="Main">
+            <div class="container">
+                <a href="/" class="brand">Joel Strickland</a>
+                <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav-links">
+                    <span class="nav-toggle-icon" aria-hidden="true"></span><span class="visually-hidden">Menu</span>
+                </button>
+                <ul class="nav-links" id="site-nav-links">
+                    <li><a href="/writing/" class="active" aria-current="page">Writing</a></li>
+                    <li><a href="/portfolio/">Work</a></li>
+                    <li><a href="/cv.html">CV</a></li>
+                    <li><a href="/#contact" class="btn-contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <!-- /build:header -->
+
+    <main id="main-content" tabindex="-1">
+        <div class="container section page-intro">
+            <h1>Writing</h1>
+            <p class="editorial-intro">Practical frameworks and observations on building, evaluating, and operating agents in production, alongside earlier writing on scientific AI and machine learning.</p>
+            <p class="page-intro-note">Articles currently live on LinkedIn and Intellegens; each entry shows where it is published.</p>
+        </div>
+
+        <section class="container section list-section" aria-label="Articles" data-filter data-filter-param="topic" data-filter-noun-plural="articles">
+            <!-- build:writing-index -->
+            <div class="list-controls" data-filter-controls hidden>
+                <div class="filter-group" role="group" aria-label="Filter by topic">
+                    <button type="button" class="filter-btn" data-filter-value="all" aria-pressed="true">All</button>
+                    <button type="button" class="filter-btn" data-filter-value="agent-architecture" aria-pressed="false">Agent architecture</button>
+                    <button type="button" class="filter-btn" data-filter-value="agent-engineering" aria-pressed="false">Agent engineering</button>
+                    <button type="button" class="filter-btn" data-filter-value="evaluation-and-observability" aria-pressed="false">Evaluation and observability</button>
+                    <button type="button" class="filter-btn" data-filter-value="governance" aria-pressed="false">Governance</button>
+                    <button type="button" class="filter-btn" data-filter-value="machine-learning" aria-pressed="false">Machine learning</button>
+                    <button type="button" class="filter-btn" data-filter-value="scientific-ai" aria-pressed="false">Scientific AI</button>
+                </div>
+                <div class="filter-search">
+                    <label for="writing-search">Search</label>
+                    <input type="search" id="writing-search" data-filter-search autocomplete="off" placeholder="Title, description, or topic">
+                    <button type="button" class="filter-reset" data-filter-reset>Reset</button>
+                </div>
+                <p class="filter-status" role="status" data-filter-status></p>
+            </div>
+            <ol class="writing-list" data-filter-list>
+                <li class="writing-entry" data-filter-item data-tags="evaluation-and-observability">
+                    <article>
+                        <p class="writing-entry-meta">LinkedIn post · <time datetime="2026-12-18">18 December 2026</time></p>
+                        <h2 class="writing-entry-title"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7539713158765019136/">Five approaches to agent evaluation</a></h2>
+                        <p>A look at different ways to evaluate AI agents.</p>
+                        <ul class="topic-list" aria-label="Topics"><li>Evaluation and observability</li></ul>
+                    </article>
+                </li>
+                <li class="writing-entry" data-filter-item data-tags="agent-engineering">
+                    <article>
+                        <p class="writing-entry-meta">LinkedIn post · <time datetime="2026-12-17">17 December 2026</time></p>
+                        <h2 class="writing-entry-title"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7539346104623017984/">2027 State of Agent Engineering</a></h2>
+                        <p>A look ahead at the direction of agent engineering.</p>
+                        <ul class="topic-list" aria-label="Topics"><li>Agent engineering</li></ul>
+                    </article>
+                </li>
+                <li class="writing-entry" data-filter-item data-tags="agent-architecture">
+                    <article>
+                        <p class="writing-entry-meta">LinkedIn post · <time datetime="2026-12-16">16 December 2026</time></p>
+                        <h2 class="writing-entry-title"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7538943570012094464/">Persistent agents in 12 concepts</a></h2>
+                        <p>Design considerations for long-running agents, memory, identity, control, and durable execution.</p>
+                        <ul class="topic-list" aria-label="Topics"><li>Agent architecture</li></ul>
+                    </article>
+                </li>
+                <li class="writing-entry" data-filter-item data-tags="evaluation-and-observability">
+                    <article>
+                        <p class="writing-entry-meta">LinkedIn post · <time datetime="2026-12-01">1 December 2026</time></p>
+                        <h2 class="writing-entry-title"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7533507772479344640/">The agent improvement loop in 9 concepts</a></h2>
+                        <p>How production feedback becomes evaluation cases and tested improvements.</p>
+                        <ul class="topic-list" aria-label="Topics"><li>Evaluation and observability</li></ul>
+                    </article>
+                </li>
+                <li class="writing-entry" data-filter-item data-tags="governance">
+                    <article>
+                        <p class="writing-entry-meta">LinkedIn post · <time datetime="2026-11-16">16 November 2026</time></p>
+                        <h2 class="writing-entry-title"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7528118674558337024/">Agent governance at scale</a></h2>
+                        <p>How shared infrastructure and governance change as organisations deploy more agents.</p>
+                        <ul class="topic-list" aria-label="Topics"><li>Governance</li></ul>
+                    </article>
+                </li>
+                <li class="writing-entry" data-filter-item data-tags="scientific-ai agent-architecture">
+                    <article>
+                        <p class="writing-entry-meta">Intellegens technical paper · <time datetime="2026">2026</time></p>
+                        <h2 class="writing-entry-title"><a href="https://intellegens.com/wp-content/uploads/2026/02/Trustworthy-AI-agents-NOA.pdf">Building Trustworthy AI Agents for Science</a></h2>
+                        <p>Lessons from NOA, a schema-gated conversational research testbed: delivering accuracy, control, transparency, and flexibility through validated tools and deterministic workflows for scientific R&amp;D.</p>
+                        <ul class="topic-list" aria-label="Topics"><li>Scientific AI</li><li>Agent architecture</li></ul>
+                    </article>
+                </li>
+                <li class="writing-entry" data-filter-item data-tags="scientific-ai">
+                    <article>
+                        <p class="writing-entry-meta">Intellegens blog · <time datetime="2026">2026</time></p>
+                        <h2 class="writing-entry-title"><a href="https://intellegens.com/mapping-whats-next-for-conversational-ai-in-alchemite/">Mapping What’s Next for Conversational AI in Alchemite</a></h2>
+                        <p>Balancing conversational flexibility with execution determinism: making scientific software easier to use without sacrificing reproducibility.</p>
+                        <ul class="topic-list" aria-label="Topics"><li>Scientific AI</li></ul>
+                    </article>
+                </li>
+                <li class="writing-entry" data-filter-item data-tags="scientific-ai agent-architecture">
+                    <article>
+                        <p class="writing-entry-meta">Intellegens blog · <time datetime="2026">2026</time></p>
+                        <h2 class="writing-entry-title"><a href="https://intellegens.com/conversational-ai-for-science-cutting-through-the-noise/">Conversational AI for Science: Cutting Through the Noise</a></h2>
+                        <p>Lessons from building conversational AI for scientific workflows, and why smaller specialist agents, MCP-based determinism, and schema-gated tools outperform monolithic chatbots.</p>
+                        <ul class="topic-list" aria-label="Topics"><li>Scientific AI</li><li>Agent architecture</li></ul>
+                    </article>
+                </li>
+                <li class="writing-entry" data-filter-item data-tags="scientific-ai">
+                    <article>
+                        <p class="writing-entry-meta">Intellegens seminar summary · <time datetime="2025">2025</time></p>
+                        <h2 class="writing-entry-title"><a href="https://intellegens.com/wp-content/uploads/2025/06/Agentic-AI-in-R-and-D-Jun-2025.pdf">The Future of Agentic AI in R&amp;D</a></h2>
+                        <p>Summary of an invitation-only seminar on agentic AI as workflow-orchestrating, tool-using LLM systems: opportunities and challenges.</p>
+                        <ul class="topic-list" aria-label="Topics"><li>Scientific AI</li></ul>
+                    </article>
+                </li>
+                <li class="writing-entry" data-filter-item data-tags="scientific-ai">
+                    <article>
+                        <p class="writing-entry-meta">Intellegens blog · <time datetime="2025">2025</time></p>
+                        <h2 class="writing-entry-title"><a href="https://intellegens.com/conversational-ai-for-science-finding-a-route-through-the-jungle/">Conversational AI for Science: Finding a Route Through the Jungle</a></h2>
+                        <p>Building trustworthy conversational AI for scientific work: executing validated, reproducible workflows rather than only generating answers.</p>
+                        <ul class="topic-list" aria-label="Topics"><li>Scientific AI</li></ul>
+                    </article>
+                </li>
+                <li class="writing-entry" data-filter-item data-tags="scientific-ai">
+                    <article>
+                        <p class="writing-entry-meta">Intellegens blog · <time datetime="2025">2025</time></p>
+                        <h2 class="writing-entry-title"><a href="https://intellegens.com/agents-of-change/">Agents of Change</a></h2>
+                        <p>What agentic AI means for chemicals and materials R&amp;D: agents orchestrating tools and workflows for optimisation, experimentation, and decision-making.</p>
+                        <ul class="topic-list" aria-label="Topics"><li>Scientific AI</li></ul>
+                    </article>
+                </li>
+                <li class="writing-entry" data-filter-item data-tags="scientific-ai">
+                    <article>
+                        <p class="writing-entry-meta">Intellegens blog · <time datetime="2024">2024</time></p>
+                        <h2 class="writing-entry-title"><a href="https://intellegens.com/tracking-the-potential-for-large-language-models-in-materials-science/">Tracking the Potential for LLMs in Materials Science</a></h2>
+                        <p>Emerging uses of LLMs in materials science: analysing structured and unstructured information and supporting discovery workflows.</p>
+                        <ul class="topic-list" aria-label="Topics"><li>Scientific AI</li></ul>
+                    </article>
+                </li>
+                <li class="writing-entry" data-filter-item data-tags="machine-learning">
+                    <article>
+                        <p class="writing-entry-meta">Intellegens blog</p>
+                        <h2 class="writing-entry-title"><a href="https://intellegens.com/three-ways-ai-can-switch-on-battery-research/">Three Ways AI Can Switch On Battery Research</a></h2>
+                        <p>Machine learning and adaptive experimental methods to accelerate battery innovation through multi-parameter optimisation across materials, formulations, and manufacturing.</p>
+                        <ul class="topic-list" aria-label="Topics"><li>Machine learning</li></ul>
+                    </article>
+                </li>
+                <li class="writing-entry" data-filter-item data-tags="machine-learning">
+                    <article>
+                        <p class="writing-entry-meta">Technical report, Substack</p>
+                        <h2 class="writing-entry-title"><a href="https://intercalationstation.substack.com/p/revolutionising-energy-storage-the">Revolutionising Energy Storage: AI and Experimental Design</a></h2>
+                        <p>How machine learning can accelerate battery optimisation, produced in collaboration with Intellegens for the battery industry.</p>
+                        <ul class="topic-list" aria-label="Topics"><li>Machine learning</li></ul>
+                    </article>
+                </li>
+            </ol>
+            <p class="filter-empty" data-filter-empty hidden>No articles match these filters. <button type="button" class="filter-reset" data-filter-reset>Reset filters</button></p>
+            <!-- /build:writing-index -->
+        </section>
+    </main>
+
+    <!-- build:footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p class="footer-name"><strong>Joel Strickland, PhD, CEng</strong></p>
+            <nav aria-label="Footer">
+                <ul class="footer-links">
+                    <li><a href="/writing/">Writing</a></li>
+                    <li><a href="/portfolio/">Work</a></li>
+                    <li><a href="/cv.html">CV</a></li>
+                    <li><a href="mailto:joel@joelstrickland.dev">Email</a></li>
+                    <li><a href="https://www.linkedin.com/in/joel-strickland">LinkedIn</a></li>
+                </ul>
+            </nav>
+            <p class="footer-legal">&copy; 2026 Joel Strickland. Site code MIT; content all rights reserved.</p>
+        </div>
+    </footer>
+    <!-- /build:footer -->
+
+    <script src="/nav.js?v=396ff3d369" defer></script>
+    <script src="/filter.js?v=1011047300" defer></script>
+</body>
+</html>

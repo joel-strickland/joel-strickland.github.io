@@ -26,8 +26,8 @@ Thumbs.db
 !index.html
 !cv.html
 !nav.js
-!writing.js
-!config.js
+!loop.js
+!filter.js
 !styles.css
 !README.md
 !LICENSE
@@ -44,3 +44,9 @@ Thumbs.db
 !assets/**
 !404.html
 !AGENTS.md
+!_content/
+!_content/**
+!writing/
+!writing/**
+!portfolio/
+!portfolio/**
