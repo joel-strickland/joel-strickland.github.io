@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="scripts/build_site.py">
+    <title>{{title}} | Joel Strickland</title>
+    <meta name="description" content="{{description}}">
+    <meta name="author" content="{{author}}">{{robots}}
+    <link rel="canonical" href="{{canonical}}">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Joel Strickland">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="{{title}}">
+    <meta property="og:description" content="{{description}}">
+    <meta property="og:url" content="{{canonical}}">
+    <meta property="og:image" content="{{image}}">
+    <meta property="og:image:alt" content="{{image_alt}}">
+    <meta property="article:published_time" content="{{date_iso}}">{{modified_meta}}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{title}}">
+    <meta name="twitter:description" content="{{description}}">
+    <meta name="twitter:image" content="{{image}}">
+    <script type="application/ld+json">
+{{json_ld}}
+    </script>
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23F7F9FB'/%3E%3Ctext x='50' y='68' font-family='Inter,system-ui,sans-serif' font-size='50' font-weight='bold' fill='%230B1F3A' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E">
+    <link rel="alternate" type="application/rss+xml" title="Joel Strickland: writing" href="/feed.xml">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">{{math_head}}
+    <link rel="stylesheet" href="/styles.css?v=0">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <!-- build:header -->
+    <!-- /build:header -->
+
+    <main id="main-content" tabindex="-1">
+        <article class="container article">
+            {{draft_banner}}
+            <header class="article-header">
+                <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="/writing/">Writing</a></li>
+                        <li aria-current="page">{{title}}</li>
+                    </ol>
+                </nav>
+                <h1>{{title}}</h1>
+                <p class="article-description">{{description}}</p>
+                <p class="article-byline">By <a href="/">{{author}}</a> · Published {{date_html}}{{updated_html}}</p>
+                {{topics_html}}
+            </header>
+            {{toc_html}}
+            <div class="article-body">
+{{body}}
+            </div>
+            <footer class="article-footer">
+                <p class="article-actions">
+                    <button type="button" class="btn-custom article-copy-link" data-copy-link="{{canonical}}" hidden>Copy link to this article</button>
+                    <span class="copy-status" role="status" aria-live="polite"></span>
+                </p>
+                {{discussion_html}}
+                {{related_html}}
+                <p><a class="editorial-link" href="/writing/">All writing</a></p>
+            </footer>
+        </article>
+    </main>
+
+    <!-- build:footer -->
+    <!-- /build:footer -->
+
+    <script src="/nav.js?v=0" defer></script>{{math_scripts}}
+    <script src="/article.js?v=0" defer></script>
+</body>
+</html>

@@ -1,9 +1,12 @@
 """Tests for scripts/build_site.py. Run: python -m unittest discover -s scripts/tests"""
 
+import json
+import re
 import shutil
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent.parent
@@ -23,10 +26,10 @@ PAGE = """<!DOCTYPE html>
 """
 
 PAGE_REGIONS = {
-    "index.html": ["profile-links", "featured-writing", "selected-work", "contact-links"],
+    "index.html": ["feed-link", "profile-links", "featured-writing", "selected-work", "contact-links"],
     "cv.html": [],
     "404.html": [],
-    "writing/index.html": ["writing-index"],
+    "writing/index.html": ["feed-link", "writing-index"],
     "portfolio/index.html": ["portfolio-index"],
 }
 
@@ -78,6 +81,7 @@ class FixtureSite:
         shutil.copy(REPO / "_content" / "site.yml", self.root / "_content" / "site.yml")
         (self.root / "_content" / "portfolio.yml").write_text(PORTFOLIO, encoding="utf-8")
         (self.root / "styles.css").write_text("body{}", encoding="utf-8")
+        shutil.copytree(REPO / "_templates", self.root / "_templates")
         for rel, regions in PAGE_REGIONS.items():
             path = self.root / rel
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -161,6 +165,133 @@ class BuildTests(unittest.TestCase):
         second = self.build()["index.html"]
         self.assertNotIn("styles.css?v=0", first)
         self.assertNotEqual(first, second)
+
+
+# A test-only fixture. It is never written into the repository's content.
+FIXTURE_BODY = """
+Opening paragraph with `inline code` and a reference.[^1]
+
+<script>alert("raw html")</script>
+
+## First section
+
+```python
+def improve(agent):
+    return agent
+```
+
+## Second section
+
+| Stage | Evidence |
+| --- | --- |
+| Investigate | Traces |
+
+### A subsection
+
+Inline maths \\(a^2 + b^2\\).
+
+## Third section
+
+![Diagram of the loop](/assets/images/example.png){ width="800" height="450" }
+
+/// caption
+Figure caption text.
+///
+
+[^1]: Reference text with a [source](https://example.org/source).
+"""
+
+
+def original_entry(slug, body=FIXTURE_BODY, **fields):
+    front = writing_entry(slug, kind="original", external_url=None, date="2027-01-15", **fields)
+    return front + body
+
+
+class ArticleTests(unittest.TestCase):
+    def setUp(self):
+        self.site = FixtureSite()
+        self.addCleanup(self.site.cleanup)
+
+    def build(self):
+        return build_site.build(self.site.root)
+
+    def test_original_article_page_has_reading_features_and_metadata(self):
+        self.site.write("fixture-article", original_entry("fixture-article", updated="2027-02-01", linkedin_url="https://www.linkedin.com/feed/update/x/"))
+        page = self.build()["writing/fixture-article/index.html"]
+        self.assertEqual(len(re.findall(r"<h1[\s>]", page)), 1)
+        self.assertIn('<link rel="canonical" href="https://joelstrickland.dev/writing/fixture-article/">', page)
+        self.assertIn('<time datetime="2027-01-15">15 January 2027</time>', page)
+        self.assertIn("Updated <time", page)
+        self.assertIn('class="article-toc"', page)
+        self.assertIn('<h2 id="first-section">First section<a class="headerlink"', page)
+        self.assertIn('<div class="highlight"><pre><span></span><code><span class="k">def</span>', page)
+        self.assertIn('\n    <span class="k">return</span> <span class="n">agent</span>', page)
+        self.assertIn('<div class="table-wrap" tabindex="0"', page)
+        self.assertIn('<img loading="lazy" decoding="async" alt="Diagram of the loop"', page)
+        self.assertIn("<figcaption>", page)
+        self.assertIn('class="footnote"', page)
+        self.assertIn("Discuss this article on LinkedIn", page)
+        self.assertNotIn("<script>alert", page)
+        self.assertIn("&lt;script&gt;alert", page)
+        self.assertNotIn("{{", page)
+        ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S).group(1))
+        self.assertEqual(ld["@type"], "BlogPosting")
+        self.assertEqual((ld["datePublished"], ld["dateModified"]), ("2027-01-15", "2027-02-01"))
+        self.assertNotIn("katex", page)
+
+    def test_short_articles_have_no_table_of_contents_and_math_is_opt_in(self):
+        self.site.write("short", original_entry("short", body="Just a paragraph with \\(x\\).", math="true"))
+        page = self.build()["writing/short/index.html"]
+        self.assertNotIn('class="article-toc"', page)
+        self.assertIn('katex.min.js" integrity="sha384-', page)
+
+    def test_body_h1_is_rejected(self):
+        self.site.write("bad", original_entry("bad", body="# A second title"))
+        with self.assertRaisesRegex(build_site.BuildError, "only H1"):
+            self.build()
+
+    def test_feed_and_sitemap_only_list_published_originals(self):
+        self.site.write("external-only", writing_entry("external-only"))
+        outputs = self.build()
+        self.assertNotIn("feed.xml", outputs)
+        self.assertNotIn("feed.xml", outputs["index.html"])
+
+        self.site.write("published-article", original_entry("published-article"))
+        self.site.write("draft-article", original_entry("draft-article", status="draft"))
+        outputs = self.build()
+        self.assertNotIn("writing/draft-article/index.html", outputs)
+        self.assertIn('href="/feed.xml"', outputs["index.html"])
+        self.assertIn('href="/feed.xml"', outputs["writing/index.html"])
+        channel = ET.fromstring(outputs["feed.xml"].encode("utf-8")).find("channel")
+        items = channel.findall("item")
+        self.assertEqual([i.findtext("link") for i in items], ["https://joelstrickland.dev/writing/published-article/"])
+        self.assertEqual(items[0].findtext("pubDate"), "Fri, 15 Jan 2027 00:00:00 +0000")
+        sitemap = outputs["sitemap.xml"]
+        self.assertIn("/writing/published-article/</loc>", sitemap)
+        self.assertNotIn("draft-article", sitemap)
+        ET.fromstring(sitemap.encode("utf-8"))
+
+    def test_preview_includes_drafts_marked_noindex(self):
+        self.site.write("draft-article", original_entry("draft-article", status="draft"))
+        page = build_site.build(self.site.root, include_drafts=True)["writing/draft-article/index.html"]
+        self.assertIn('<meta name="robots" content="noindex">', page)
+        self.assertIn("Draft preview", page)
+
+    def test_removed_articles_are_detected_as_stale(self):
+        self.site.write("kept", original_entry("kept"))
+        outputs = self.build()
+        for rel, content in outputs.items():
+            path = self.site.root / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8")
+        (self.site.root / "_content" / "writing" / "kept.md").unlink()
+        stale = build_site.stale_generated(self.site.root, self.build())
+        self.assertEqual(stale, ["writing/kept/index.html", "feed.xml"])
+
+    def test_related_entries_must_exist(self):
+        self.site.write("post", original_entry("post", related="[missing-slug]"))
+        with self.assertRaisesRegex(build_site.BuildError, "missing-slug"):
+            self.build()
 
 
 class RepositoryTests(unittest.TestCase):

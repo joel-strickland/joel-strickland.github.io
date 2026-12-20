@@ -28,6 +28,10 @@ Thumbs.db
 !nav.js
 !loop.js
 !filter.js
+!article.js
+!feed.xml
+!_templates/
+!_templates/**
 !styles.css
 !README.md
 !LICENSE
