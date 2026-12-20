@@ -1,11 +1,12 @@
-// Shared components for joel-strickland.github.io
+// Shared components for joelstrickland.dev
 // Navigation and footer
 // Contact info is defined in config.js
+// Links are root-relative so the nav works from pages in subfolders.
 
 (function() {
     const config = window.SITE_CONFIG;
-    const isCV = window.location.pathname.includes('cv.html');
-    const prefix = isCV ? 'index.html' : '';
+    const isCV = /\/cv(\.html)?$/.test(window.location.pathname);
+    const prefix = '/';
     
     // ============================================
     // NAVIGATION
@@ -13,7 +14,7 @@
     const navHTML = `
     <nav class="main-nav" aria-label="Main navigation">
         <div class="container">
-            <a href="index.html" class="brand">Joel Strickland</a>
+            <a href="/" class="brand">Joel Strickland</a>
             <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav-links">
                 <span></span>
             </button>
@@ -21,7 +22,7 @@
                 <a href="${prefix}#production-loop">How I work</a>
                 <a href="${prefix}#writing">Writing</a>
                 <a href="${prefix}#portfolio">Work</a>
-                <a href="cv.html"${isCV ? ' class="active" aria-current="page"' : ''}>CV</a>
+                <a href="/cv.html"${isCV ? ' class="active" aria-current="page"' : ''}>CV</a>
                 <a href="${prefix}#contact" class="btn-contact">Contact</a>
             </div>
         </div>
@@ -47,7 +48,7 @@
             <p style="text-align: center;">
                 <a href="${config.linkedIn}" target="_blank" rel="noopener noreferrer" style="padding: 0 12px;">LinkedIn</a> |
                 <a href="mailto:${config.email}" style="padding: 0 12px;">Email</a> |
-                <a href="index.html" style="padding: 0 12px;">Home</a>
+                <a href="/" style="padding: 0 12px;">Home</a>
             </p>
         </div>
     </footer>
@@ -59,7 +60,7 @@
             <p style="text-align: center;">
                 <a href="${config.linkedIn}" target="_blank" rel="noopener noreferrer" style="padding: 0 12px;">LinkedIn</a> |
                 <a href="mailto:${config.email}" style="padding: 0 12px;">Email</a> |
-                <a href="cv.html" style="padding: 0 12px;">CV</a>
+                <a href="/cv.html" style="padding: 0 12px;">CV</a>
             </p>
         </div>
     </footer>

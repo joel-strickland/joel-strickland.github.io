@@ -17,8 +17,8 @@ window.SITE_CONFIG = {
     researchGate: "https://www.researchgate.net/profile/Joel-Strickland",
     
     // Site URLs
-    siteUrl: "https://joel-strickland.github.io/",
-    headshotUrl: "https://joel-strickland.github.io/headshot.jpeg",
+    siteUrl: "https://joelstrickland.dev/",
+    headshotUrl: "https://joelstrickland.dev/headshot.jpeg",
     
     // University
     university: "University of Leicester"

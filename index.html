@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,29 +8,28 @@
     
     <!-- SEO Meta Tags -->
     <meta name="description" content="Joel Strickland, Deployed Engineer at LangChain. From pilot to production, and from production issues to tested fixes.">
-    <meta name="keywords" content="Joel Strickland, Deployed Engineer, LangChain, LangGraph, LangSmith, AI Agents, Agentic AI, Problem Solving, Decision Intelligence, Machine Learning, Applied AI, Production ML, Solutions Engineer">
     <meta name="author" content="Joel Strickland">
     
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Joel Strickland, PhD, CEng - Deployed Engineer @ LangChain">
     <meta property="og:description" content="Deployed Engineer at LangChain. From pilot to production, and from production issues to tested fixes.">
-    <meta property="og:url" content="https://joel-strickland.github.io">
+    <meta property="og:url" content="https://joelstrickland.dev/">
     
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Joel Strickland - Deployed Engineer @ LangChain">
     <meta name="twitter:description" content="Deployed Engineer at LangChain. From pilot to production, and from production issues to tested fixes.">
-    <meta name="twitter:image" content="https://joel-strickland.github.io/headshot.jpeg">
+    <meta name="twitter:image" content="https://joelstrickland.dev/headshot.jpeg">
     
     <!-- OG Image -->
-    <meta property="og:image" content="https://joel-strickland.github.io/headshot.jpeg">
-    <meta property="og:image:width" content="400">
-    <meta property="og:image:height" content="400">
+    <meta property="og:image" content="https://joelstrickland.dev/headshot.jpeg">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="1024">
     <meta property="og:image:alt" content="Joel Strickland - Deployed Engineer @ LangChain">
     
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://joel-strickland.github.io/">
+    <link rel="canonical" href="https://joelstrickland.dev/">
     
     <!-- Preconnect for CDN performance -->
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -41,35 +40,27 @@
     <!-- Load site configuration -->
     <script src="config.js"></script>
     
-    <!-- Structured Data for SEO (dynamically generated) -->
-    <script>
-    // Generate structured data from config
-    const structuredData = {
+    <script type="application/ld+json">
+    {
         "@context": "https://schema.org",
         "@type": "Person",
-        "name": window.SITE_CONFIG.name,
-        "jobTitle": window.SITE_CONFIG.jobTitle,
-        "description": "Deployed Engineer at LangChain, helping enterprises ship AI agents and turn production issues into tested fixes.",
-        "url": window.SITE_CONFIG.siteUrl,
-        "image": window.SITE_CONFIG.headshotUrl,
-        "email": window.SITE_CONFIG.email,
-        "alumniOf": {
-            "@type": "EducationalOrganization",
-            "name": window.SITE_CONFIG.university
-        },
+        "name": "Joel Strickland",
+        "honorificSuffix": "PhD, CEng",
+        "jobTitle": "Deployed Engineer",
+        "worksFor": {"@type": "Organization", "name": "LangChain", "url": "https://www.langchain.com/"},
+        "description": "Deployed Engineer at LangChain, helping enterprises get AI agents into production and turn production issues into tested fixes.",
+        "url": "https://joelstrickland.dev/",
+        "image": "https://joelstrickland.dev/headshot.jpeg",
+        "email": "mailto:joel@joelstrickland.dev",
+        "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Leicester"},
         "sameAs": [
-            window.SITE_CONFIG.linkedIn,
-            window.SITE_CONFIG.scholarProfile,
-            window.SITE_CONFIG.researchGate
+            "https://www.linkedin.com/in/joel-strickland",
+            "https://github.com/joel-strickland",
+            "https://scholar.google.com/citations?user=G7DjT5kAAAAJ",
+            "https://www.researchgate.net/profile/Joel-Strickland"
         ],
-        "knowsAbout": ["Problem Solving", "Decision Intelligence", "Machine Learning", "Applied AI"]
-    };
-    
-    // Insert structured data into page
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(structuredData);
-    document.head.appendChild(script);
+        "knowsAbout": ["AI agents", "Agent evaluation", "LLM observability", "LangChain", "LangGraph", "LangSmith", "Machine learning", "Uncertainty quantification", "Materials science"]
+    }
     </script>
     
     <!-- Favicon -->
@@ -592,7 +583,7 @@
                 </a>
             </div>
             <div class="col-md-6 portfolio-item" data-type="webinar" data-index="4">
-                <a href="https://intellegens.com/webinar-transforming-materials-and-process-development-through-machine-learning/" target="_blank" rel="noopener noreferrer" class="card-link">
+                <a href="https://web.archive.org/web/20260314025611/https://intellegens.com/webinar-transforming-materials-and-process-development-through-machine-learning/" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
                             <h6 class="card-subtitle mb-2 text-muted">Webinar — Lucideon, 2021</h6>
@@ -614,10 +605,10 @@
                 </a>
             </div>
             <div class="col-md-6 portfolio-item" data-type="webinar" data-index="6">
-                <a href="https://intellegens.com/webinar-design-of-experiments-made-easy-with-machine-learning/" target="_blank" rel="noopener noreferrer" class="card-link">
+                <a href="https://web.archive.org/web/20260812141812/https://intellegens.com/webinar-design-of-experiments-made-easy-with-machine-learning/" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">Webinar</h6>
+                            <h6 class="card-subtitle mb-2 text-muted">Webinar, 2024</h6>
                             <h5 class="card-title">Design of Experiments Made Easy with ML</h5>
                             <p class="card-text small">ML-led Design of Experiments positioned as reducing experiments by ~50–80% via adaptive DOE and graphical analysis tools.</p>
                         </div>
@@ -625,7 +616,7 @@
                 </a>
             </div>
             <div class="col-md-6 portfolio-item" data-type="webinar" data-index="7">
-                <a href="https://www.uk-cpi.com/events/batteries-manufacturing-made-smarter" target="_blank" rel="noopener noreferrer" class="card-link">
+                <a href="https://web.archive.org/web/20260808190219/https://www.uk-cpi.com/events/batteries-manufacturing-made-smarter" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
                             <h6 class="card-subtitle mb-2 text-muted">Webinar — CPI, 2024</h6>
@@ -891,7 +882,7 @@
                 </a>
             </div>
             <div class="col-md-6 portfolio-item" data-type="publication" data-index="9">
-                <a href="https://www.mdpi.com/2313-433X/6/12/125" target="_blank" rel="noopener noreferrer" class="card-link">
+                <a href="https://doi.org/10.3390/jimaging6040019" target="_blank" rel="noopener noreferrer" class="card-link">
                     <div class="card h-100">
                         <div class="card-body">
                             <h6 class="card-subtitle mb-2 text-muted">Journal, 2020</h6>
