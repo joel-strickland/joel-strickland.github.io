@@ -9,7 +9,7 @@ Personal website of Joel Strickland, PhD, CEng, Deployed Engineer at LangChain.
 - **Position:** Deployed Engineer at LangChain (founding EMEA team)
 - **Experience:** 10+ years in ML/AI (research + industry)
 - **Publications:** 30+ articles on Google Scholar
-- **Citations:** 380+
+- **Citations:** 409+
 
 > The Scholar figures above and on the site are refreshed by `scripts/update_scholar.py` (see below).
 
