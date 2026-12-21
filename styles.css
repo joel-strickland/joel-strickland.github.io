@@ -481,37 +481,80 @@ a:hover {
     background: var(--accent);
 }
 
-/* Career journey: simple vertical timeline */
+/* Career journey: chronological progression, left to right on larger screens. */
 .career-journey {
+    --career-gap: clamp(1.5rem, 3vw, 2.75rem);
     list-style: none;
     margin: 0;
     padding: 0 0 0 1.5rem;
-    border-left: 2px solid var(--border);
-    max-width: 48rem;
 }
 .career-journey > li {
     position: relative;
     max-width: none;
-    padding-bottom: 1.25rem;
+    min-width: 0;
+    padding-bottom: 1.5rem;
 }
 .career-journey > li:last-child { padding-bottom: 0; }
 .career-journey > li::before {
     content: '';
     position: absolute;
-    left: calc(-1.5rem - 7px);
-    top: 0.45rem;
+    z-index: 1;
+    inset-inline-start: -1.5rem;
+    top: 0.3rem;
     width: 12px;
     height: 12px;
     border-radius: 50%;
     background: var(--bg);
     border: 2px solid var(--accent);
 }
-.career-journey > li:first-child::before { background: var(--accent); }
-.career-journey h3 { font-size: 1.15rem; font-weight: 700; margin: 0 0 0.25rem; }
+.career-journey > li:last-child::before { background: var(--accent); }
+.career-journey > li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: calc(-1.5rem + 5px);
+    top: calc(0.3rem + 6px);
+    width: 2px;
+    height: 100%;
+    background: var(--accent);
+}
+.career-journey h3 { font-size: 1.15rem; font-weight: 700; margin: 0 0 0.4rem; }
 .career-journey p { margin-bottom: 0.4rem; }
-.journey-dates { font-size: 0.9rem; font-weight: 500; color: var(--text-3); margin-left: 0.4rem; white-space: nowrap; }
+.journey-dates { font-size: 0.9rem; font-weight: 500; color: var(--text-3); }
+.career-journey > li > .journey-dates { margin: 0 0 0.3rem; }
 .journey-roles { margin: 0.5rem 0 0; padding-left: 1.25rem; }
-.journey-roles .journey-dates { display: block; margin-left: 0; }
+.journey-roles .journey-dates { display: block; }
+
+@media (min-width: 992px) {
+    .career-journey {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr);
+        gap: var(--career-gap);
+        padding: 0;
+    }
+    .career-journey > li,
+    .career-journey > li:last-child { padding: 1.7rem 0 0; }
+    .career-journey > li::before {
+        inset-inline-start: 0;
+        top: 0;
+    }
+    .career-journey > li:not(:last-child)::after {
+        inset-inline-start: 6px;
+        top: 5px;
+        width: calc(100% + var(--career-gap));
+        height: 2px;
+        transform-origin: left center;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .career-journey.is-animating > li:not(:last-child)::after {
+            animation: career-line-reveal 650ms ease-out both;
+        }
+        .career-journey.is-animating > li:nth-child(2)::after { animation-delay: 500ms; }
+    }
+}
+@keyframes career-line-reveal {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
 
 /* Native disclosures */
 details > summary {
