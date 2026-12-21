@@ -15,8 +15,8 @@
 #             Set more: true for supporting facts in the expandable project details.
 #   sources   optional list of {label, url}
 #   terms     optional extra search keywords that do not appear in the visible text
-#   home      optional homepage card: {order, meta, summary, detail?, recognition?, sources?}
-#             (one visible sentence, optional detail on expansion, sources default to the entry's sources)
+#   home      optional homepage card: {order, meta, summary, highlight?, detail?, recognition?, sources?}
+#             (short highlight visible, full summary and detail on expansion; sources default to the entry's sources)
 #
 # `- include: writing` marks where writing entries appear in the portfolio list.
 # Writing entries not authored by Joel carry their `credit` label in the meta line.
@@ -45,7 +45,8 @@
   home:
     order: 1
     anchor: workshop
-    meta: LangChain · Production agent engineering · 2026–present
+    meta: LangChain · 2026–present
+    highlight: Founding EMEA team · Agent evaluation & observability
     summary: As part of LangChain’s founding EMEA team, I work with enterprise engineering teams across agent architecture, evaluation, observability, governance, and production deployment.
     detail: At Interrupt London, I led a hands-on technical workshop on investigating agent failures and testing improvements using LangSmith Engine.
     recognition:
@@ -78,7 +79,8 @@
       url: https://intellegens.com/intellegens-wins-frontier-ai-grant-to-drive-next-gen-materials-innovation/
   home:
     order: 2
-    meta: Intellegens · Innovate UK Frontier AI grant · 2026
+    meta: Intellegens · 2026
+    highlight: Innovate UK Frontier AI grant · Selected from over 600 applications
     summary: I co-developed the core concept and authored the successful Innovate UK Frontier AI grant application, selected from over 600 applications.
     detail: Product properties often depend on long, path-dependent sequences of manufacturing steps, yet manufacturing rarely has the data standard methods need. The project trains world models on synthetic trajectories from physics simulations so they can plan across the whole route. The project aims to refine and validate the approach in partnership with a major manufacturing organisation.
 
@@ -103,7 +105,8 @@
       url: https://intellegens.com/webinar-12-nov-empowering-advanced-material-and-process-development-with-machine-learning/
   home:
     order: 4
-    meta: voestalpine · Customer case study · Intellegens · 2024
+    meta: voestalpine · Intellegens · 2024
+    highlight: Customer case study · Almost 40% cost savings over three years
     summary: The published customer case study reported almost 40% cost savings over three years in process-parameter optimisation, testing, and manufacturing.
     detail: Served as a key ML lead on four additive-manufacturing use cases, covering alloy development, process optimisation, monitoring, and operational model deployment.
 
@@ -128,7 +131,8 @@
       url: https://intellegens.com/wp-content/uploads/2026/02/Trustworthy-AI-agents-NOA.pdf
   home:
     order: 3
-    meta: Intellegens · Agentic AI product development · 2025–2026
+    meta: Intellegens · 2025–2026
+    highlight: First-author preprint · Multi-agent scientific R&D
     summary: Developed multi-agent workflows for scientific R&D using Google ADK, LangGraph, and custom frameworks, balancing conversational flexibility with validated tool execution and reproducibility.
     detail: The work led to a first-author preprint and a technical paper on the NOA research testbed.
 
@@ -151,7 +155,8 @@
       url: https://www.nature.com/articles/s44172-025-00548-6
   home:
     order: 5
-    meta: Equivital · Peer-reviewed research · 2025
+    meta: Equivital · 2025
+    highlight: First-author paper · Nature Portfolio
     summary: The work was published as a first-author paper in *Communications Engineering* (Nature Portfolio).
     detail: Real-time core body temperature prediction for people in high-risk heat-stress environments. I conceived the study, developed an uncertainty-aware conformal deep learning framework, implemented the SCOPE algorithm, and led the experimental analysis and manuscript.
 
