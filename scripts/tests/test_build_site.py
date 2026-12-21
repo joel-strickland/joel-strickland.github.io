@@ -105,6 +105,14 @@ class BuildTests(unittest.TestCase):
     def build(self):
         return build_site.build(self.site.root)
 
+    def test_contact_action_has_short_label_and_separate_address(self):
+        site = build_site.load_yaml(self.site.root / "_content" / "site.yml")
+        content = build_site.render_contact_links(site)
+        email = build_site.esc(site["email"])
+        self.assertIn(f'href="mailto:{email}" class="btn-primary-custom">Email me</a>', content)
+        self.assertIn(f'<p class="contact-address">{email}</p>', content)
+        self.assertNotIn(f'>Email {email}</a>', content)
+
     def test_drafts_never_appear_in_any_output(self):
         self.site.write("published-one", writing_entry("published-one", homepage="featured"))
         self.site.write("secret-draft", writing_entry("secret-draft", status="draft", homepage="featured"))
@@ -132,7 +140,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn("<dd>Did the <em>thing</em> for R&amp;D.</dd>", portfolio)
         self.assertIn('id="writing-post"', portfolio)  # writing included where marked
         self.assertLess(portfolio.index("writing-post"), portfolio.index("example-talk"))
-        self.assertIn('<article class="work-card" id="legacy-anchor">', home)
+        self.assertIn('<details class="work-card" id="legacy-anchor">', home)
         self.assertIn('href="/portfolio/#example-case"', home)
         self.assertNotIn('<details', portfolio)
 
@@ -145,11 +153,18 @@ class BuildTests(unittest.TestCase):
         ])
         home = build_site.render_selected_work([item])
         portfolio = build_site.render_portfolio_entry(item)
+        self.assertEqual(home.count('<details class="work-card"'), 1)
+        self.assertEqual(portfolio.count('<details class="project-details">'), 1)
         for html in (home, portfolio):
-            self.assertEqual(html.count('<details class="project-details">'), 1)
             self.assertIn("https://example.org/case", html.split("<details")[1])
-        self.assertIn("Short summary.", home.split("<details")[0])
-        self.assertIn("Workshop with <em>R&amp;D</em>.", home.split("<details")[1])
+        summary, expanded = home.split("</summary>")
+        self.assertIn("Short summary.", summary)
+        self.assertIn("Workshop with <em>R&amp;D</em>.", expanded)
+        item["home"]["highlight"] = "A concise outcome"
+        summary, expanded = build_site.render_selected_work([item]).split("</summary>")
+        self.assertIn("A concise outcome", summary)
+        self.assertNotIn("Short summary.", summary)
+        self.assertIn("Short summary.", expanded)
         overview, extra = portfolio.split("<details")
         self.assertIn("My role", overview)
         self.assertIn("One option selected.", overview)

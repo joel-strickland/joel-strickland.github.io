@@ -346,10 +346,11 @@ def render_profile_links(site):
 def render_contact_links(site):
     profiles = {p["icon"]: p for p in site["profiles"]}
     return f"""<p class="contact-links">
-    <a href="mailto:{esc(site["email"])}" class="btn-primary-custom">Email {esc(site["email"])}</a>
+    <a href="mailto:{esc(site["email"])}" class="btn-primary-custom">Email me</a>
     <a href="{esc(profiles["linkedin"]["url"])}" class="btn-custom">LinkedIn</a>
     <a href="/cv.html" class="btn-custom">View CV</a>
-</p>"""
+</p>
+<p class="contact-address">{esc(site["email"])}</p>"""
 
 
 # ---------------------------------------------------------------------------
@@ -400,11 +401,14 @@ def render_selected_work(items):
     for item in featured:
         home = item["home"]
         anchor = f' id="{esc(home["anchor"])}"' if home.get("anchor") else ""
-        heading = [
-            f'<p class="work-meta">{inline(home["meta"])}</p>',
-            f'<h3>{inline(item["title"])}</h3>',
-        ]
+        heading = (
+            f'<span class="work-heading"><span class="work-title">{inline(item["title"])}</span>'
+            f'<span class="work-meta">{inline(home["meta"])}</span></span>'
+        )
+        highlight = home.get("highlight", home["summary"])
         extra = []
+        if home.get("highlight"):
+            extra.append(f'<p>{inline(home["summary"])}</p>')
         if home.get("detail"):
             extra.append(f'<p>{inline(home["detail"])}</p>')
         if home.get("recognition"):
@@ -413,15 +417,14 @@ def render_selected_work(items):
         sources = home.get("sources", item.get("sources", []))
         if sources:
             extra.append(work_sources(sources))
-        record = (
+        extra.append(
             f'<p class="work-more"><a href="/portfolio/#{esc(item["id"])}">Full record'
             f'<span class="visually-hidden">: {inline(item["title"])}</span></a></p>'
         )
-        body = [f'<p>{inline(home["summary"])}</p>']
-        body.append(project_details(item, [*extra, record]) if extra else record)
         cards.append(
-            f'<article class="work-card"{anchor}>\n    <div>\n{nest(heading, 2)}\n    </div>\n'
-            f'    <div>\n{nest(body, 2)}\n    </div>\n</article>'
+            f'<details class="work-card"{anchor}>\n'
+            f'    <summary>{heading}<span class="work-highlight">{inline(highlight)}</span></summary>\n'
+            f'    <div class="work-expanded">\n{nest(extra, 2)}\n    </div>\n</details>'
         )
     return '<div class="work-cards">\n' + nest(cards) + "\n</div>"
 

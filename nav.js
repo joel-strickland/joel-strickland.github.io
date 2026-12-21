@@ -49,7 +49,7 @@
     const revealProject = () => {
         const target = document.getElementById(location.hash.slice(1));
         if (!target?.matches('.work-card, .portfolio-entry')) return;
-        const details = target.querySelector('.project-details');
+        const details = target.matches('details') ? target : target.querySelector('.project-details');
         if (details) details.open = true;
     };
     revealProject();
