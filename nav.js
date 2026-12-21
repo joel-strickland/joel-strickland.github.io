@@ -55,6 +55,20 @@
     revealProject();
     window.addEventListener('hashchange', revealProject);
 
+    // Briefly accent each project when it first comes into view, never hiding content.
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const cards = document.querySelectorAll('.work-cards > .work-card');
+        const observer = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                entry.target.classList.add('is-arriving');
+                observer.unobserve(entry.target);
+                entry.target.addEventListener('animationend', () => entry.target.classList.remove('is-arriving'), { once: true });
+            }
+        }, { threshold: .25 });
+        for (const card of cards) observer.observe(card);
+    }
+
     // Restore the reader’s choices when the print dialog closes.
     let openedForPrint = [];
     window.addEventListener('beforeprint', () => {

@@ -159,6 +159,8 @@ class BuildTests(unittest.TestCase):
             self.assertIn("https://example.org/case", html.split("<details")[1])
         summary, expanded = home.split("</summary>")
         self.assertIn("Short summary.", summary)
+        self.assertIn("Explore project", summary)
+        self.assertIn("Close project", summary)
         self.assertIn("Workshop with <em>R&amp;D</em>.", expanded)
         item["home"]["highlight"] = "A concise outcome"
         summary, expanded = build_site.render_selected_work([item]).split("</summary>")
