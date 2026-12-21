@@ -402,8 +402,8 @@ def render_selected_work(items):
         home = item["home"]
         anchor = f' id="{esc(home["anchor"])}"' if home.get("anchor") else ""
         heading = (
-            f'<span class="work-heading"><span class="work-title">{inline(item["title"])}</span>'
-            f'<span class="work-meta">{inline(home["meta"])}</span></span>'
+            f'<span class="work-heading"><span class="work-meta">{inline(home["meta"])}</span>'
+            f'<span class="work-title">{inline(item["title"])}</span></span>'
         )
         highlight = home.get("highlight", home["summary"])
         extra = []
@@ -423,7 +423,10 @@ def render_selected_work(items):
         )
         cards.append(
             f'<details class="work-card"{anchor}>\n'
-            f'    <summary>{heading}<span class="work-highlight">{inline(highlight)}</span></summary>\n'
+            f'    <summary>{heading}<span class="work-highlight">{inline(highlight)}</span>'
+            '<span class="work-action"><span class="work-open-label">Explore project</span>'
+            '<span class="work-close-label">Close project</span><span class="work-toggle" aria-hidden="true"></span>'
+            '</span></summary>\n'
             f'    <div class="work-expanded">\n{nest(extra, 2)}\n    </div>\n</details>'
         )
     return '<div class="work-cards">\n' + nest(cards) + "\n</div>"

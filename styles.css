@@ -439,57 +439,95 @@ a:hover {
     .proof-note { font-size: 0.8rem; line-height: 1.35; }
 }
 
-/* Compact project disclosures: the full row is the control. */
+/* Project cards: native disclosures with an explicit, full-card action. */
 .work-cards {
     display: grid;
-    gap: .65rem;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
 }
 .work-card {
+    min-width: 0;
     border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     background: var(--surface);
     font-size: .97rem;
+    transition: border-color var(--transition-fast);
 }
+.work-card[open], .work-card:focus-within { border-color: var(--accent); }
 .work-card > summary {
     width: 100%;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 1.5rem;
-    align-items: center;
-    gap: .35rem .85rem;
-    padding: .85rem 1rem;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    gap: .7rem;
+    min-height: 11.6rem;
+    padding: 1.15rem 1.25rem;
     margin: 0;
     list-style: none;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     color: var(--text);
-    transition: background-color var(--transition-fast);
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 .work-card > summary::-webkit-details-marker { display: none; }
-.work-card > summary:hover { background: var(--surface-2); color: var(--text); }
-.work-card > summary::after {
-    content: '+';
+.work-card > summary:hover { background: var(--wash); color: var(--text); }
+.work-card > summary:active { transform: scale(.99); }
+.work-card[open] > summary { margin: 0; border-radius: var(--radius) var(--radius) 0 0; }
+.work-heading, .work-title, .work-meta { display: block; }
+.work-title { font-size: clamp(1.12rem, 1.5vw, 1.28rem); line-height: 1.35; font-weight: 700; text-wrap: balance; }
+.work-card .work-meta { margin: 0 0 .4rem; font-weight: 400; line-height: 1.4; }
+.work-highlight { color: var(--accent-strong); font-size: .95rem; font-weight: 600; line-height: 1.45; }
+.work-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+    color: var(--accent-strong);
+    font-size: .88rem;
+    font-weight: 600;
+    border-top: 1px solid var(--border);
+    padding-top: .65rem;
+}
+.work-toggle {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--border);
+    color: var(--accent-strong);
     font-size: 1.4rem;
     line-height: 1;
     font-weight: 400;
-    color: var(--accent-strong);
-    grid-column: 2;
-    grid-row: 1 / 3;
-    justify-self: center;
+    transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
 }
-.work-card[open] > summary::after { content: '−'; }
-.work-card[open] > summary { margin: 0; }
-.work-heading, .work-title, .work-meta { display: block; }
-.work-title { font-size: 1.05rem; line-height: 1.35; font-weight: 700; }
-.work-card .work-meta { margin: .2rem 0 0; font-weight: 400; line-height: 1.4; }
-.work-highlight { color: var(--accent-strong); font-size: .9rem; font-weight: 600; }
+.work-toggle::before { content: '+'; }
+.work-card[open] .work-toggle::before { content: '−'; }
+.work-card > summary:hover .work-toggle,
+.work-card > summary:focus-visible .work-toggle,
+.work-card[open] .work-toggle { background: var(--accent-strong); color: var(--on-accent); border-color: var(--accent-strong); }
+.work-close-label, .work-card[open] .work-open-label { display: none; }
+.work-card[open] .work-close-label { display: inline; }
 .work-expanded {
-    padding: .9rem 1rem 1rem;
+    padding: .95rem 1.25rem 1.2rem;
     border-top: 1px solid var(--border);
 }
 .work-expanded p { margin-bottom: .7rem; }
 .work-expanded > :last-child { margin-bottom: 0; }
 @media (min-width: 768px) {
-    .work-card > summary { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) 1.5rem; gap: 1rem; }
-    .work-card > summary::after { grid-column: 3; grid-row: 1; }
+    .work-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .work-card > summary { min-height: 14.5rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+    .work-card:has(> summary:hover) { border-color: var(--accent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .work-card.is-arriving { animation: work-arrive .85s ease-out; }
+    .work-card.is-arriving:nth-child(even) { animation-delay: .1s; }
+    @keyframes work-arrive {
+        0% { transform: translateY(5px); border-color: var(--accent); background: var(--wash); }
+        50% { border-color: var(--accent); background: var(--wash); }
+        100% { transform: translateY(0); }
+    }
 }
 .project-details > summary { min-height: 44px; padding-block: .65rem; }
 .project-details > :last-child { margin-bottom: 0; }

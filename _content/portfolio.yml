@@ -103,12 +103,6 @@
       url: https://intellegens.com/advanced-materials-and-processes-at-voestalpine/
     - label: webinar
       url: https://intellegens.com/webinar-12-nov-empowering-advanced-material-and-process-development-with-machine-learning/
-  home:
-    order: 4
-    meta: voestalpine · Intellegens · 2024
-    highlight: Customer case study · Almost 40% cost savings over three years
-    summary: The published customer case study reported almost 40% cost savings over three years in process-parameter optimisation, testing, and manufacturing.
-    detail: Served as a key ML lead on four additive-manufacturing use cases, covering alloy development, process optimisation, monitoring, and operational model deployment.
 
 - id: schema-gated-agents
   kinds: [casestudy]
@@ -154,7 +148,7 @@
     - label: Communications Engineering
       url: https://www.nature.com/articles/s44172-025-00548-6
   home:
-    order: 5
+    order: 4
     meta: Equivital · 2025
     highlight: First-author paper · Nature Portfolio
     summary: The work was published as a first-author paper in *Communications Engineering* (Nature Portfolio).
