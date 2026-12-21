@@ -956,7 +956,13 @@ details[open] > summary { margin-bottom: 0.35rem; }
 .hero .tagline {
     font-size: 1.2rem;
     color: var(--text);
-    margin-bottom: 24px;
+    margin-bottom: 0.65rem;
+}
+.hero .hero-credentials {
+    color: var(--text-3);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
 }
 .hero-content {
     display: flex;
