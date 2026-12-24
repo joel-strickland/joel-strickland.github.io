@@ -122,6 +122,15 @@ class BuildTests(unittest.TestCase):
         self.assertIn("published-one", outputs["writing/index.html"])
         self.assertIn("published-one", outputs["index.html"])
 
+    def test_writing_sources_accompany_the_article_in_both_indexes(self):
+        self.site.write("post", writing_entry("post", sources=[
+            {"label": "Quickstart", "url": "https://example.org/code"},
+        ]))
+        outputs = self.build()
+        for page in ("writing/index.html", "portfolio/index.html"):
+            self.assertIn('<a href="https://example.org/post">Title post</a>', outputs[page])
+            self.assertIn('<a href="https://example.org/code">Quickstart</a>', outputs[page])
+
     def test_writing_index_orders_by_date_then_year_then_curated_order(self):
         self.site.write("undated-b", writing_entry("undated-b", order=2))
         self.site.write("undated-a", writing_entry("undated-a", order=1))

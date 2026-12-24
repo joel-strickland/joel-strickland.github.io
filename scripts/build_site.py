@@ -487,11 +487,12 @@ def render_writing_index(entries):
             meta.append(f'<span class="writing-credit">{esc(entry["credit"])}</span>')
         tags = " ".join(slugify(t) for t in entry["topics"])
         topic_list = "".join(f"<li>{esc(t)}</li>" for t in entry["topics"])
+        sources = "\n        " + work_sources(entry["sources"]) if entry.get("sources") else ""
         rows.append(f"""<li class="writing-entry" data-filter-item data-tags="{tags}">
     <article>
         <p class="writing-entry-meta">{" · ".join(meta)}</p>
         <h2 class="writing-entry-title"><a href="{esc(entry["href"])}">{esc(entry["title"])}</a></h2>
-        <p>{esc(entry["description"])}</p>
+        <p>{esc(entry["description"])}</p>{sources}
         <ul class="topic-list" aria-label="Topics">{topic_list}</ul>{entry.get("lab_link", "")}
     </article>
 </li>""")
@@ -560,6 +561,7 @@ def writing_as_portfolio_item(entry):
         "meta": meta,
         "url": entry["href"],
         "summary": entry["description"],
+        "sources": entry.get("sources"),
         "terms": entry["topics"],
         "lab_link": entry.get("lab_link"),
     }
