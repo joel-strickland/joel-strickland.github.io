@@ -14,6 +14,30 @@ const codes='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const random=(n=8)=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>codes[x%codes.length]).join('');
 const selfId=(()=>{try{let x=sessionStorage.getItem('familyPlayerId');if(!x){x=random(20);sessionStorage.setItem('familyPlayerId',x)}return x;}catch{return random(20)}})();
 let mode='home',pack=null,transport=null,host=null,guest=null,solo=null,tree=null,treeReturn=null,tickTimer=null,peerLoader=null,runToken=0;
+
+// Sound is opt-in on phones; host enables it with the Create room gesture.
+// Use one unlocked media element for mobile Safari compatibility. Nothing plays in the background.
+const soundToggle=get('sound-toggle'),cuePlayer=get('quiz-audio'),cueSources=window.familyQuizSounds||{};
+let soundPreference=null,soundEnabled=false,soundBlocked=false,soundSequence=0;
+try{const saved=sessionStorage.getItem('familyQuizSound');if(saved==='on'||saved==='off')soundPreference=saved==='on';}catch{}
+const soundKeys=new Set();
+function updateSoundButton(){if(!soundToggle)return;soundToggle.disabled=!Object.keys(cueSources).length;soundToggle.setAttribute('aria-pressed',String(soundEnabled&&!soundBlocked));soundToggle.textContent=soundEnabled?(soundBlocked?'Enable sound':'Sound on'):'Sound off';soundToggle.title=soundBlocked?'Tap to enable sound in your browser':'Toggle gameshow sound effects';}
+function stopSound(){soundSequence++;if(cuePlayer){cuePlayer.pause();try{cuePlayer.currentTime=0;}catch{}}}
+function playSound(name){
+ if(!soundEnabled||soundBlocked||!cuePlayer||!cueSources[name])return;
+ const seq=++soundSequence;try{cuePlayer.pause();cuePlayer.src=cueSources[name];cuePlayer.volume=.65;cuePlayer.currentTime=0;const pending=cuePlayer.play();if(pending?.catch)pending.catch(err=>{if(seq===soundSequence&&err?.name==='NotAllowedError'){soundBlocked=true;updateSoundButton();}});}catch{}
+}
+function cueOnce(name,key){if(!soundEnabled||soundBlocked||soundKeys.has(key))return;soundKeys.add(key);playSound(name);}
+function setSound(on,preview=false){soundEnabled=!!on;soundBlocked=false;if(!soundEnabled)stopSound();updateSoundButton();if(soundEnabled&&preview)playSound('join');}
+if(soundToggle)soundToggle.onclick=()=>{const on=!soundEnabled||soundBlocked;soundPreference=on;try{sessionStorage.setItem('familyQuizSound',on?'on':'off');}catch{}setSound(on,on);};
+setSound(soundPreference===true,false);
+function gameTickCue(left){
+ if(left<1||left>5)return;
+ const state=mode==='host'?host:mode==='guest'?guest?.state:mode==='solo'?solo:null;
+ if(!state||!['question','finale'].includes(state.phase)||state.paused)return;
+ cueOnce('tick','tick:'+mode+':'+state.index+':'+state.phase+':'+left);
+}
+
 const demo={format:'family-challenge-v2',title:'The Great Family Christmas Quiz',edition:'Demo',questions:[
 {kind:'choice',round:'Discover your roots',question:'How many grandparent positions are there in a standard biological family tree?',options:['Two','Four','Six','Eight'],correct:1,explanation:'Each of two parents has two parents, making four grandparent positions.',seconds:25},
 {kind:'tree',round:'Family connections',question:'Complete this family tree.',chain:['Grandparent','Parent','?'],options:['Cousin','Grandchild','Uncle','Great-grandparent'],correct:1,explanation:'A grandparent is two generations above their grandchild.',seconds:30},
@@ -146,7 +170,7 @@ function lanTransport(role,room,handlers){
  return {send(to,message){if(closed)return;sequence=sequence.catch(()=>{}).then(()=>fetch('/__family/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({room,id,token,to:role==='guest'?'HOST':to,message})})).then(r=>{if(!r.ok&&!closed&&r.status!==404)handlers.error('Could not send the message. Check the connection.');}).catch(()=>{if(!closed)handlers.error('Could not send the message. Check Wi-Fi.');});},close(){closed=true;es.close();}};
 }
 async function connectTransport(role,room,handlers){return lan?lanTransport(role,room,handlers):peerTransport(role,room,handlers);}
-function disconnect(){runToken++;if(transport)transport.close();transport=null;stopTick();}
+function disconnect(){stopSound();soundKeys.clear();runToken++;if(transport)transport.close();transport=null;stopTick();}
 function leaderboard(players){const sorted=[...players].sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name));return sorted.map((p,i)=>({...p,rank:i&&p.score===sorted[i-1].score?sorted.findIndex(x=>x.score===p.score)+1:i+1}));}
 const pts=v=>Number(v||0).toLocaleString('en-GB');
 function finaleStart(p){const scored=p.questions.map((q,i)=>({q,i})).filter(x=>x.q.kind!=='story');const last=scored[scored.length-1];if(!last)return 0;const first=scored.find(x=>x.q.round===last.q.round).i;return first===scored[0].i?last.i:first;}
@@ -162,7 +186,7 @@ function scoreHtml(rows,title='Leaderboard',race=false){const max=Math.max(1,...
 
 function rosterHtml(){const arr=hostPlayers();return arr.length?'<div class="roster">'+arr.map(p=>'<div class="player"><span class="bubble">'+esc(p.name.charAt(0).toUpperCase())+'</span><strong>'+esc(p.name)+'</strong><span class="badge"><i class="dot '+(p.online?'':'off')+'"></i>'+ (p.online?'Ready':'Offline')+'</span></div>').join('')+'</div>':'<div class="empty">Waiting for teams to join…</div>';}
 async function openHost(selected){
- disconnect();mode='host';const token=runToken;host={pack:selected,room:random(),phase:'lobby',index:-1,deadline:0,players:new Map(),answers:new Map(),ready:false,shareTree:false,ended:false,paused:false,remaining:0,pairs:makePairs(selected),scoreMode:'suspense',history:[],questionTeams:new Set(),summary:null};
+ disconnect();mode='host';setSound(soundPreference===null||soundPreference,true);const token=runToken;host={pack:selected,room:random(),phase:'lobby',index:-1,deadline:0,players:new Map(),answers:new Map(),ready:false,shareTree:false,ended:false,paused:false,remaining:0,pairs:makePairs(selected),scoreMode:'suspense',history:[],questionTeams:new Set(),summary:null};
  renderHost();updateStatus('Creating room…');let room=host.room;
  const handlers={ready(){if(token!==runToken)return;host.ready=true;renderHost();},message(from,m){if(token===runToken)onHostMessage(from,m)},close(from){if(token!==runToken)return;for(const p of host.players.values())if(p.from===from)p.online=false;renderHost()},error(msg){if(token===runToken)updateStatus(msg,true)}};
  try{const t=await connectTransport('host',room,handlers);if(token!==runToken){t.close();return}transport=t;}catch(e){if(token===runToken)updateStatus(e.message,true);}
@@ -184,14 +208,14 @@ function onHostMessage(from,m){
  if(!m||typeof m!=='object')return;
  if(m.type==='hello'){
   const id=text(m.id,32),name=text(m.name,30);if(!/^[A-Z2-9]{12,32}$/.test(id)||!name)return;
-  let p=host.players.get(id);if(!p){if(host.phase==='finished'||host.phase==='finale'){transport?.send(from,{type:'closed',room:host.room});return;}if(host.players.size>=30)return;p={id,name,score:0,online:true,from};host.players.set(id,p);}else{p.online=true;p.from=from;}
-  if(host.phase==='question')host.questionTeams.add(id);broadcast();renderHost();return;
+  let p=host.players.get(id);const newTeam=!p;if(!p){if(host.phase==='finished'||host.phase==='finale'){transport?.send(from,{type:'closed',room:host.room});return;}if(host.players.size>=30)return;p={id,name,score:0,online:true,from};host.players.set(id,p);}else{p.online=true;p.from=from;}
+  if(host.phase==='question')host.questionTeams.add(id);if(newTeam&&host.phase==='lobby')cueOnce('join','join:'+id);broadcast();renderHost();return;
  }
  if(m.type==='answer'&&host.phase==='question'&&!host.paused){
   const p=host.players.get(m.id),q=host.pack.questions[host.index],value=m.value??m.choice;
   if(!p||p.from!==from||host.answers.has(p.id)||m.index!==host.index||!validAnswer(q,value)||Date.now()>host.deadline+300)return;
   const remaining=Math.max(0,host.deadline-Date.now());host.answers.set(p.id,{value,earned:0,won:false,elapsed:Math.max(0,Math.min(q.seconds*1000,q.seconds*1000-remaining)),speed:Math.round(50*Math.min(1,remaining/(q.seconds*1000)))});
-  broadcast();renderHost();
+  if(host.answers.size>=hostPlayers().filter(t=>t.online).length)cueOnce('lock','all-locked:'+host.index);broadcast();renderHost();
  }
 }
 function nextQuestion(){
@@ -205,7 +229,7 @@ function reveal(){
  const closest=q.kind==='number'?Math.min(...[...host.answers.values()].map(a=>Math.abs(a.value-q.target))):null;
  const entries=[];for(const id of host.questionTeams){const p=host.players.get(id);if(!p)continue;const a=host.answers.get(id),before=p.score;if(a){a.won=q.kind==='number'?Math.abs(a.value-q.target)===closest:correctAnswer(q,a.value);a.earned=a.won?(100+a.speed)*q.multiplier:0;p.score+=a.earned;}
   entries.push({id,name:p.name,before,score:p.score,earned:a?.earned||0,won:!!a?.won,answered:!!a,elapsed:a?.elapsed??null,answer:a?answerLabel(q,a.value):''});}
- host.history.push({number:questionNumber(host.pack,host.index),round:q.round,kind:q.kind,question:q.question,entries});renderHost();broadcast();
+ host.history.push({number:questionNumber(host.pack,host.index),round:q.round,kind:q.kind,question:q.question,entries});cueOnce('reveal','host-reveal:'+host.index);renderHost();broadcast();
 }
 
 function progress(index,total){return '<div class="progress" aria-label="Quiz progress"><div id="pbar"></div></div>'}
@@ -261,7 +285,7 @@ function summaryFor(h){
  const roundWinners=rounds.map((name,i)=>{const score=Math.max(0,...teams.map(t=>t.rounds[i]));return {name,score,names:score?teams.filter(t=>t.rounds[i]===score).map(t=>t.name):[]};});
  return {teams:teams.map(({id,...t})=>t),rounds,roundWinners,questions,hardest,awards,total:history.length};
 }
-function completeFinale(){if(host.phase!=='finale')return;host.phase='finished';host.ended=true;host.summary=summaryFor(host);renderHost();broadcast();}
+function completeFinale(){if(host.phase!=='finale')return;host.phase='finished';host.ended=true;host.summary=summaryFor(host);renderHost();cueOnce('winner','host-winner');broadcast();}
 function countdownHTML(hostSide){return '<section class="panel finale-countdown"><span class="ornament">✳</span><span class="eyebrow">Christmas grand finale</span><h1>Who knows the family best?</h1><p class="copy center">The final scores are in. Get ready for the big reveal.</p><div class="countdown-orb" id="timer" aria-label="Countdown">5</div>'+(hostSide?'<button class="btn secondary" id="skipfinal">Reveal now</button>':'<p class="muted small">The quizmaster will reveal the scores.</p>')+'</section>';}
 const raceColors=['#f5d384','#9ee3aa','#95c6ff','#eab0f5','#ffaca1','#6de1cf','#f8a965','#c5b7ff'];
 function raceChart(summary){
@@ -311,8 +335,8 @@ function saveCsv(filename,rows){const csv='\ufeff'+rows.map(r=>r.map(csvCell).jo
 function downloadResults(s){saveCsv('christmas-quiz-results.csv',[['Rank','Team','Points','Won','Wrong','Missed','Win rate (%)','Fastest win (seconds)',...s.rounds],...s.teams.map(t=>[t.rank,t.name,t.score,t.won,t.wrong,t.missed,t.accuracy,t.fastest===null?'':(t.fastest/1000).toFixed(3),...t.rounds])]);}
 function downloadHistory(history){saveCsv('christmas-quiz-question-results.csv',[['Question','Round','Challenge','Type','Team','Answer','Result','Response seconds','Points earned','Running score'],...history.flatMap(q=>q.entries.map(e=>[q.number,q.round,q.question,q.kind,e.name,e.answer,e.answered?(e.won?'Won':'Wrong'):'Missed',e.elapsed===null?'':(e.elapsed/1000).toFixed(3),e.earned,e.score]))]);}
 async function joinRoom(room,name){
- disconnect();mode='guest';const token=runToken;guest={room,name,state:null,connected:false,submitted:null,draft:null,offset:0,sharedTree:null};renderGuest('Connecting to host…');
- let handlers={ready(){if(token!==runToken)return;guest.connected=true;transport?.send(null,{type:'hello',id:selfId,name});setTimeout(()=>{if(token===runToken&&!guest.state)transport?.send(null,{type:'hello',id:selfId,name});},300);},message(from,m){if(token!==runToken||m?.room!==room)return;if(m.type==='closed'){guest.connected=false;renderGuest('This game has already ended.');return;}if(m.type!=='state')return;const previous=guest.state,wasConnected=guest.connected;guest.connected=true;guest.offset=Date.now()-m.serverTime;if(previous?.index!==m.index){guest.submitted=null;guest.draft=null;}guest.state=m;if(m.answer!==null)guest.submitted=m.answer;if(m.tree)guest.sharedTree=m.tree;const unchanged=wasConnected&&previous&&previous.index===m.index&&previous.phase==='question'&&m.phase==='question'&&previous.paused===m.paused&&JSON.stringify(previous.answer)===JSON.stringify(m.answer);if(!unchanged)renderGuest();},close(){if(token!==runToken)return;guest.connected=false;renderGuest('Host connection closed. Rejoin with the same team name to recover your score if the room is still open.');},error(msg){if(token!==runToken)return;guest.connected=false;renderGuest(msg);}};
+ disconnect();mode='guest';setSound(soundPreference===true,soundPreference===true);const token=runToken;guest={room,name,state:null,connected:false,submitted:null,draft:null,offset:0,sharedTree:null};renderGuest('Connecting to host…');
+ let handlers={ready(){if(token!==runToken)return;guest.connected=true;transport?.send(null,{type:'hello',id:selfId,name});setTimeout(()=>{if(token===runToken&&!guest.state)transport?.send(null,{type:'hello',id:selfId,name});},300);},message(from,m){if(token!==runToken||m?.room!==room)return;if(m.type==='closed'){guest.connected=false;renderGuest('This game has already ended.');return;}if(m.type!=='state')return;const previous=guest.state,wasConnected=guest.connected;guest.connected=true;guest.offset=Date.now()-m.serverTime;if(previous?.index!==m.index){guest.submitted=null;guest.draft=null;}guest.state=m;if(m.phase==='reveal'&&(previous?.phase!=='reveal'||previous?.index!==m.index))cueOnce(m.won?'reveal':'miss','guest-reveal:'+m.index);if(m.phase==='finished'&&previous?.phase!=='finished')cueOnce('winner','guest-winner');if(m.answer!==null)guest.submitted=m.answer;if(m.tree)guest.sharedTree=m.tree;const unchanged=wasConnected&&previous&&previous.index===m.index&&previous.phase==='question'&&m.phase==='question'&&previous.paused===m.paused&&JSON.stringify(previous.answer)===JSON.stringify(m.answer);if(!unchanged)renderGuest();},close(){if(token!==runToken)return;guest.connected=false;renderGuest('Host connection closed. Rejoin with the same team name to recover your score if the room is still open.');},error(msg){if(token!==runToken)return;guest.connected=false;renderGuest(msg);}};
  try{const t=await connectTransport('guest',room,handlers);if(token!==runToken){t.close();return}transport=t;}catch(e){if(token===runToken)renderGuest(e.message);}
 }
 function renderGuest(message=''){
@@ -327,15 +351,15 @@ function renderGuest(message=''){
  app.innerHTML='<div class="game"><div class="gamehead"><strong>'+esc(q.round)+'</strong><span>Question '+number+' / '+s.total+'</span><span class="badge">'+scoreBadge(s.scoresHidden,s.score)+'</span></div>'+progress(number-1,s.total)+'<section class="panel qpanel"><div class="questiontop">'+roundBadge(q)+'<span id="timer" class="timer"></span></div><h2>'+esc(q.question)+'</h2>'+puzzleHTML(q,opts)+(revealed?'<div class="revealbox"><strong>'+esc(outcome)+'</strong><p>'+esc(s.explanation)+'</p><p class="tiny muted">'+esc(s.reference)+'</p></div>'+(s.scoresHidden?sealedHTML():scoreHtml(s.leaderboard,'Live leaderboard',true)):'<p class="status" id="answerstatus">'+(answer!==null?'Answer locked. Wait for the reveal.':s.paused?'The quizmaster paused the timer.':disabled?'Time is up. Waiting for the host.':'Solve the challenge before time runs out.')+'</p>')+'<div class="status '+(message?'error':'')+'" id="status">'+esc(message)+'</div>'+(message?'<div class="actions"><button class="btn secondary" id="rejoin">Reconnect</button></div>':'')+'</section></div>';
  setProgress(number-1,s.total);if(get('rejoin'))get('rejoin').onclick=()=>joinRoom(g.room,g.name);
  if(revealed)get('timer').textContent='Complete';else if(s.paused)get('timer').textContent='Paused · '+Math.ceil(s.remaining/1000)+'s';else{
-  wirePuzzle(q,{...opts,setDraft:v=>g.draft=v,submit:v=>{if(g.submitted!==null||!g.connected||g.state.paused||Date.now()>s.deadline+g.offset||!validAnswer(q,v))return;g.submitted=v;transport?.send(null,{type:'answer',id:selfId,index:s.index,value:v});renderGuest();}});
+  wirePuzzle(q,{...opts,setDraft:v=>g.draft=v,submit:v=>{if(g.submitted!==null||!g.connected||g.state.paused||Date.now()>s.deadline+g.offset||!validAnswer(q,v))return;g.submitted=v;cueOnce('lock','guest-locked:'+s.index);transport?.send(null,{type:'answer',id:selfId,index:s.index,value:v});renderGuest();}});
   tick(s.deadline+g.offset,()=>{document.querySelectorAll('[data-answer],[data-move],#lockorder,#guessform input,#guessform button').forEach(b=>b.disabled=true);document.querySelectorAll('[data-drag]').forEach(b=>b.onpointerdown=null);if(get('answerstatus'))get('answerstatus').textContent='Time is up. Waiting for the host.';});
  }
 }
 function stopTick(){clearInterval(tickTimer);tickTimer=null;}
-function tick(deadline,done){stopTick();const update=()=>{const left=Math.max(0,Math.ceil((deadline-Date.now())/1000)),el=get('timer');if(el){el.textContent=left+'s';el.classList.toggle('low',left<=5)}if(left<=0){stopTick();done();}};tickTimer=setInterval(update,150);update();}
-function startSolo(p){disconnect();mode='solo';solo={pack:p,index:-1,score:0,answer:null,draft:null,phase:'question',deadline:0};soloNext();}
-function soloNext(){const s=solo;s.index++;if(s.index>=s.pack.questions.length){s.phase='finished';s.index--;renderSolo();return;}const q=s.pack.questions[s.index];s.phase=q.kind==='story'?'story':'question';s.answer=null;s.draft=null;s.deadline=Date.now()+q.seconds*1000;renderSolo();}
-function soloReveal(value){if(solo.phase!=='question')return;const q=solo.pack.questions[solo.index];solo.answer=value;const won=value!==null&&(q.kind==='number'?Math.abs(value-q.target)<=5:correctAnswer(q,value));solo.earned=won?(100+Math.round(50*Math.min(1,Math.max(0,(solo.deadline-Date.now())/(q.seconds*1000)))))*q.multiplier:0;solo.score+=solo.earned;solo.phase='reveal';renderSolo();}
+function tick(deadline,done){stopTick();const update=()=>{const left=Math.max(0,Math.ceil((deadline-Date.now())/1000)),el=get('timer');if(el){el.textContent=left+'s';el.classList.toggle('low',left<=5)}gameTickCue(left);if(left<=0){stopTick();done();}};tickTimer=setInterval(update,150);update();}
+function startSolo(p){disconnect();mode='solo';setSound(soundPreference===true,soundPreference===true);solo={pack:p,index:-1,score:0,answer:null,draft:null,phase:'question',deadline:0};soloNext();}
+function soloNext(){const s=solo;s.index++;if(s.index>=s.pack.questions.length){s.phase='finished';s.index--;cueOnce('winner','solo-winner');renderSolo();return;}const q=s.pack.questions[s.index];s.phase=q.kind==='story'?'story':'question';s.answer=null;s.draft=null;s.deadline=Date.now()+q.seconds*1000;renderSolo();}
+function soloReveal(value){if(solo.phase!=='question')return;const q=solo.pack.questions[solo.index];solo.answer=value;const won=value!==null&&(q.kind==='number'?Math.abs(value-q.target)<=5:correctAnswer(q,value));solo.earned=won?(100+Math.round(50*Math.min(1,Math.max(0,(solo.deadline-Date.now())/(q.seconds*1000)))))*q.multiplier:0;solo.score+=solo.earned;cueOnce(won?'reveal':'miss','solo-reveal:'+solo.index);solo.phase='reveal';renderSolo();}
 function renderSolo(){if(mode!=='solo')return;stopTick();const s=solo,q=s.pack.questions[s.index],number=questionNumber(s.pack,s.index),total=totalQuestions(s.pack);
  if(s.phase==='finished'){app.innerHTML='<section class="panel final"><span class="bigstar">✳</span><span class="eyebrow">Solo challenge complete</span><h1>Well played!</h1><p class="winner">'+s.score+' points</p><p class="copy center">You completed '+total+' questions.</p><div class="actions"><button id="again" class="btn">Play again</button>'+(s.pack.people.length?'<button id="exploresolo" class="btn secondary">Explore tree</button>':'')+'<button id="leave" class="btn quiet">Home</button></div></section>';get('again').onclick=()=>startSolo(s.pack);get('leave').onclick=()=>home();if(get('exploresolo'))get('exploresolo').onclick=()=>openTree(s.pack,()=>{mode='solo';renderSolo()});return;}
  if(s.phase==='story'){app.innerHTML='<div class="game">'+storyHTML(q,true)+'</div>';get('storynext').onclick=soloNext;return;}
