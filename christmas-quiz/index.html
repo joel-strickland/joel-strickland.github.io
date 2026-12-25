@@ -7,17 +7,20 @@
 <meta name="theme-color" content="#122c25">
 <meta name="description" content="A Christmas family quiz and private family-tree explorer.">
 <title>The Great Family Christmas Quiz</title>
-<link rel="stylesheet" href="game.css?v=4">
+<link rel="stylesheet" href="game.css?v=8">
 <script src="qr.js" defer></script>
-<script src="game.js?v=4" defer></script>
+<script src="sound-cues.js?v=1" defer></script>
+<script src="arcade.js?v=1" defer></script>
+<script src="game.js?v=8" defer></script>
 </head>
 <body>
 <div class="frame">
-<header class="mast"><a class="brand" href="./" aria-label="Christmas quiz home"><span class="brandmark">✳</span><span>THE FAMILY CHALLENGE</span></a><span class="edition">CHRISTMAS 2026</span></header>
+<header class="mast"><a class="brand" href="./" aria-label="Christmas quiz home"><span class="brandmark">✳</span><span>THE FAMILY CHALLENGE</span></a><div class="mast-tools"><button class="sound-toggle" type="button" id="sound-toggle" aria-pressed="false">Sound off</button><span class="edition">CHRISTMAS 2026</span></div></header>
 <main id="app" aria-live="polite"></main>
 <noscript><section class="panel"><h1>Enable JavaScript to play</h1><p>Open this page in Safari, Chrome or another modern browser.</p></section></noscript>
 <footer><span>Made for family, stories and a little friendly competition.</span><span>✳</span></footer>
 </div>
+<audio id="quiz-audio" preload="none" hidden></audio>
 <div id="toast" class="toast" role="status" hidden></div>
 </body>
 </html>
